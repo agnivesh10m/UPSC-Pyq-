@@ -38,19 +38,16 @@
     margin-bottom: 8px; letter-spacing: 0.4px;
   }
   .header-meta-box h1 { font-size: 18px; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
-  .header-meta-box .sub-info { font-size: 12.5px; font-weight: 800; color: #334155; margin-bottom: 6px; }
+  .header-meta-box .sub-info { font-size: 12.5px; font-weight: 900; color: #1e293b; margin-bottom: 4px; line-height: 1.5; }
   .header-meta-box .brand-row {
     font-size: 12.5px; font-weight: 900; color: #b45309;
     border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px;
   }
-  .header-meta-box .brand-row a,
-  .sheet-footer a {
-    color: #b45309; font-weight: 900; text-decoration: underline;
-  }
+  .print-only-link { display: none; }
   .instruction-note {
     background: #fef3c7; border-left: 4px solid #d97706; padding: 11px 13px;
     font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 18px;
-    border-radius: 6px; line-height: 1.55;
+    border-radius: 6px; line-height: 1.6;
   }
   .q-card {
     border-bottom: 1.5px dashed #cbd5e1; padding: 14px 0;
@@ -62,16 +59,6 @@
   .q-en {
     font-size: 14px; font-weight: 900; color: #0f172a; margin-top: 4px; line-height: 1.55;
   }
-  .q-marks {
-    display: inline-block; margin-top: 7px; font-size: 11.5px; font-weight: 900;
-    color: #92400e; background: #fffbeb; border: 1px solid #fcd34d;
-    padding: 3px 9px; border-radius: 5px;
-  }
-  .sheet-footer {
-    margin-top: 22px; padding: 12px 14px; border: 1.5px solid #0f172a;
-    border-radius: 10px; background: #f8fafc; text-align: center;
-    font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.6;
-  }
 
   .print-watermark-overlay { display: none; }
 
@@ -80,15 +67,30 @@
     body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
     .top-actions { display: none !important; }
     .paper-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
-    .header-meta-box, .instruction-note, .q-card, .sheet-footer {
+    .header-meta-box, .instruction-note, .q-card, .print-only-link {
       break-inside: avoid; page-break-inside: avoid;
     }
     .header-meta-box h1, .header-meta-box .sub-info, .instruction-note,
-    .q-title, .q-en, .q-marks, .sheet-footer {
+    .q-title, .q-en {
       font-weight: 900 !important; color: #000000 !important;
     }
-    .header-meta-box .brand-row a, .sheet-footer a {
-      color: #b45309 !important; font-weight: 900 !important;
+    .print-only-link {
+      display: block !important;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 1.5px solid #0f172a;
+      border-radius: 10px;
+      background: #f8fafc;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #0f172a !important;
+      line-height: 1.6;
+    }
+    .print-only-link a, .header-meta-box .brand-row a {
+      color: #b45309 !important;
+      font-weight: 900 !important;
+      text-decoration: underline;
     }
     .print-watermark-overlay {
       display: block !important; position: fixed; inset: 0; pointer-events: none; z-index: 999999;
@@ -124,42 +126,40 @@
     <div class="header-meta-box">
       <div class="meta-pill">विवरण · UPSC Mains · निबन्ध (Essay) · वर्ष 2013</div>
       <h1>UPSC सिविल सेवा मुख्य परीक्षा 2013 — निबन्ध (ESSAY)</h1>
-      <div class="sub-info">समय : तीन घंटे (Three Hours) | अधिकतम अंक : 250 | शब्द सीमा : अधिकतम 2500 शब्द</div>
+      <div class="sub-info">समय : तीन घंटे (Three Hours) | पूर्णांक : 250 अंक (किसी एक निबंध पर) | शब्द सीमा : अधिकतम 2500 शब्द</div>
       <div class="brand-row">
-        SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀 |
-        <a href="https://t.me/Avigat1210" target="_blank" rel="noopener noreferrer">https://t.me/Avigat1210</a>
+        SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀
+        <span class="print-only-link" style="display:none;">
+          | <a href="https://t.me/Avigat1210" target="_blank" rel="noopener noreferrer">https://t.me/Avigat1210</a>
+        </span>
       </div>
     </div>
 
     <div class="instruction-note">
-      निर्देश: निम्नलिखित में से किसी एक विषय पर निबन्ध लिखें, जो 2500 शब्दों से अधिक में न हों (Write an essay on any ONE of the following topics in NOT MORE than 2500 words):
+      निर्देश: निम्नलिखित में से किसी एक विषय पर निबन्ध लिखें, जो 2500 शब्दों से अधिक में न हों — पूर्णांक : 250 अंक (Write an essay on any ONE of the following topics in NOT MORE than 2500 words):
     </div>
 
     <div class="q-card">
       <div class="q-title">Q. 1: जो बदलाव आप दूसरों में देखना चाहते हैं—पहले स्वयं में लाइए (गाँधीजी)।</div>
       <div class="q-en">Be the change you want to see in others — Gandhiji.</div>
-      <div class="q-marks">250 अंक</div>
     </div>
 
     <div class="q-card">
       <div class="q-title">Q. 2: क्या औपनिवेशिक मानसिकता भारत की सफलता में बाधक हो रही है ?</div>
       <div class="q-en">Is the Colonial mentality hindering India's success ?</div>
-      <div class="q-marks">250 अंक</div>
     </div>
 
     <div class="q-card">
       <div class="q-title">Q. 3: सकल घरेलू उत्पाद (GDP) के साथ-साथ सकल घरेलू खुशहाली (GDH) देश की सम्पन्नता के मूल्यांकन के सही सूचकांक होंगे।</div>
       <div class="q-en">GDP (Gross Domestic Product) along with GDH (Gross Domestic Happiness) would be the right indices for judging the well-being of a country.</div>
-      <div class="q-marks">250 अंक</div>
     </div>
 
     <div class="q-card">
       <div class="q-title">Q. 4: राष्ट्र के विकास व सुरक्षा के लिए विज्ञान व प्रौद्योगिकी (टेक्नोलॉजी) सर्वोपचार हैं।</div>
       <div class="q-en">Science and Technology is the panacea for the growth and security of the nation.</div>
-      <div class="q-marks">250 अंक</div>
     </div>
 
-    <div class="sheet-footer">
+    <div class="print-only-link">
       <div>SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
       <div>Official Telegram: <a href="https://t.me/Avigat1210" target="_blank" rel="noopener noreferrer">https://t.me/Avigat1210</a></div>
     </div>
