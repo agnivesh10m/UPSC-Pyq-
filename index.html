@@ -949,8 +949,21 @@
     }
   }
 
-  // 4. PRELIMS & CSAT BUILDER (2026 TO 2013)
+  // 4. PRELIMS & CSAT BUILDER + AUTO FILE DETECTION FOR ALL PAPERS (2026 TO 2013)
   const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013];
+
+  const PAPER_FILE_PATHS = {
+    "GS 1": (yr) => `mains/gs1_${yr}.html`,
+    "GS 2": (yr) => `mains/gs2_${yr}.html`,
+    "GS 3": (yr) => `mains/gs3_${yr}.html`,
+    "GS 4": (yr) => `mains/gs4_${yr}.html`,
+    "Essay": (yr) => `mains/essay_${yr}.html`,
+    "Compulsory Hindi": (yr) => `mains/compulsory_hindi_${yr}.html`,
+    "Compulsory English": (yr) => `mains/compulsory_english_${yr}.html`,
+    "Hindi Literature": (yr) => `optional/hindi_literature_${yr}.html`,
+    "History": (yr) => `optional/history_${yr}.html`,
+    "Geography": (yr) => `optional/geography_${yr}.html`
+  };
 
   function showNotice(customMsg) {
     const el = document.getElementById('noticeModalText');
@@ -1015,20 +1028,24 @@
 
   buildPortal();
 
-  // 5. DATA REPOSITORY HOOKS (ADD QUESTION ARRAYS HERE AS YOU UPLOAD)
-  const MAINS_DATA = {
-    // "GS 1_2024": [{ qNo: "Q.1", marks: "10 अंक / 150 शब्द", text: "प्रश्न यहाँ लिखें..." }]
-  };
+  function attachFileCheckRows(prefixId, paperName) {
+    const pathFn = PAPER_FILE_PATHS[paperName];
+    if (!pathFn) return;
+    for (let yr of years) {
+      const fileUrl = pathFn(yr);
+      checkFileExists(fileUrl).then(exists => {
+        const slot = document.getElementById(`${prefixId}-${yr}`);
+        if (slot && exists) {
+          slot.innerHTML = `<a href="${fileUrl}" class="btn-test">देखें ↗</a>`;
+        }
+      });
+    }
+  }
 
-  const EXTRA_PAPERS_DATA = {
-    // "Essay_2024": [{ qNo: "Section A - 1", marks: "125 अंक", text: "निबंध विषय यहाँ लिखें..." }],
-    // "Compulsory Hindi_2024": [{ qNo: "Q.1", marks: "100 अंक", text: "प्रश्न यहाँ लिखें..." }],
-    // "Compulsory English_2024": [{ qNo: "Q.1", marks: "100 अंक", text: "Question text here..." }]
-  };
-
-  const OPTIONAL_DATA = {
-    // "Geography_2024": [{ qNo: "Q.1", marks: "10 अंक", text: "प्रश्न यहाँ लिखें..." }]
-  };
+  // 5. FALLBACK INLINE DATA REPOSITORY HOOKS (IF USED IN-PAGE)
+  const MAINS_DATA = {};
+  const EXTRA_PAPERS_DATA = {};
+  const OPTIONAL_DATA = {};
 
   function hasDataForKey(repoObj, key) {
     return Array.isArray(repoObj[key]) && repoObj[key].length > 0;
@@ -1062,12 +1079,13 @@
     const btn = document.getElementById(`toggle-${paperName}`);
     if (!drawer) return;
 
+    const safePrefix = `btn-extra-${paperName.replace(/\s+/g, '-')}`;
     let rowsHtml = '';
     for (let yr of years) {
       const available = hasDataForKey(EXTRA_PAPERS_DATA, `${paperName}_${yr}`);
       const actionBtn = available
         ? `<button class="btn-test" onclick="viewCompactPaperYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>`
-        : `<button class="btn-soon" onclick="viewCompactPaperYear('${paperName.replace(/'/g, "\\'")}', ${yr})">शीघ्र उपलब्ध</button>`;
+        : `<div id="${safePrefix}-${yr}"><button class="btn-soon" onclick="showNotice('<b>${paperName} (${yr})</b> की फ़ाइल (<code>${PAPER_FILE_PATHS[paperName](yr)}</code>) अभी अपलोड की जा रही है।')">शीघ्र उपलब्ध</button></div>`;
       rowsHtml += `
         <div class="year-item">
           <div><b>${paperName} ${yr}</b> <br><span>वर्ष ${yr} (2013–2026)</span></div>
@@ -1082,6 +1100,7 @@
     `;
     drawer.style.display = 'block';
     if (btn) btn.style.display = 'none';
+    attachFileCheckRows(safePrefix, paperName);
     drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
@@ -1108,7 +1127,7 @@
     const key = `${paperName}_${yr}`;
     const qList = EXTRA_PAPERS_DATA[key];
     if (!qList || !qList.length) {
-      showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
+      showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल जुड़ जाएगी, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
       return;
     }
     const drawer = document.getElementById(`drawer-${paperName}`);
@@ -1128,12 +1147,13 @@
     const exp = document.getElementById('mainsExplorer');
     exp.style.display = 'block';
 
+    const safePrefix = `btn-mains-${paperName.replace(/\s+/g, '-')}`;
     let rowsHtml = '';
     for (let yr of years) {
       const available = hasDataForKey(MAINS_DATA, `${paperName}_${yr}`);
       const actionBtn = available
         ? `<button class="btn-test" onclick="viewMainsYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>`
-        : `<button class="btn-soon" onclick="viewMainsYear('${paperName.replace(/'/g, "\\'")}', ${yr})">शीघ्र उपलब्ध</button>`;
+        : `<div id="${safePrefix}-${yr}"><button class="btn-soon" onclick="showNotice('<b>${paperName} (${yr})</b> की फ़ाइल (<code>${PAPER_FILE_PATHS[paperName](yr)}</code>) अभी अपलोड की जा रही है।')">शीघ्र उपलब्ध</button></div>`;
       rowsHtml += `
         <div class="year-item">
           <div><b>UPSC Mains ${yr}</b> <br><span>${paperName} (2013–2026)</span></div>
@@ -1149,6 +1169,7 @@
         <div class="year-list">${rowsHtml}</div>
       </div>
     `;
+    attachFileCheckRows(safePrefix, paperName);
     exp.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -1162,7 +1183,7 @@
     const key = `${paperName}_${yr}`;
     const qList = MAINS_DATA[key];
     if (!qList || !qList.length) {
-      showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
+      showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल जुड़ जाएगी, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
       return;
     }
     const exp = document.getElementById('mainsExplorer');
@@ -1175,12 +1196,13 @@
     const exp = document.getElementById('optionalExplorer');
     exp.style.display = 'block';
 
+    const safePrefix = `btn-opt-${subjectName.replace(/\s+/g, '-')}`;
     let rowsHtml = '';
     for (let yr of years) {
       const available = hasDataForKey(OPTIONAL_DATA, `${subjectName}_${yr}`);
       const actionBtn = available
         ? `<button class="btn-test" onclick="viewOptionalYear('${subjectName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>`
-        : `<button class="btn-soon" onclick="viewOptionalYear('${subjectName.replace(/'/g, "\\'")}', ${yr})">शीघ्र उपलब्ध</button>`;
+        : `<div id="${safePrefix}-${yr}"><button class="btn-soon" onclick="showNotice('<b>Optional ${subjectName} (${yr})</b> की फ़ाइल (<code>${PAPER_FILE_PATHS[subjectName](yr)}</code>) अभी अपलोड की जा रही है।')">शीघ्र उपलब्ध</button></div>`;
       rowsHtml += `
         <div class="year-item">
           <div><b>Optional ${yr}</b> <br><span>${subjectName} (2013–2026)</span></div>
@@ -1196,6 +1218,7 @@
         <div class="year-list">${rowsHtml}</div>
       </div>
     `;
+    attachFileCheckRows(safePrefix, subjectName);
     exp.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -1209,7 +1232,7 @@
     const key = `${subjectName}_${yr}`;
     const qList = OPTIONAL_DATA[key];
     if (!qList || !qList.length) {
-      showNotice(`<b>Optional — ${subjectName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
+      showNotice(`<b>Optional — ${subjectName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल जुड़ जाएगी, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
       return;
     }
     const exp = document.getElementById('optionalExplorer');
