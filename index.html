@@ -9,7 +9,7 @@
 
 <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://files.catbox.moe/84df9j.jpg">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://files.catbox.moe/84df9j.jpg">
-<meta name="theme-color" content="#0d192b">
+<meta name="theme-color" content="#030712">
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
@@ -150,7 +150,7 @@
 
   .section-title { font-size: 17px; margin: 26px 0 14px; border-left: 4px solid var(--gold); padding-left: 10px; color: var(--text); font-weight: 700; font-family: Georgia, serif; }
   
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .card { 
     background: var(--card); border: 1px solid var(--border); border-radius: 14px; 
     padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); 
@@ -333,7 +333,9 @@
     background: #1e293b; border: 2px solid #f59e0b;
     display: flex; align-items: center; justify-content: center;
     font-size: 32px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); flex-shrink: 0;
+    overflow: hidden;
   }
+  .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
   .details-box h3 { font-size: 17px; margin: 0 0 2px 0; color: #f8fafc; }
   .aspirant-id { font-size: 10.5px; color: #f59e0b; font-weight: 700; margin-bottom: 6px; }
   .meta-row { display: flex; gap: 12px; font-size: 11px; color: #cbd5e1; margin-top: 2px; }
@@ -431,7 +433,7 @@
   }
 </style>
 </head>
-<body id="topPage">
+<body id="topPage" class="dark-mode">
 
 <!-- PRINT DIAGONAL WATERMARK CONTAINER -->
 <div class="print-watermark-overlay" id="printWatermarkLayer">
@@ -458,11 +460,14 @@
   <button class="drawer-link" onclick="openMainsSubject('GS 2'); closeDrawer();">📝 UPSC GS 2</button>
   <button class="drawer-link" onclick="openMainsSubject('GS 3'); closeDrawer();">📝 UPSC GS 3</button>
   <button class="drawer-link" onclick="openMainsSubject('GS 4'); closeDrawer();">📝 UPSC GS 4</button>
+  <button class="drawer-link" onclick="openMainsSubject('Essay'); closeDrawer();">✍️ UPSC Essay (निबंध)</button>
+  <button class="drawer-link" onclick="openMainsSubject('Compulsory Hindi'); closeDrawer();">📖 Compulsory Hindi (हिंदी अनिवार्य)</button>
+  <button class="drawer-link" onclick="openMainsSubject('Compulsory English'); closeDrawer();">📕 Compulsory English (अंग्रेजी अनिवार्य)</button>
 
   <div class="drawer-group-title">Optional Subjects</div>
-  <button class="drawer-link" onclick="openOptionalSubject('हिंदी साहित्य'); closeDrawer();">📚 Optional: हिंदी साहित्य</button>
-  <button class="drawer-link" onclick="openOptionalSubject('हिस्ट्री'); closeDrawer();">🏛️ Optional: हिस्ट्री</button>
-  <button class="drawer-link" onclick="openOptionalSubject('ज्योग्राफी'); closeDrawer();">🌍 Optional: ज्योग्राफी</button>
+  <button class="drawer-link" onclick="openOptionalSubject('Hindi Literature'); closeDrawer();">📚 Optional: Hindi Literature</button>
+  <button class="drawer-link" onclick="openOptionalSubject('History'); closeDrawer();">🏛️ Optional: History</button>
+  <button class="drawer-link" onclick="openOptionalSubject('Geography'); closeDrawer();">🌍 Optional: Geography</button>
 </aside>
 
 <!-- BOTTOM LEFT BRAND TAG -->
@@ -514,7 +519,7 @@
       </div>
 
       <div class="card-body">
-        <div class="avatar-box"><span>👨‍🎓</span></div>
+        <div class="avatar-box" id="cardAvatarBox"><span>👨‍🎓</span></div>
         <div class="details-box">
           <h3 id="cardName">सचिन शर्मा</h3>
           <p class="aspirant-id">ROLL: <span id="cardRollId">UPSC-2027-8492</span></p>
@@ -559,7 +564,7 @@
         <span>🪪</span> <span id="userTopName">मेरा कार्ड</span>
       </button>
     </div>
-    <button class="top-btn" onclick="toggleDark()">🌙</button>
+    <button class="top-btn" id="themeToggleBtn" onclick="toggleDark()">☀️</button>
   </div>
   
   <img id="headerThumbImg" src="https://files.catbox.moe/84df9j.jpg" alt="Logo" class="logo-img-full">
@@ -574,7 +579,7 @@
     <div><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
     <h3>🎯 UPSC PYQ & Test Portal Ki Karyapranali:</h3>
     <p>
-      इस पोर्टल पर संघ लोक सेवा आयोग (UPSC) की प्रारंभिक परीक्षा, मुख्य परीक्षा (GS 1–4) तथा वैकल्पिक विषयों (Optional) के पिछले 14 वर्षों (2013-2026) के प्रश्न-पत्र व्यवस्थित रूप से उपलब्ध कराए जा रहे हैं। Prelims और CSAT में रियल-टाइम टेस्ट इंजन (+2/-0.66 GS एवं +2.5/-0.83 CSAT) तथा Mains व Optional में बोल्ड प्रश्न व प्रिंट/PDF सुविधा दी गई है।
+      इस पोर्टल पर संघ लोक सेवा आयोग (UPSC) की प्रारंभिक परीक्षा, मुख्य परीक्षा (GS 1–4, Essay, Compulsory Hindi & English) तथा वैकल्पिक विषयों (Hindi Literature, History, Geography) के पिछले 14 वर्षों (2013-2026) के प्रश्न-पत्र व्यवस्थित रूप से उपलब्ध कराए जा रहे हैं। Prelims और CSAT में रियल-टाइम टेस्ट इंजन (+2/-0.66 GS एवं +2.5/-0.83 CSAT) तथा Mains व Optional में बोल्ड प्रश्न व प्रिंट/PDF सुविधा दी गई है।
     </p>
   </div>
 
@@ -600,9 +605,9 @@
     </div>
   </div>
 
-  <!-- MAINS SECTION (GS 1 TO GS 4) -->
+  <!-- MAINS SECTION (GS 1-4, ESSAY, COMPULSORY HINDI & ENGLISH) -->
   <div id="mainsSection">
-    <div class="section-title">📝 UPSC Mains Papers (GS 1 - GS 4)</div>
+    <div class="section-title">📝 UPSC Mains Papers (GS 1 - 4, Essay & Compulsory Papers)</div>
     <div id="mainsMainCards" class="grid">
       <div class="card">
         <h3>GS Paper 1</h3>
@@ -624,20 +629,35 @@
         <p>नीतिशास्त्र, सत्यनिष्ठा और अभिरुचि / केस स्टडीज (2013–2026)।</p>
         <button class="btn-test" onclick="openMainsSubject('GS 4')">देखें (2013–2026) →</button>
       </div>
+      <div class="card">
+        <h3>Essay (निबंध)</h3>
+        <p>UPSC Mains Essay प्रश्न-पत्र के वर्षवार विषय (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('Essay')">देखें (2013–2026) →</button>
+      </div>
+      <div class="card">
+        <h3>Compulsory Hindi (हिंदी अनिवार्य)</h3>
+        <p>अनिवार्य भारतीय भाषा — हिंदी प्रश्न-पत्र (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('Compulsory Hindi')">देखें (2013–2026) →</button>
+      </div>
+      <div class="card">
+        <h3>Compulsory English (अंग्रेजी अनिवार्य)</h3>
+        <p>अनिवार्य अंग्रेजी प्रश्न-पत्र (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('Compulsory English')">देखें (2013–2026) →</button>
+      </div>
     </div>
     <div id="mainsExplorer" style="display:none;"></div>
   </div>
 
-  <!-- OPTIONAL SECTION -->
+  <!-- OPTIONAL SECTION (ENGLISH SUBJECT NAMES) -->
   <div id="optionalSection">
     <div class="section-title">🎓 UPSC Optional Subjects (2013 - 2026)</div>
     <div id="optionalMainCards" class="card">
-      <h3>वैकल्पिक विषय चुनें (Optional Subjects)</h3>
-      <p>हिंदी साहित्य, हिस्ट्री और ज्योग्राफी के 2013 से 2026 तक के प्रश्न-पत्रों के लिए विषय चुनें।</p>
+      <h3>Select Optional Subject</h3>
+      <p>Hindi Literature, History और Geography के 2013 से 2026 तक के प्रश्न-पत्रों के लिए विषय चुनें।</p>
       <div class="sub-grid">
-        <button class="sub-choice-btn" onclick="openOptionalSubject('हिंदी साहित्य')">📚 हिंदी साहित्य</button>
-        <button class="sub-choice-btn" onclick="openOptionalSubject('हिस्ट्री')">🏛️ हिस्ट्री</button>
-        <button class="sub-choice-btn" onclick="openOptionalSubject('ज्योग्राफी')">🌍 ज्योग्राफी</button>
+        <button class="sub-choice-btn" onclick="openOptionalSubject('Hindi Literature')">📚 Hindi Literature</button>
+        <button class="sub-choice-btn" onclick="openOptionalSubject('History')">🏛️ History</button>
+        <button class="sub-choice-btn" onclick="openOptionalSubject('Geography')">🌍 Geography</button>
       </div>
     </div>
     <div id="optionalExplorer" style="display:none;"></div>
@@ -654,6 +674,32 @@
 </footer>
 
 <script>
+  // DEFAULT DARK MODE UNLESS USER EXPLICITLY SWITCHED TO LIGHT MODE
+  function syncThemeButton() {
+    const btn = document.getElementById('themeToggleBtn');
+    if (btn) {
+      btn.innerText = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+    }
+  }
+
+  (function initDefaultDarkMode() {
+    const savedTheme = localStorage.getItem('dark');
+    if (savedTheme === '0') {
+      document.body.classList.remove('dark-mode');
+    } else {
+      document.body.classList.add('dark-mode');
+      localStorage.setItem('dark', '1');
+    }
+    syncThemeButton();
+  })();
+
+  function toggleDark() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('dark', isDark ? '1' : '0');
+    syncThemeButton();
+  }
+
   // BACK TO TOP BUTTON VISIBILITY & SCROLL
   const backToTopBtn = document.getElementById('backToTopBtn');
   window.addEventListener('scroll', function() {
@@ -668,22 +714,28 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 1. DYNAMIC THUMBNAIL LOADER VIA thumbnail.json
+  // 1. DYNAMIC DUAL-LINK THUMBNAIL LOADER VIA thumbnail.json (link_first & link_second)
   (async function loadThumbnailFromJson() {
     try {
       const res = await fetch("thumbnail.json?v=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        const imgUrl = data.thumbnail_url || data.url || data.image;
-        if (imgUrl && typeof imgUrl === "string") {
+        const firstUrl = data.link_first || data.first_link || data.thumbnail_url || data.url;
+        const secondUrl = data.link_second || data.second_link || firstUrl;
+
+        if (firstUrl && typeof firstUrl === "string") {
           const hImg = document.getElementById("headerThumbImg");
           const sImg = document.getElementById("splashThumbImg");
+          if (hImg) hImg.src = firstUrl;
+          if (sImg) sImg.src = firstUrl;
+        }
+        if (secondUrl && typeof secondUrl === "string") {
           const fav = document.getElementById("dynamicFavicon");
           const appIcon = document.getElementById("dynamicAppleIcon");
-          if (hImg) hImg.src = imgUrl;
-          if (sImg) sImg.src = imgUrl;
-          if (fav) fav.href = imgUrl;
-          if (appIcon) appIcon.href = imgUrl;
+          const avatarBox = document.getElementById("cardAvatarBox");
+          if (fav) fav.href = secondUrl;
+          if (appIcon) appIcon.href = secondUrl;
+          if (avatarBox) avatarBox.innerHTML = `<img src="${secondUrl}" alt="Thumbnail 2">`;
         }
       }
     } catch (err) {
@@ -818,7 +870,7 @@
   };
 
   const OPTIONAL_DATA = {
-    // "ज्योग्राफी_2024": [{ qNo: "Q.1", marks: "10 अंक", text: "प्रश्न यहाँ लिखें..." }]
+    // "Geography_2024": [{ qNo: "Q.1", marks: "10 अंक", text: "प्रश्न यहाँ लिखें..." }]
   };
 
   let activePrintLabel = "UPSC PYQ";
@@ -854,7 +906,7 @@
       rowsHtml += `
         <div class="year-item">
           <div><b>UPSC Mains ${yr}</b> <br><span>${paperName} (2013–2026)</span></div>
-          <button class="btn-test" onclick="viewMainsYear('${paperName}', ${yr})">देखें →</button>
+          <button class="btn-test" onclick="viewMainsYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>
         </div>
       `;
     }
@@ -896,15 +948,15 @@
       rowsHtml += `
         <div class="year-item">
           <div><b>Optional ${yr}</b> <br><span>${subjectName} (2013–2026)</span></div>
-          <button class="btn-test" onclick="viewOptionalYear('${subjectName}', ${yr})">देखें →</button>
+          <button class="btn-test" onclick="viewOptionalYear('${subjectName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>
         </div>
       `;
     }
 
     exp.innerHTML = `
       <div class="explorer-box">
-        <button class="btn-back" onclick="closeOptionalExplorer()">← वापस वैकल्पिक विषयों पर जाएं</button>
-        <h3 style="color:var(--primary); margin-bottom:10px;">Optional: ${subjectName} — वर्ष चुनें (2013–2026)</h3>
+        <button class="btn-back" onclick="closeOptionalExplorer()">← Back to Optional Subjects</button>
+        <h3 style="color:var(--primary); margin-bottom:10px;">Optional: ${subjectName} — Select Year (2013–2026)</h3>
         <div class="year-list">${rowsHtml}</div>
       </div>
     `;
@@ -924,7 +976,7 @@
       showNotice(`<b>Optional — ${subjectName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
       return;
     }
-    renderQuestionSheet('optionalExplorer', `Optional ${subjectName}`, yr, qList, () => openOptionalSubject(subjectName), '← वर्ष सूची पर वापस जाएं');
+    renderQuestionSheet('optionalExplorer', `Optional ${subjectName}`, yr, qList, () => openOptionalSubject(subjectName), '← Back to Years');
   }
 
   // RENDER BOLD QUESTIONS + TOP HEADER + PRINT/PDF BUTTON
@@ -960,12 +1012,6 @@
     document.getElementById('sheetBackBtn').onclick = backFn;
     container.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-
-  function toggleDark() {
-    document.body.classList.toggle('dark-mode');
-    localStorage.setItem('dark', document.body.classList.contains('dark-mode') ? '1' : '0');
-  }
-  if(localStorage.getItem('dark') === '1') document.body.classList.add('dark-mode');
 </script>
 </body>
 </html>
