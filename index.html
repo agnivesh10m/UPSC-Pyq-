@@ -9,6 +9,7 @@
 
 <link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://files.catbox.moe/84df9j.jpg">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://files.catbox.moe/84df9j.jpg">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#030712">
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -567,7 +568,12 @@
         <span>🪪</span> <span id="userTopName">मेरा कार्ड</span>
       </button>
     </div>
-    <button class="top-btn" id="themeToggleBtn" onclick="toggleDark()">☀️</button>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <button class="top-btn" id="directInstallBtn" onclick="triggerAppInstall()" style="border-color: #10b981; color: #a7f3d0;">
+        <span>📲</span> <span>इंस्टॉल करें</span>
+      </button>
+      <button class="top-btn" id="themeToggleBtn" onclick="toggleDark()">☀️</button>
+    </div>
   </div>
   
   <img id="headerThumbImg" src="https://files.catbox.moe/84df9j.jpg" alt="Logo" class="logo-img-full">
@@ -692,6 +698,71 @@
 </footer>
 
 <script>
+  // INSTALL DETECTION & AUTO-HIDE WHEN ALREADY INSTALLED
+  let deferredInstallPrompt = null;
+  const INSTALLED_STORAGE_KEY = 'upsc_portal_installed_v1';
+
+  function isAppAlreadyInstalled() {
+    const isStandaloneDisplay =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone === true;
+    const isFlagSaved = localStorage.getItem(INSTALLED_STORAGE_KEY) === '1';
+    if (isStandaloneDisplay) {
+      localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
+    }
+    return isStandaloneDisplay || isFlagSaved;
+  }
+
+  function updateInstallButtonVisibility() {
+    const installBtn = document.getElementById('directInstallBtn');
+    if (!installBtn) return;
+    if (isAppAlreadyInstalled()) {
+      installBtn.style.display = 'none';
+    } else {
+      installBtn.style.display = 'inline-flex';
+    }
+  }
+
+  updateInstallButtonVisibility();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    if (isAppAlreadyInstalled()) {
+      updateInstallButtonVisibility();
+      return;
+    }
+    deferredInstallPrompt = e;
+    updateInstallButtonVisibility();
+  });
+
+  async function triggerAppInstall() {
+    if (isAppAlreadyInstalled()) {
+      updateInstallButtonVisibility();
+      return;
+    }
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choiceResult = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choiceResult && choiceResult.outcome === 'accepted') {
+        localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
+        updateInstallButtonVisibility();
+      }
+    } else {
+      showNotice(
+        "<b>सीधे ऐप इंस्टॉल करने का तरीका:</b><br><br>" +
+        "ब्राउज़र के ऊपर-दाएँ मेन्यू (<b>⋮</b>) पर टैप करें और <b>\"Add to Home screen\"</b> या <b>\"Install app\"</b> चुनें। यदि आपने पहले ही इंस्टॉल कर लिया है, तो उस ऐप आइकन से खोलने पर यह बटन अपने आप छिप जाएगा।"
+      );
+    }
+  }
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
+    updateInstallButtonVisibility();
+  });
+
   // DEFAULT DARK MODE UNLESS USER EXPLICITLY SWITCHED TO LIGHT MODE
   function syncThemeButton() {
     const btn = document.getElementById('themeToggleBtn');
