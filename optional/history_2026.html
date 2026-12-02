@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="SACHIN SHARMA">
+<meta name="copyright" content="© 2026 SACHIN SHARMA. All rights reserved.">
+<title>SACHIN SHARMA - UPSC CSE 2026 History Optional - SACHIN SHARMA</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0b0f19;
+    color: #f8fafc;
+    padding: 18px 14px 65px;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .btn-back {
+    background: #151b2b;
+    color: #f8fafc;
+    border: 1.5px solid #f59e0b;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-print {
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sheet {
+    background: #151b2b;
+    color: #f8fafc;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 22px;
+  }
+  .meta-box {
+    background: #0b0f19;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .meta-pill {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.16);
+    color: #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .meta-box h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+  .meta-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  .brand-screen {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f59e0b;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #1e293b;
+  }
+  .instruction-box {
+    background: #0b0f19;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #f1f5f9;
+  }
+  .sec-title {
+    background: #1e293b;
+    color: #f59e0b;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 900;
+    margin: 16px 0 12px;
+    border-left: 4px solid #f59e0b;
+  }
+  .q-card {
+    background: #0b0f19;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .q-card:last-child {
+    margin-bottom: 0;
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .marks-badge {
+    background: #f59e0b;
+    color: #0b0f19;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .q-hi {
+    font-size: 14px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+  .q-en {
+    font-size: 13px;
+    font-weight: 800;
+    color: #cbd5e1;
+  }
+  .map-panel {
+    margin-top: 12px;
+    background: #111827;
+    border: 1px dashed #f59e0b;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .map-img-wrap {
+    text-align: center;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .map-img-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+    margin: 0 auto;
+  }
+  .map-note {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .map-item {
+    background: #0b0f19;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+  .map-item span {
+    color: #f59e0b;
+    font-weight: 900;
+  }
+  .map-item small {
+    display: block;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  #print-container {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 18mm 12mm;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-family: Arial, sans-serif !important;
+    }
+    .wrap {
+      display: none !important;
+    }
+    #print-container {
+      display: block !important;
+      width: 100%;
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .watermark-print {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 68px;
+      font-weight: 900;
+      opacity: 0.22 !important;
+      z-index: 9999 !important;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .wm-red { color: #dc2626 !important; }
+    .wm-blue { color: #2563eb !important; }
+    .wm-pink { color: #db2777 !important; }
+
+    .print-header-box {
+      border: 2px solid #000000;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      text-align: center;
+      background: #f8fafc !important;
+      page-break-inside: avoid !important;
+    }
+    .print-header-box h2 {
+      font-size: 18px;
+      color: #000000;
+      margin-bottom: 3px;
+      font-weight: 900;
+    }
+    .print-header-box h3 {
+      font-size: 13.5px;
+      color: #1e293b;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .print-header-box p {
+      font-size: 11px;
+      color: #334155;
+      font-weight: 800;
+    }
+    .print-inst {
+      background: #f8fafc !important;
+      border-left: 3px solid #f59e0b !important;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #000000 !important;
+      page-break-inside: avoid !important;
+    }
+    .print-sec {
+      background: #f1f5f9 !important;
+      border-left: 3px solid #000000 !important;
+      padding: 6px 10px;
+      margin: 12px 0 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #000000 !important;
+      page-break-inside: avoid !important;
+    }
+    .print-q-box {
+      margin-bottom: 10px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      page-break-inside: avoid !important;
+    }
+    .print-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 900;
+      font-size: 11.5px;
+    }
+    .print-q-marks {
+      background: #f59e0b !important;
+      color: #000000 !important;
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid #000000 !important;
+      border-radius: 10px;
+      font-weight: 900 !important;
+    }
+    .print-q-text {
+      font-size: 12px;
+      font-weight: 900;
+      color: #000000 !important;
+      margin-bottom: 3px;
+    }
+    .print-q-en {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e293b !important;
+    }
+    .print-map-img {
+      max-width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      display: block;
+      margin: 6px auto 8px;
+    }
+    .page-footer-credit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ef4444;
+      padding-top: 4px;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+    .page-footer-credit .pink-tag { color: #db2777; }
+    .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+    .final-telegram-banner {
+      margin-top: 22px;
+      padding: 16px;
+      border: 3px solid #dc2626;
+      border-radius: 8px;
+      text-align: center;
+      background: #fff5f5 !important;
+      page-break-inside: avoid !important;
+    }
+    .final-telegram-banner h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #dc2626;
+      margin-bottom: 6px;
+    }
+    .final-telegram-banner a {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff !important;
+      background: #dc2626 !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="print-container">
+  <div class="watermark-print wm-red" id="printWatermark">SACHIN SHARMA</div>
+  <div id="print-content"></div>
+</div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a href="../index.html" class="btn-back">← वापस पोर्टल पर जाएं</a>
+    <button class="btn-print" onclick="runHistoryPrint()">🖨️ Print PDF Result</button>
+  </div>
+
+  <!-- PAPER I -->
+  <div class="sheet">
+    <div class="meta-box">
+      <div class="meta-pill">विवरण · UPSC CSE Mains 2026 · इतिहास वैकल्पिक (प्रश्न-पत्र-I)</div>
+      <h1>UPSC सिविल सेवा मुख्य परीक्षा 2026 — इतिहास (प्रश्न-पत्र-I)</h1>
+      <div class="meta-sub">समय : 3 घंटे | पूर्णांक : 250 अंक | कुल प्रश्न : 8 (खण्ड-A व खण्ड-B)</div>
+      <div class="brand-screen">SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+    </div>
+
+    <div class="instruction-box">
+      निर्देश: कुल पाँच प्रश्नों के उत्तर देने हैं। प्रश्न संख्या 1 और 5 अनिवार्य हैं तथा बाकी प्रश्नों में से प्रत्येक खण्ड से कम-से-कम एक प्रश्न चुनकर तीन प्रश्नों के उत्तर दीजिए। प्रत्येक प्रश्न/भाग के नियत अंक साथ दिए गए हैं।
+    </div>
+
+    <div class="sec-title">खण्ड-A / SECTION-A (प्रश्न-पत्र-I)</div>
+
+    <div class="q-card">
+      <div class="q-head">
+        <span class="q-badge">Q. 1 (मानचित्र पहचान / Map)</span>
+        <span class="marks-badge">50 अंक</span>
+      </div>
+      <div class="q-hi">1. आपको दिए गए मानचित्र पर अंकित निम्नलिखित स्थानों की पहचान कीजिए एवं अपनी प्रश्न-सह-उत्तर पुस्तिका में उनमें से प्रत्येक पर लगभग 30 शब्दों की संक्षिप्त टिप्पणी लिखिए। मानचित्र पर अंकित प्रत्येक स्थान के लिए स्थान निर्धारण संकेत क्रमानुसार नीचे दिए गए हैं :</div>
+      <div class="q-en">1. Identify the following places marked on the map supplied to you and write a short note of about 30 words on each of them in your Question-cum-Answer Booklet. Locational hints for each of the places marked on the map are given below seriatim:</div>
+
+      <div class="map-panel">
+        <div class="map-img-wrap">
+          <img src="history_2026_map.jpg" alt="UPSC History Optional 2026 Map (i) to (xx)" onerror="this.style.display='none'; document.getElementById('mapImgFallback').style.display='block';">
+          <div id="mapImgFallback" style="display:none; color:#0f172a; font-size:12px; font-weight:800; padding:12px;">
+            मानचित्र छवि (<code>optional/history_2026_map.jpg</code>) अपलोड करें या नीचे दिए गए (i) से (xx) तक के संकेतों व मानचित्र ग्रिड विवरण के अनुसार अभ्यास करें।
+          </div>
+        </div>
+        <div class="map-note">मानचित्र संदर्भ: भारत मानचित्र (Scale 1 : 14,000,000), अक्षांश ~8°N–36°N व देशांतर ~68°E–96°E के भीतर अंकित (i) से (xx) तक कुल 20 स्थल।</div>
+        <div class="map-grid" id="map-points-render"></div>
+      </div>
+    </div>
+
+    <div id="paper1-rest-render"></div>
+
+    <div class="sec-title">खण्ड-B / SECTION-B (प्रश्न-पत्र-I)</div>
+    <div id="paper1-secb-render"></div>
+  </div>
+
+  <!-- PAPER II -->
+  <div class="sheet">
+    <div class="meta-box">
+      <div class="meta-pill">विवरण · UPSC CSE Mains 2026 · इतिहास वैकल्पिक (प्रश्न-पत्र-II)</div>
+      <h1>UPSC सिविल सेवा मुख्य परीक्षा 2026 — इतिहास (प्रश्न-पत्र-II)</h1>
+      <div class="meta-sub">समय : 3 घंटे | पूर्णांक : 250 अंक | कुल प्रश्न : 8 (खण्ड 'A' व खण्ड 'B')</div>
+      <div class="brand-screen">SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+    </div>
+
+    <div class="instruction-box">
+      निर्देश: कुल पाँच प्रश्नों के उत्तर दें। प्रश्न संख्या 1 और 5 अनिवार्य हैं तथा बाकी प्रश्नों में से प्रत्येक खण्ड से कम-से-कम एक प्रश्न चुनकर किन्हीं तीन प्रश्नों के उत्तर दें।
+    </div>
+
+    <div class="sec-title">खण्ड 'A' / SECTION 'A' (प्रश्न-पत्र-II)</div>
+    <div id="paper2-seca-render"></div>
+
+    <div class="sec-title">खण्ड 'B' / SECTION 'B' (प्रश्न-पत्र-II)</div>
+    <div id="paper2-secb-render"></div>
+  </div>
+</div>
+
+<script>
+  const mapPoints = [
+    { id: "(i)", hi: "विकर्णीय नगर योजना वाला हड़प्पीय स्थल / हड़प्पीय शवाधान स्थल", en: "Harappan site with radial town planning / Harappan burial site", loc: "कच्छ/सौराष्ट्र तट क्षेत्र (~23°N, ~69°E)" },
+    { id: "(ii)", hi: "मध्यताम्रपाषाणिक स्थल", en: "Meso-Chalcolithic site", loc: "उत्तर-पश्चिमी क्षेत्र (~27.5°N, ~75°E)" },
+    { id: "(iii)", hi: "जैन गुफा चित्रकला", en: "Jain cave painting", loc: "दक्षिण भारत (~9.5°N, ~78.5°E)" },
+    { id: "(iv)", hi: "विशाल महापाषाणिक डोल्मेन समूह", en: "Large Megalithic dolmen complexes", loc: "दक्कन/कर्नाटक क्षेत्र (~15°N, ~76°E)" },
+    { id: "(v)", hi: "प्राचीन बंदरगाह", en: "Ancient port", loc: "दक्षिणी तटीय क्षेत्र (~8.5°N, ~77.5°E)" },
+    { id: "(vi)", hi: "प्राचीन राजधानी", en: "Ancient capital", loc: "दक्षिण भारत (~10.5°N, ~78°E)" },
+    { id: "(vii)", hi: "मध्यताम्रपाषाणिक स्थल", en: "Meso-Chalcolithic site", loc: "पूर्वी/ओडिशा-झारखंड सीमा क्षेत्र (~21.5°N, ~86.5°E)" },
+    { id: "(viii)", hi: "प्रारंभिक मध्यकालीन मंदिरों का समूह", en: "Group of early medieval temples", loc: "मध्य भारत/बुंदेलखंड-मालवा क्षेत्र (~25°N, ~76°E)" },
+    { id: "(ix)", hi: "प्राचीन राजधानी", en: "Ancient capital", loc: "मध्य भारत (~22.5°N, ~75.5°E)" },
+    { id: "(x)", hi: "महापाषाणिक स्थल", en: "Megalithic site", loc: "मध्य/विदर्भ-दक्कन क्षेत्र (~20.5°N, ~76.5°E)" },
+    { id: "(xi)", hi: "नवपाषाणिक स्थल", en: "Neolithic site", loc: "गंगा-विंध्य क्षेत्र (~24.5°N, ~80.5°E)" },
+    { id: "(xii)", hi: "पकी मिट्टी के छल्लेदार (वलय) कूप", en: "Terra-cotta ring wells", loc: "मध्य गंगा घाटी/बिहार क्षेत्र (~24.5°N, ~85.5°E)" },
+    { id: "(xiii)", hi: "मौर्यकालीन किला", en: "Mauryan fort", loc: "पूर्वी तटीय/ओडिशा क्षेत्र (~19.5°N, ~85°E)" },
+    { id: "(xiv)", hi: "प्राचीन बौद्ध स्थल", en: "Ancient Buddhist site", loc: "कृष्णा/तेलंगाना-आंध्र क्षेत्र (~16.5°N, ~79°E)" },
+    { id: "(xv)", hi: "मध्यपाषाणिक स्थल", en: "Mesolithic site", loc: "छोटानागपुर/झारखंड-पश्चिम बंगाल क्षेत्र (~22.5°N, ~86°E)" },
+    { id: "(xvi)", hi: "महापाषाणिक शवाधान स्थल", en: "Megalithic burial site", loc: "दक्षिण भारत (~12.5°N, ~79.5°E)" },
+    { id: "(xvii)", hi: "नवपाषाणिक राख-टीला स्थल", en: "Neolithic ash mound site", loc: "कर्नाटक/दक्कन क्षेत्र (~13.5°N, ~76.5°E)" },
+    { id: "(xviii)", hi: "मठ, स्तूप एवं शिव मंदिर के प्रमाण वाला स्थल", en: "Site with evidence of monastery, Stupa and Shiva temple", loc: "ओडिशा/पूर्व-मध्य क्षेत्र (~21°N, ~84.5°E)" },
+    { id: "(xix)", hi: "पाँच व्यावसायिक चरणों वाला ताम्रपाषाणिक एवं प्रारंभिक ऐतिहासिक स्थल", en: "Chalcolithic and early historic site with five occupational phases", loc: "उत्तर-पश्चिमी/राजस्थान-हरियाणा क्षेत्र (~26°N, ~75.5°E)" },
+    { id: "(xx)", hi: "बौद्ध स्थल", en: "Buddhist site", loc: "पूर्वोत्तर/असम-बंगाल क्षेत्र (~24.5°N, ~90.5°E)" }
+  ];
+
+  const paper1SecA = [
+    { qNo: "Q. 2(a)", marks: "15 अंक", hi: "भारत में प्रागैतिहासिक समुदायों की बसावट और आवागमन को आकार देने में भू-भाग, जलवायु और वनस्पति की भूमिका का विश्लेषण कीजिए।", en: "Analyze the role of terrain, climate and vegetation in shaping the settlement and movement of prehistoric communities in India." },
+    { qNo: "Q. 2(b)", marks: "15 अंक", hi: "\"हड़प्पीय स्थापत्य कला पर्यावरणीय अनुकूलन, तकनीकी तर्कसंगतता और शहरी सौंदर्यबोध के एक एकीकृत दृष्टिकोण को दर्शाती है, जो उपयोगिता से कहीं आगे है।\" कथन का परीक्षण कीजिए।", en: "\"Harappan architecture reflects an integrated vision of environmental adaptation, technological rationality and urban aesthetics, going beyond functionality.\" Examine the statement." },
+    { qNo: "Q. 2(c)", marks: "20 अंक", hi: "\"यूनानी लेखकों ने भारत को मुख्य रूप से राजनीतिक दृष्टिकोण से, चीनी यात्रियों ने धार्मिक दृष्टिकोण से, और अरब विद्वानों ने वैज्ञानिक तथा सांस्कृतिक दृष्टिकोण से देखा।\" टिप्पणी कीजिए।", en: "\"Greek writers viewed India largely from a political perspective, Chinese travellers from a religious perspective, and Arab scholars from a scientific and cultural perspective.\" Comment." },
+    { qNo: "Q. 3(a)", marks: "15 अंक", hi: "\"ईरानी और मेसीडोनियाई आक्रमणों ने प्रशासनिक प्रभाव, राजनीतिक परिवर्तन और सांस्कृतिक आदान-प्रदान के माध्यम से प्राचीन भारत को नया रूप दिया।\" समीक्षा कीजिए।", en: "\"The Iranian and Macedonian invasions reshaped ancient India through administrative influence, political transformation and cultural interaction.\" Review." },
+    { qNo: "Q. 3(b)", marks: "15 अंक", hi: "मौर्य साम्राज्य के पतन के पश्चात् शुंग एवं कण्व राजवंशों के शासनकाल में उत्तरी भारत में हुए राजनीतिक तथा सामाजिक-सांस्कृतिक परिवर्तनों का मूल्यांकन कीजिए।", en: "Evaluate the political and socio-cultural changes occurred in North India after the decline of the Mauryan Empire under the Shunga and Kanva Dynasties." },
+    { qNo: "Q. 3(c)", marks: "20 अंक", hi: "\"राजकीय संरक्षण और धार्मिक संस्थाओं ने नालंदा, विक्रमशिला और वल्लभी को शिक्षा के प्रमुख केन्द्रों के रूप में विकसित करने में महत्त्वपूर्ण योगदान दिया।\" प्रकाश डालिए।", en: "\"Royal patronage and religious institutions significantly contributed to the development of Nalanda, Vikramashila and Vallabhi into prominent centres of learning.\" Elucidate." },
+    { qNo: "Q. 4(a)", marks: "20 अंक", hi: "\"होयसल मंदिर स्थापत्य, दक्षिण भारतीय कला और स्थापत्य के विकास में एक विशिष्ट और अभिनव चरण को चिह्नित करता है।\" सोदाहरण समझाइए।", en: "\"Hoysala temple architecture marks a distinctive and innovative phase in the evolution of South Indian art and architecture.\" Illustrate with examples." },
+    { qNo: "Q. 4(b)", marks: "15 अंक", hi: "प्राचीन भारत की सामाजिक संस्थाओं, धार्मिक विचारों और बौद्धिक परंपराओं को आकार देने में वैदिक युग के महत्त्व का विश्लेषण कीजिए।", en: "Analyze the significance of the Vedic Age in shaping the social institutions, religious thoughts and intellectual traditions of ancient India." },
+    { qNo: "Q. 4(c)", marks: "15 अंक", hi: "\"सातवाहनों ने दक्कन क्षेत्र को न केवल उत्तर एवं दक्षिण भारत के मध्य संपर्क सूत्र बनाया, बल्कि व्यापार, नगरीकरण और सांस्कृतिक समन्वय की प्रक्रियाओं को भी सुदृढ़ किया।\" समीक्षा कीजिए।", en: "\"The Satavahanas not only served as a vital link between Northern and Southern India in the Deccan region, but also strengthened the process of trade, urbanization and cultural integration.\" Review." }
+  ];
+
+  const paper1SecB = [
+    { qNo: "Q. 5(a)", marks: "10 अंक", hi: "मेहरौली स्थित कुतुब संकुल को दिल्ली सल्तनत के अन्तर्गत स्थापत्य कला के विकास के अध्ययन हेतु एक आदर्श उदाहरण के रूप में किस सीमा तक माना जा सकता है? विश्लेषण कीजिए। (लगभग 150 शब्द)", en: "How far can the Qutub Complex at Mehrauli be considered as an ideal specimen for the study on the development of architecture under the Delhi Sultanate? Analyze. (about 150 words)" },
+    { qNo: "Q. 5(b)", marks: "10 अंक", hi: "\"चोलों की साम्राज्यवादी शक्ति के रूप में सफलता केवल उनकी प्रशासनिक दक्षता पर ही नहीं, बल्कि उनकी सुदृढ़ थलसेना एवं शक्तिशाली नौसेना पर भी आधारित थी।\" मूल्यांकन कीजिए। (लगभग 150 शब्द)", en: "\"The success of the Cholas as an imperial power rested not only on the administrative efficiency, but also on a well-organized army and a formidable navy.\" Evaluate. (about 150 words)" },
+    { qNo: "Q. 5(c)", marks: "10 अंक", hi: "मुगल चित्रकला शैली में यूरोपीय चित्रकला की किन विशेषताओं को शामिल किया गया था? क्या इससे मुगल चित्रों पर से पारंपरिक फारसी प्रभाव समाप्त हो गया था? मूल्यांकन कीजिए। (लगभग 150 शब्द)", en: "What European features were incorporated in the Mughal school of painting? Did it absolve the traditional Persian influences of the Mughal paintings? Evaluate. (about 150 words)" },
+    { qNo: "Q. 5(d)", marks: "10 अंक", hi: "\"सूफ़ियों ने एक ऐसा वातावरण पैदा किया जिसमें विभिन्न संप्रदायों और धर्मों से जुड़े लोग शांति और सद्भाव के साथ रह सकें।\" चर्चा कीजिए। (लगभग 150 शब्द)", en: "\"The Sufis created a climate in which people belonging to different sects and religions could live in peace and harmony.\" Discuss. (about 150 words)" },
+    { qNo: "Q. 5(e)", marks: "10 अंक", hi: "\"मुहम्मद बिन तुगलक की सांकेतिक मुद्रा योजना मध्यकालीन भारत में एक अभिनव आर्थिक प्रयोग थी, किंतु इसकी विफलता ने मध्यकालीन अर्थव्यवस्था में राज्य के नियन्त्रण की सीमाओं को उजागर कर दिया।\" मूल्यांकन कीजिए। (लगभग 150 शब्द)", en: "\"Muhammad-bin-Tughlaq's token currency scheme was an innovative economic experiment in medieval India, but its failure exposed the limitations of State control over the medieval economy.\" Evaluate. (about 150 words)" },
+    { qNo: "Q. 6(a)", marks: "20 अंक", hi: "राजपूतों की उत्पत्ति से संबंधित सिद्धांतों का आलोचनात्मक परीक्षण कीजिए। देशज साक्ष्य यूरोपीय सिद्धांतकारों के मतों का खंडन किस प्रकार करते हैं?", en: "Critically examine the theories on the origin of the Rajputs. How do the indigenous evidences contradict the European theorists?" },
+    { qNo: "Q. 6(b)", marks: "15 अंक", hi: "अलाउद्दीन आलम शाह द्वारा बहलोल लोदी के पक्ष में सत्ता का हस्तांतरण लोदी वंश की स्थापना में क्यों परिणत नहीं हुआ? स्पष्ट कीजिए।", en: "Why did the abdication of power by Alauddin Alam Shah in favour of Bahlol Lodi not culminate in the establishment of the Lodi Dynasty? Elucidate." },
+    { qNo: "Q. 6(c)", marks: "15 अंक", hi: "बरनी की तारीख़-ए-फ़िरोज़शाही का आलोचनात्मक विश्लेषण कीजिए तथा उसके विवरण में मौजूद कमियों की पहचान कीजिए।", en: "Critically analyze Barani's Tarikh-i-Firoz Shahi and identify the shortcomings in his account." },
+    { qNo: "Q. 7(a)", marks: "15 अंक", hi: "पुर्तगाली व्यापारी डोमिंगो पेस द्वारा कृष्णदेवराय के शासनकाल के वर्णन के आधार पर, विजयनगर साम्राज्य की सामाजिक-आर्थिक और सांस्कृतिक विशिष्टता का आकलन कीजिए।", en: "From the Portuguese merchant Domingo Paes' description of Krishnadeva-raya's reign, assess the socio-economic and cultural uniqueness of the Vijayanagara Empire." },
+    { qNo: "Q. 7(b)", marks: "20 अंक", hi: "अकबर से औरंगज़ेब तक मुगल साम्राज्य की सत्ता के गठन को रेखांकित कीजिए। मुगल राजशाही के निर्माण में फारसी राजत्व-संबंधी विचारों के प्रभावों को स्पष्ट कीजिए।", en: "Trace the formulation of the Mughal imperial authority from Akbar to Aurangzeb. Focus on the influence of Persian ideas of kingship in the construction of Mughal royalty." },
+    { qNo: "Q. 7(c)", marks: "15 अंक", hi: "\"एशिया से लेकर यूरोप तक, सिर से लेकर पाँव तक, हर कोई भारतीय वस्त्रों को ही पहने हुए था।\" वस्त्रों के विशेष संदर्भ में, भारत के विदेशी व्यापार का एक आलोचनात्मक विवरण प्रस्तुत करते हुए इस कथन की पुष्टि कीजिए।", en: "\"From Asia to Europe, from head to foot, everyone was clothed in Indian textiles.\" Qualify this statement with a critical account of India's foreign trade with special reference to textiles." },
+    { qNo: "Q. 8(a)", marks: "15 अंक", hi: "मुगलकाल में स्थापत्य कला और चित्रकला के विकास पर फारसी परम्पराओं के प्रभाव का विश्लेषण कीजिए। इन कलारूपों में भारतीय और फारसी सांस्कृतिक तत्त्वों के समन्वय की किस सीमा तक अभिव्यक्ति हुई? विवेचना कीजिए।", en: "Analyze the influence of Persian traditions on the development of architecture and painting under the Mughals. To what extent did these art forms reflect a synthesis of Indian and Persian cultural elements? Discuss." },
+    { qNo: "Q. 8(b)", marks: "20 अंक", hi: "क्या आप भारत में अठारहवीं सदी को 'अंधकार युग' मानेंगे, या आर्थिक विकास का काल? स्पष्ट कीजिए।", en: "Would you consider eighteenth century in India an era of 'Dark Age', or a period of economic growth? Elucidate." },
+    { qNo: "Q. 8(c)", marks: "15 अंक", hi: "शिवाजी से लेकर पेशवा बालाजी बाजीराव तक मराठा राजव्यवस्था के विकासक्रम को रेखांकित कीजिए। पानीपत के तीसरे युद्ध (1761) का मराठा राज्य पर क्या प्रभाव पड़ा? विश्लेषित कीजिए।", en: "Trace the trajectory of Maratha polity from Shivaji to Peshwa Balaji Baji Rao. What was the impact of the Third Battle of Panipat (1761) on the Maratha State? Analyze." }
+  ];
+
+  const paper2SecA = [
+    { qNo: "Q. 1(a)", marks: "10 अंक", hi: "\"उच्च समुद्री शक्ति इंग्लैंड का औपनिवेशिक श्रेष्ठता की संघर्ष में सबसे शक्तिशाली हथियार साबित हुई, विशेष रूप से कर्नाटिक युद्धों में।\" (लगभग 150 शब्द)", en: "\"Superior Maritime strength proved to be England's most powerful weapon in the struggle for colonial supremacy, particularly in the Carnatic Wars.\" (about 150 words)" },
+    { qNo: "Q. 1(b)", marks: "10 अंक", hi: "\"कोई भी शिक्षित भारतीय इलबर्ट बिल का सबक कभी नहीं भूला है।\" (लगभग 150 शब्द)", en: "\"No educated Indian has ever forgotten the lesson of Ilbert Bill.\" (about 150 words)" },
+    { qNo: "Q. 1(c)", marks: "10 अंक", hi: "\"स्थायी बंदोबस्त नीति का परिणाम लगान के अनुचित वितरण के रूप में सामने आया, विशेषकर तब जब कोई सर्वेक्षण नहीं हुआ था।\" (लगभग 150 शब्द)", en: "\"Permanent settlement policy resulted in an unfair distribution of assessment, particularly when there was no survey.\" (about 150 words)" },
+    { qNo: "Q. 1(d)", marks: "10 अंक", hi: "\"भारत की गरीबी न तो भूगोल की देन थी और न ही प्राकृतिक संसाधनों की कमी के कारण, बल्कि यह मूलतः विगत दो शताब्दियों के इतिहास की उपज थी।\" (लगभग 150 शब्द)", en: "\"The poverty of India was not a product of the Geography or of the lack of natural resources, it was mainly a product of the History of the last two centuries.\" (about 150 words)" },
+    { qNo: "Q. 1(e)", marks: "10 अंक", hi: "भारतीय राष्ट्रीय काँग्रेस की स्थापना को प्रोत्साहित करने में अॅलन ह्यूम का अंतिम उद्देश्य बढ़ते हुए भारतीय असंतोष के निर्गमन हेतु एक 'सुरक्षा कवच' उपलब्ध कराना था। (लगभग 150 शब्द)", en: "Alan Hume's ultimate aim in encouraging the foundation of the Indian National Congress was to provide a 'Safety Valve' for the release of growing Indian discontent. (about 150 words)" },
+    { qNo: "Q. 2(a)", marks: "20 अंक", hi: "19वीं शताब्दी के दौरान भारतीय कुटीर उद्योगों के पतन के विभिन्न कारकों को रेखांकित कीजिए।", en: "Underline the various factors for decline of the Indian cottage industries during the nineteenth century." },
+    { qNo: "Q. 2(b)", marks: "20 अंक", hi: "क्या मालाबार में मोपला विद्रोह जमींदार विरोधी और विदेशी-विरोधी असंतोष की अभिव्यक्ति था ? विवेचना कीजिए।", en: "Was the Moplah Rebellion in Malabar an expression of anti-landlord and anti-foreign discontent ? Discuss." },
+    { qNo: "Q. 2(c)", marks: "10 अंक", hi: "\"मेरे विश्वास में काँग्रेस अपने पतन की ओर बढ़ रही है और भारत में इसका शांतिपूर्ण समापन करने में मदद करना, मेरी सबसे बड़ी अभिलाषाओं में से एक है।\" टिप्पणी कीजिए।", en: "\"In my belief, congress is to tottering to its fall and one of my great ambitions which in India is to assist it to a peaceful demise.\" Comment." },
+    { qNo: "Q. 3(a)", marks: "20 अंक", hi: "'राजा राममोहन राय इतिहास में उस सजीव सेतु के रूप में खड़े हैं जिसके ऊपर से होकर भारत अपने अपरिमेय अतीत से अपने अगणनीय भविष्य की ओर अग्रसर होता है।' व्याख्या कीजिए।", en: "'Raja Rammohan Roy stands in history as the living bridge over which India marches from her unmeasured past to her incalculable future.' Explain." },
+    { qNo: "Q. 3(b)", marks: "20 अंक", hi: "'1942 का भारत छोड़ो आन्दोलन भारतीय स्वतन्त्रता संग्राम का एक निर्णायक चरण था, जिसकी पृष्ठभूमि द्वितीय विश्वयुद्ध की परिस्थितियों, औपनिवेशिक नीतियों तथा भारतीय राष्ट्रवाद के उभार में निहित थी।' विश्लेषित कीजिए।", en: "'The Quit India Movement of 1942 was a decisive phase in India's struggle for independence, rooted in the circumstances of the second world war, colonial policies and the growing strength of Indian Nationalism.' Analyse." },
+    { qNo: "Q. 3(c)", marks: "10 अंक", hi: "'19वीं शताब्दी का ओरिएंटलिस्ट एंग्लिसिस्ट विवाद भारत में औपनिवेशिक नीति के स्वरूप को निर्धारित करने वाला एक महत्वपूर्ण मोड़ था।' परीक्षण कीजिए।", en: "'The Orientalist-Anglicist controversy of the 19th century constituted a turning point in shaping colonial educational policy in India.' Examine." },
+    { qNo: "Q. 4(a)", marks: "20 अंक", hi: "1858 में ब्रिटिश राजसत्ता ने भारतीय सरकार पर सीधा नियंत्रण क्यों संभाला ? नई प्रशासनिक प्रबंधों का उल्लेख करें।", en: "Why did the British Crown assume direct control over the Indian Government in 1858? Mention the new administrative arrangements." },
+    { qNo: "Q. 4(b)", marks: "20 अंक", hi: "'सुभाष चन्द्र बोस और आजाद हिन्द फौज ने भारतीय सेना तथा जनसामान्य के मध्य राष्ट्रीय चेतना को अभूतपूर्व रूप से जागृत किया।' मूल्यांकन कीजिए।", en: "'Subhas Chandra Bose and the Indian National Army awakened an unprecedented sense of national consciousness among both the Indian armed forces and masses. Evaluate." },
+    { qNo: "Q. 4(c)", marks: "10 अंक", hi: "समुदाय विकास कार्यक्रम और पंचायतराज कार्यक्रम की शुरुआत ने ग्रामीण भारत के कल्याण को कैसे बढ़ावा दिया ? व्याख्या कीजिए।", en: "How did the introduction of Community Development Programme and Panchayat Raj Programme promote welfare of rural India? Explain." }
+  ];
+
+  const paper2SecB = [
+    { qNo: "Q. 5(a)", marks: "10 अंक", hi: "\"इमैनुअल कांट राष्ट्रवाद और उदारवाद के समर्थक थे।\" (लगभग 150 शब्द)", en: "\"Immanuel Kant was an advocate of liberalism and nationalism.\" (about 150 words)" },
+    { qNo: "Q. 5(b)", marks: "10 अंक", hi: "\"फ्रांस में कॉर्डेलियर क्लब का उत्कर्ष क्रांतिकारी संगठन के लिये महत्वपूर्ण था।\" (लगभग 150 शब्द)", en: "\"The rise of the Cordelier Club in France was significant for the revolutionary body.\" (about 150 words)" },
+    { qNo: "Q. 5(c)", marks: "10 अंक", hi: "\"जापान के औद्योगिक इतिहास में मेइजी का राज्य-काल (1868-1912) एक युगान्तकारी घटना थी।\" (लगभग 150 शब्द)", en: "\"The Meiji reign (1868-1912) was an epoch making in the industrial history of Japan.\" (about 150 words)" },
+    { qNo: "Q. 5(d)", marks: "10 अंक", hi: "\"वैश्वीकरण की प्रवृत्ति विशेषाधिकार प्राप्त सामाजिक वर्गों का पक्ष लेने और पहले से ही जो पिछड़े हुये हैं, उन्हें और अधिक हाशिये पर धकेलने की होती है।\" (लगभग 150 शब्द)", en: "\"Globalization tends to benefit the privileged sections of society and further marginalized those who are already disadvantaged.\" (about 150 words)" },
+    { qNo: "Q. 5(e)", marks: "10 अंक", hi: "'1830 की जुलाई क्रांति, फ्रांस के उदारवाद और संवैधानिक शासन की दिशा में एक महत्वपूर्ण मोड़ था।' विश्लेषित कीजिए। (लगभग 150 शब्द)", en: "'The July Revolution of 1830 marked a significant turning point in the advancement of liberalism and constitutionalism in France.' Analyse. (about 150 words)" },
+    { qNo: "Q. 6(a)", marks: "20 अंक", hi: "1815 का वियना समझौता तीन प्रमुख सिद्धांतों पर आधारित था, पुनस्थापना, वैधता तथा क्षतिपूर्ति। स्पष्ट कीजिए।", en: "The Vienna Settlement of 1815 was based on three principles, restoration, legitimacy and compensation. Elucidate." },
+    { qNo: "Q. 6(b)", marks: "20 अंक", hi: "नेपोलियन के विजय अभियान अल्पकालिक थे लेकिन उनका असैनिक कार्य ग्रेनाइट सदृश स्थायी था। व्याख्या कीजिए।", en: "The conquests of Napoleon were ephemeral but his civilian work was built on granite. Explain." },
+    { qNo: "Q. 6(c)", marks: "10 अंक", hi: "उन्नीसवीं सदी में उपनिवेशवाद के पुनरुत्थान के संदर्भ में नव-साम्राज्यवाद की विशेषताओं की समीक्षा कीजिए।", en: "Review the features of the 'New Imperialism' in the context of the revival of colonialism in the nineteenth century." },
+    { qNo: "Q. 7(a)", marks: "20 अंक", hi: "'इंग्लैण्ड की औद्योगिक क्रांति ने भारत के पारम्परिक हस्तशिल्प एवं कुटीर उद्योगों के अवनयन की प्रक्रिया की गति प्रदान की।' इस संदर्भ में भारतीय उद्योगों के पतन के कारणों एवं भारतीय अर्थव्यवस्था और समाज पर पड़ने वाले प्रभावों का आलोचनात्मक परीक्षण कीजिए।", en: "The Industrial Revolution in England accelerated the decline of traditional Indian handicrafts and cottage Industries. Critically examine the factors responsible for this decline and its impact on the Indian economy and society." },
+    { qNo: "Q. 7(b)", marks: "20 अंक", hi: "लेनिन समाजवादी क्रांति के शानदार रणनीतिकार थे। प्रमाणित कीजिए।", en: "Lenin was the brilliant strategist of the socialist revolution. Substantiate." },
+    { qNo: "Q. 7(c)", marks: "10 अंक", hi: "'राष्ट्रसंघ अन्तर्राष्ट्रीय शांति और सुरक्षा बनाए रखने के अपने उद्देश्य में सफल नहीं हो सका।' 1919-1946 के बीच इसकी विफलता के प्रमुख कारणों का विश्लेषण कीजिए।", en: "'The League of Nations failed to achieve its objectives of maintaining international peace and security.' Analyse the major factors responsible for its failure during the period 1919-1946." },
+    { qNo: "Q. 8(a)", marks: "20 अंक", hi: "'एसर्बो कानून ने इटली में लोकतान्त्रिक संस्थाओं को कमजोर करते हुये मुसोलिनी की सत्ता को सुदृढ़ करने में महत्वपूर्ण भूमिका निभाई।' परीक्षण कीजिए।", en: "'The Acerbo law played a crucial role in strengthening Mussolini's hold on power by undermining democratic institutions in Italy.' Examine." },
+    { qNo: "Q. 8(b)", marks: "20 अंक", hi: "यूरोपीय संघ ने 'सीमाओं के बिना एक यूरोप' बनाने का प्रयास किया। सविस्तार वर्णन कीजिए।", en: "The European Union sought to create 'Europe without frontiers'. Elaborate." },
+    { qNo: "Q. 8(c)", marks: "10 अंक", hi: "उत्तरी अटलांटिक संधि संगठन के मूल सिद्धांतों एवं महत्व की विवेचना कीजिए।", en: "Discuss the core principles and significance of the North Atlantic Treaty Organisation." }
+  ];
+
+  let wmStep = 0;
+  const wmClasses = ["wm-red", "wm-blue", "wm-pink"];
+
+  function renderCardsHtml(list) {
+    return list.map(item => `
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-badge">${item.qNo}</span>
+          <span class="marks-badge">${item.marks}</span>
+        </div>
+        <div class="q-hi">${item.hi}</div>
+        <div class="q-en">${item.en}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderPrintCardsHtml(list) {
+    return list.map(item => `
+      <div class="print-q-box">
+        <div class="print-q-head">
+          <span>${item.qNo}</span>
+          <span class="print-q-marks">${item.marks}</span>
+        </div>
+        <div class="print-q-text">${item.hi}</div>
+        <div class="print-q-en">${item.en}</div>
+        <div class="page-footer-credit">
+          <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+          <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function initHistoryPaper() {
+    document.getElementById("map-points-render").innerHTML = mapPoints.map(p => `
+      <div class="map-item">
+        <span>${p.id}</span> ${p.hi}
+        <div>${p.en}</div>
+        <small>${p.loc}</small>
+      </div>
+    `).join("");
+
+    document.getElementById("paper1-rest-render").innerHTML = renderCardsHtml(paper1SecA);
+    document.getElementById("paper1-secb-render").innerHTML = renderCardsHtml(paper1SecB);
+    document.getElementById("paper2-seca-render").innerHTML = renderCardsHtml(paper2SecA);
+    document.getElementById("paper2-secb-render").innerHTML = renderCardsHtml(paper2SecB);
+
+    const mapPrintList = mapPoints.map(p => `<div><strong>${p.id}</strong> ${p.hi} (${p.en}) — <em>${p.loc}</em></div>`).join("");
+
+    const printHtml = `
+      <div class="print-header-box">
+        <h2>UPSC सिविल सेवा मुख्य परीक्षा 2026 — इतिहास (वैकल्पिक)</h2>
+        <h3>HISTORY OPTIONAL (PAPER-I & PAPER-II)</h3>
+        <p>प्रत्येक प्रश्न-पत्र: समय 3 घंटे | पूर्णांक 250 अंक | कुल 8 प्रश्न</p>
+      </div>
+
+      <div class="print-sec">प्रश्न-पत्र-I · खण्ड-A · प्रश्न 1 (मानचित्र पहचान — 50 अंक)</div>
+      <div class="print-q-box">
+        <img src="history_2026_map.jpg" alt="History 2026 Map" class="print-map-img" onerror="this.style.display='none'">
+        <div class="print-q-text" style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:10.5px;">${mapPrintList}</div>
+        <div class="page-footer-credit">
+          <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+          <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+        </div>
+      </div>
+
+      ${renderPrintCardsHtml(paper1SecA)}
+      <div class="print-sec">प्रश्न-पत्र-I · खण्ड-B</div>
+      ${renderPrintCardsHtml(paper1SecB)}
+      <div class="print-sec">प्रश्न-पत्र-II · खण्ड 'A'</div>
+      ${renderPrintCardsHtml(paper2SecA)}
+      <div class="print-sec">प्रश्न-पत्र-II · खण्ड 'B'</div>
+      ${renderPrintCardsHtml(paper2SecB)}
+
+      <div class="final-telegram-banner">
+        <h1>TELEGRAM ID @Avigat1210</h1>
+        <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Official Test Solutions & Study Materials</p>
+        <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+      </div>
+    `;
+
+    document.getElementById("print-content").innerHTML = printHtml;
+  }
+
+  function runHistoryPrint() {
+    document.title = "SACHIN SHARMA - UPSC CSE 2026 History Optional - SACHIN SHARMA";
+    initHistoryPaper();
+    const wm = document.getElementById("printWatermark");
+    if (wm) {
+      wm.classList.remove("wm-red", "wm-blue", "wm-pink");
+      wm.classList.add(wmClasses[wmStep % wmClasses.length]);
+      wmStep++;
+    }
+    window.print();
+  }
+
+  initHistoryPaper();
+</script>
+</body>
+</html>
