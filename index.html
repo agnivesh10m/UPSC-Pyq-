@@ -44,7 +44,7 @@
   
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 95px; transition: background 0.3s, color 0.3s; position: relative; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 90px; transition: background 0.3s, color 0.3s; position: relative; }
   
   /* SPLASH SCREEN */
   #splashScreen {
@@ -130,6 +130,23 @@
   }
   .top-btn:hover { background: rgba(255,255,255,0.2); }
 
+  .install-highlight-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: 1.5px solid #fef3c7;
+    color: #ffffff;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: 0.2s;
+  }
+  .install-highlight-btn:active { transform: scale(0.96); }
+
   .logo-img-full { 
     width: 90px; height: auto; object-fit: contain; 
     border-radius: 12px; border: 2px solid var(--gold); margin-bottom: 10px; 
@@ -140,24 +157,6 @@
   header p { font-size: 12px; opacity: 0.85; }
   
   .container { max-width: 850px; margin: 22px auto; padding: 0 16px; position: relative; z-index: 5; }
-
-  /* UPDATE BANNER WHEN VERSION CHANGES */
-  .update-banner {
-    display: none;
-    background: linear-gradient(135deg, #1e3a8a, #0f172a);
-    color: #ffffff;
-    border: 1.5px solid var(--gold);
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-  }
-  .update-banner.show { display: flex; }
-  .update-banner span { font-size: 12.5px; font-weight: 700; line-height: 1.4; }
   
   .info-box { 
     background: var(--card); border: 1px solid var(--border); border-radius: 14px; 
@@ -193,14 +192,17 @@
     display: inline-block; background: linear-gradient(135deg, #d97706, #b45309); 
     color: white !important; padding: 7px 14px; border-radius: 6px; 
     text-decoration: none; font-size: 12px; font-weight: bold; border: none; cursor: pointer; text-align: center;
-    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3); transition: 0.2s; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.35); transition: 0.2s; white-space: nowrap;
   }
   .btn-test:active { transform: scale(0.96); }
 
   .btn-soon { 
-    display: inline-block; background: #64748b; color: white !important; 
+    display: inline-block; background: #334155; color: #cbd5e1 !important; 
     padding: 7px 12px; border-radius: 6px; text-decoration: none; font-size: 11.5px; 
-    font-weight: bold; border: none; cursor: pointer; text-align: center; opacity: 0.85; transition: 0.2s; white-space: nowrap;
+    font-weight: bold; border: 1px solid #475569; cursor: pointer; text-align: center; opacity: 0.92; transition: 0.2s; white-space: nowrap;
+  }
+  body:not(.dark-mode) .btn-soon {
+    background: #475569; color: #f8fafc !important; border-color: #334155;
   }
   .btn-soon:hover { opacity: 1; }
 
@@ -262,59 +264,6 @@
     font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 4px;
   }
 
-  /* RECURRING 30s ENGLISH INSTALL NOTIFICATION CARD */
-  .install-prompt-toast {
-    position: fixed;
-    bottom: 56px;
-    left: 12px;
-    right: 12px;
-    max-width: 520px;
-    margin: 0 auto;
-    z-index: 100003;
-    background: #0b1120;
-    color: #f8fafc;
-    border: 2px solid var(--gold);
-    border-radius: 14px;
-    padding: 14px 16px;
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
-    display: none;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .install-prompt-toast.show { display: flex; }
-  .install-toast-msg {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.45;
-    color: #fef3c7;
-  }
-  .install-toast-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .btn-install-now {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: #ffffff;
-    border: none;
-    padding: 7px 14px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .btn-dismiss-toast {
-    background: #1e293b;
-    color: #cbd5e1;
-    border: 1px solid #475569;
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
   /* BOTTOM LEFT TAG & BOTTOM RIGHT BACK-TO-TOP BUTTON */
   .sachin-bottom-tag {
     position: fixed; bottom: 10px; left: 10px; z-index: 100000;
@@ -359,6 +308,10 @@
   .modal-btn {
     background: var(--gold); color: white; border: none; padding: 10px 20px;
     border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px;
+  }
+  .modal-btn-secondary {
+    background: #334155; color: #f8fafc; border: 1px solid #64748b;
+    padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px;
   }
 
   /* DIGITAL CARD */
@@ -450,8 +403,7 @@
     }
     #splashScreen, header, .info-box, #prelimsSection, #mainsMainCards, #optionalMainCards,
     .btn-back, .btn-test, .btn-soon, .sachin-bottom-tag, .back-to-top-btn,
-    .install-prompt-toast, .update-banner, .drawer-overlay, .side-drawer,
-    .modal-overlay, footer, .no-print {
+    .install-highlight-btn, .drawer-overlay, .side-drawer, .modal-overlay, footer, .no-print {
       display: none !important;
     }
     .container {
@@ -546,14 +498,18 @@
   <button class="drawer-link" onclick="openOptionalSubject('Geography'); closeDrawer();">🌍 Optional: Geography</button>
 </aside>
 
-<!-- RECURRING 30s ENGLISH INSTALL NOTIFICATION -->
-<div class="install-prompt-toast" id="installPromptToast" role="dialog" aria-live="polite">
-  <div class="install-toast-msg">
-    📲 For a better experience, download our app.
-  </div>
-  <div class="install-toast-actions">
-    <button class="btn-dismiss-toast" onclick="dismissInstallToast()">Dismiss</button>
-    <button class="btn-install-now" onclick="triggerAppInstall()">Install</button>
+<!-- INSTALL POPUP MODAL -->
+<div class="modal-overlay" id="installPopupModal" onclick="closeInstallPopup()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="font-size:34px; margin-bottom:8px;">📲</div>
+    <h4>ऐप इंस्टॉल करें</h4>
+    <p>
+      बेहतर और तेज़ अनुभव के लिए इस पोर्टल को अपने फ़ोन की होम स्क्रीन पर ऐप के रूप में इंस्टॉल करें। इंस्टॉल हो जाने के बाद यह विकल्प और पॉप-अप अपने आप हट जाएगा।
+    </p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="modal-btn" style="background:#10b981;" onclick="triggerAppInstall()">अभी इंस्टॉल करें</button>
+      <button class="modal-btn-secondary" onclick="closeInstallPopup()">बाद में</button>
+    </div>
   </div>
 </div>
 
@@ -651,7 +607,12 @@
         <span>🪪</span> <span id="userTopName">मेरा कार्ड</span>
       </button>
     </div>
-    <button class="top-btn" id="themeToggleBtn" onclick="toggleDark()">☀️</button>
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <button class="install-highlight-btn" id="headerInstallBtn" onclick="openInstallPopup()">
+        <span>📲</span> <span>ऐप इंस्टॉल करें</span>
+      </button>
+      <button class="top-btn" id="themeToggleBtn" onclick="toggleDark()">☀️</button>
+    </div>
   </div>
   
   <img id="headerThumbImg" src="https://files.catbox.moe/84df9j.jpg" alt="Logo" class="logo-img-full">
@@ -661,12 +622,6 @@
 </header>
 
 <div class="container">
-
-  <!-- UPDATE NOTIFICATION BAR (SHOWN WHEN PORTAL_VERSION IS UPDATED) -->
-  <div class="update-banner" id="portalUpdateBanner">
-    <span>🔄 नया अपडेट उपलब्ध है! ताज़ा कंटेंट व बदलाव लागू करने के लिए अपडेट करें।</span>
-    <button class="btn-install-now" onclick="applyPortalUpdate()">अपडेट करें</button>
-  </div>
 
   <div class="info-box">
     <div><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
@@ -782,31 +737,8 @@
 </footer>
 
 <script>
-  // VERSION CHECK FOR "अपडेट करें" BANNER (INCREMENT PORTAL_VERSION WHEN YOU PUBLISH UPDATES)
-  const PORTAL_VERSION = "2026.12.02.1";
-  const VERSION_STORAGE_KEY = "upsc_portal_seen_version";
-
-  (function checkPortalUpdate() {
-    const seenVer = localStorage.getItem(VERSION_STORAGE_KEY);
-    if (!seenVer) {
-      localStorage.setItem(VERSION_STORAGE_KEY, PORTAL_VERSION);
-    } else if (seenVer !== PORTAL_VERSION) {
-      const banner = document.getElementById("portalUpdateBanner");
-      if (banner) banner.classList.add("show");
-    }
-  })();
-
-  function applyPortalUpdate() {
-    localStorage.setItem(VERSION_STORAGE_KEY, PORTAL_VERSION);
-    const url = new URL(window.location.href);
-    url.searchParams.set("v", Date.now());
-    window.location.replace(url.toString());
-  }
-
-  // RECURRING 30-SECOND INSTALL NOTIFICATION (AUTO-STOPS IF INSTALLED)
+  // INSTALL BUTTON + POPUP VISIBILITY (AUTO-HIDE WHEN INSTALLED)
   let deferredInstallPrompt = null;
-  let installReappearTimer = null;
-  let isToastDismissed = false;
   const INSTALLED_STORAGE_KEY = 'upsc_portal_installed_v1';
 
   function isAppAlreadyInstalled() {
@@ -821,60 +753,44 @@
     return isStandaloneDisplay || isFlagSaved;
   }
 
-  function clearInstallTimer() {
-    if (installReappearTimer) {
-      clearTimeout(installReappearTimer);
-      installReappearTimer = null;
+  function syncInstallUI() {
+    const btn = document.getElementById('headerInstallBtn');
+    const popup = document.getElementById('installPopupModal');
+    if (isAppAlreadyInstalled()) {
+      if (btn) btn.style.display = 'none';
+      if (popup) popup.classList.remove('active');
+    } else {
+      if (btn) btn.style.display = 'inline-flex';
     }
   }
 
-  function showInstallToast() {
+  function openInstallPopup() {
     if (isAppAlreadyInstalled()) {
-      hideInstallToastPermanently();
+      syncInstallUI();
       return;
     }
-    isToastDismissed = false;
-    clearInstallTimer();
-    const toast = document.getElementById('installPromptToast');
-    if (toast) toast.classList.add('show');
+    const popup = document.getElementById('installPopupModal');
+    if (popup) popup.classList.add('active');
   }
 
-  function dismissInstallToast() {
-    isToastDismissed = true;
-    const toast = document.getElementById('installPromptToast');
-    if (toast) toast.classList.remove('show');
-    clearInstallTimer();
-    if (!isAppAlreadyInstalled()) {
-      installReappearTimer = setTimeout(() => {
-        if (!isAppAlreadyInstalled() && isToastDismissed) {
-          showInstallToast();
-        }
-      }, 30000);
-    }
-  }
-
-  function hideInstallToastPermanently() {
-    clearInstallTimer();
-    isToastDismissed = true;
-    const toast = document.getElementById('installPromptToast');
-    if (toast) toast.classList.remove('show');
+  function closeInstallPopup() {
+    const popup = document.getElementById('installPopupModal');
+    if (popup) popup.classList.remove('active');
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     if (isAppAlreadyInstalled()) {
-      hideInstallToastPermanently();
+      syncInstallUI();
       return;
     }
     deferredInstallPrompt = e;
-    if (!isToastDismissed) {
-      showInstallToast();
-    }
+    syncInstallUI();
   });
 
   async function triggerAppInstall() {
     if (isAppAlreadyInstalled()) {
-      hideInstallToastPermanently();
+      syncInstallUI();
       return;
     }
     if (deferredInstallPrompt) {
@@ -883,14 +799,13 @@
       deferredInstallPrompt = null;
       if (choiceResult && choiceResult.outcome === 'accepted') {
         localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
-        hideInstallToastPermanently();
-      } else {
-        dismissInstallToast();
+        syncInstallUI();
       }
     } else {
+      closeInstallPopup();
       showNotice(
-        "<b>For a better experience, download our app.</b><br><br>" +
-        "ब्राउज़र के ऊपर-दाएँ मेन्यू (<b>⋮</b>) पर टैप करें और <b>\"Add to Home screen\"</b> या <b>\"Install app\"</b> चुनें। इंस्टॉल होते ही यह नोटिफिकेशन अपने आप बंद हो जाएगा।"
+        "<b>ऐप इंस्टॉल करने का तरीका:</b><br><br>" +
+        "ब्राउज़र के ऊपर-दाएँ मेन्यू (<b>⋮</b>) पर टैप करें और <b>\"Add to Home screen\"</b> या <b>\"Install app\"</b> चुनें। इंस्टॉल होते ही यह विकल्प और पॉप-अप अपने आप बंद हो जाएगा।"
       );
     }
   }
@@ -898,17 +813,16 @@
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
-    hideInstallToastPermanently();
+    syncInstallUI();
   });
 
+  syncInstallUI();
   if (!isAppAlreadyInstalled()) {
     setTimeout(() => {
-      if (!isAppAlreadyInstalled() && !isToastDismissed) {
-        showInstallToast();
+      if (!isAppAlreadyInstalled()) {
+        openInstallPopup();
       }
-    }, 1400);
-  } else {
-    hideInstallToastPermanently();
+    }, 1500);
   }
 
   // DEFAULT DARK MODE UNLESS USER EXPLICITLY SWITCHED TO LIGHT MODE
@@ -1116,6 +1030,10 @@
     // "Geography_2024": [{ qNo: "Q.1", marks: "10 अंक", text: "प्रश्न यहाँ लिखें..." }]
   };
 
+  function hasDataForKey(repoObj, key) {
+    return Array.isArray(repoObj[key]) && repoObj[key].length > 0;
+  }
+
   let activePrintLabel = "UPSC PYQ";
   let printCycleIndex = 0;
   const watermarkColors = ["wm-color-red", "wm-color-blue", "wm-color-pink"];
@@ -1146,10 +1064,14 @@
 
     let rowsHtml = '';
     for (let yr of years) {
+      const available = hasDataForKey(EXTRA_PAPERS_DATA, `${paperName}_${yr}`);
+      const actionBtn = available
+        ? `<button class="btn-test" onclick="viewCompactPaperYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>`
+        : `<button class="btn-soon" onclick="viewCompactPaperYear('${paperName.replace(/'/g, "\\'")}', ${yr})">शीघ्र उपलब्ध</button>`;
       rowsHtml += `
         <div class="year-item">
           <div><b>${paperName} ${yr}</b> <br><span>वर्ष ${yr} (2013–2026)</span></div>
-          <button class="btn-test" onclick="viewCompactPaperYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>
+          ${actionBtn}
         </div>
       `;
     }
@@ -1208,10 +1130,14 @@
 
     let rowsHtml = '';
     for (let yr of years) {
+      const available = hasDataForKey(MAINS_DATA, `${paperName}_${yr}`);
+      const actionBtn = available
+        ? `<button class="btn-test" onclick="viewMainsYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>`
+        : `<button class="btn-soon" onclick="viewMainsYear('${paperName.replace(/'/g, "\\'")}', ${yr})">शीघ्र उपलब्ध</button>`;
       rowsHtml += `
         <div class="year-item">
           <div><b>UPSC Mains ${yr}</b> <br><span>${paperName} (2013–2026)</span></div>
-          <button class="btn-test" onclick="viewMainsYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>
+          ${actionBtn}
         </div>
       `;
     }
@@ -1251,10 +1177,14 @@
 
     let rowsHtml = '';
     for (let yr of years) {
+      const available = hasDataForKey(OPTIONAL_DATA, `${subjectName}_${yr}`);
+      const actionBtn = available
+        ? `<button class="btn-test" onclick="viewOptionalYear('${subjectName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>`
+        : `<button class="btn-soon" onclick="viewOptionalYear('${subjectName.replace(/'/g, "\\'")}', ${yr})">शीघ्र उपलब्ध</button>`;
       rowsHtml += `
         <div class="year-item">
           <div><b>Optional ${yr}</b> <br><span>${subjectName} (2013–2026)</span></div>
-          <button class="btn-test" onclick="viewOptionalYear('${subjectName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>
+          ${actionBtn}
         </div>
       `;
     }
