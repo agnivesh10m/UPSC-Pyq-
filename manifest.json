@@ -1,0 +1,25 @@
+{
+  "name": "UPSC PYQ SOLVER & MASTER PORTAL | SACHIN SHARMA",
+  "short_name": "UPSC PYQ SOLVER",
+  "description": "UPSC Prelims, CSAT, Mains & Optional PYQ Master Portal by SACHIN SHARMA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#030712",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://files.catbox.moe/84df9j.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://files.catbox.moe/84df9j.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
