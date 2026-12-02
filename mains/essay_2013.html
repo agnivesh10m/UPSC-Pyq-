@@ -1,184 +1,463 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="SACHIN SHARMA">
 <meta name="copyright" content="© 2026 SACHIN SHARMA. All rights reserved.">
 <title>SACHIN SHARMA - UPSC Mains Essay 2013 - SACHIN SHARMA</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
-  body { background: #030712; color: #f9fafb; padding: 18px 14px 60px; }
-  .wrap { max-width: 820px; margin: 0 auto; }
-  .top-actions {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    flex-wrap: wrap; margin-bottom: 16px;
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #0b0f19;
+    color: #f8fafc;
+    padding: 18px 14px 65px;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
   }
   .btn-back {
-    background: #1e293b; color: #fef3c7; border: 1.5px solid #f59e0b;
-    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 800;
-    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    background: #151b2b;
+    color: #f8fafc;
+    border: 1.5px solid #f59e0b;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .btn-print {
-    background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff;
-    border: none; padding: 9px 16px; border-radius: 8px; font-size: 13px;
-    font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(217,119,6,0.35);
+    background: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
   }
-  .paper-sheet {
-    background: #ffffff; color: #0f172a; border: 2px solid #f59e0b;
-    border-radius: 14px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  .sheet {
+    background: #151b2b;
+    color: #f8fafc;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 20px 18px;
   }
-  .header-meta-box {
-    border: 1.5px solid #0f172a; border-radius: 10px; padding: 14px 16px;
-    background: #f8fafc; margin-bottom: 18px;
+  .meta-box {
+    background: #0b0f19;
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    text-align: center;
   }
   .meta-pill {
-    display: inline-block; background: #0f172a; color: #ffffff;
-    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px;
-    margin-bottom: 8px; letter-spacing: 0.4px;
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.16);
+    color: #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
   }
-  .header-meta-box h1 { font-size: 18px; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
-  .header-meta-box .sub-info { font-size: 12.5px; font-weight: 900; color: #1e293b; margin-bottom: 4px; line-height: 1.5; }
-  .header-meta-box .brand-row {
-    font-size: 12.5px; font-weight: 900; color: #b45309;
-    border-top: 1px dashed #cbd5e1; padding-top: 6px; margin-top: 6px;
+  .meta-box h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 6px;
   }
-  .print-only-link { display: none; }
-  .instruction-note {
-    background: #fef3c7; border-left: 4px solid #d97706; padding: 11px 13px;
-    font-size: 12.5px; font-weight: 900; color: #0f172a; margin-bottom: 18px;
-    border-radius: 6px; line-height: 1.6;
+  .meta-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #cbd5e1;
   }
-  .q-card {
-    border-bottom: 1.5px dashed #cbd5e1; padding: 14px 0;
+  .brand-screen {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f59e0b;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #1e293b;
   }
-  .q-card:last-child { border-bottom: none; }
-  .q-title {
-    font-size: 15px; font-weight: 900; color: #0f172a; line-height: 1.65;
+  .instruction-box {
+    background: #0b0f19;
+    border-left: 4px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #f1f5f9;
+  }
+  .topic-card {
+    background: #0b0f19;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 14px 14px;
+    margin-bottom: 12px;
+  }
+  .topic-card:last-child {
+    margin-bottom: 0;
+  }
+  .topic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-badge {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .marks-badge {
+    background: #f59e0b;
+    color: #0b0f19;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .q-hi {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 4px;
   }
   .q-en {
-    font-size: 14px; font-weight: 900; color: #0f172a; margin-top: 4px; line-height: 1.55;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #cbd5e1;
   }
 
-  .print-watermark-overlay { display: none; }
+  #print-container,
+  .print-only-block {
+    display: none;
+  }
 
   @media print {
-    @page { size: A4; margin: 14mm; }
-    body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
-    .top-actions { display: none !important; }
-    .paper-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
-    .header-meta-box, .instruction-note, .q-card, .print-only-link {
-      break-inside: avoid; page-break-inside: avoid;
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 18mm 12mm;
     }
-    .header-meta-box h1, .header-meta-box .sub-info, .instruction-note,
-    .q-title, .q-en {
-      font-weight: 900 !important; color: #000000 !important;
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-family: Arial, sans-serif !important;
     }
-    .print-only-link {
+    .wrap {
+      display: none !important;
+    }
+    #print-container {
       display: block !important;
-      margin-top: 18px;
-      padding: 12px 14px;
-      border: 1.5px solid #0f172a;
-      border-radius: 10px;
-      background: #f8fafc;
-      text-align: center;
-      font-size: 12px;
+      width: 100%;
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .watermark-print {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 68px;
       font-weight: 900;
-      color: #0f172a !important;
-      line-height: 1.6;
-    }
-    .print-only-link a, .header-meta-box .brand-row a {
-      color: #b45309 !important;
-      font-weight: 900 !important;
-      text-decoration: underline;
-    }
-    .print-watermark-overlay {
-      display: block !important; position: fixed; inset: 0; pointer-events: none; z-index: 999999;
-    }
-    .diag-wm-text {
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%) rotate(-35deg);
-      font-size: 27px; font-weight: 900; letter-spacing: 2px;
-      white-space: nowrap; opacity: 0.26; text-align: center; line-height: 1.6;
+      opacity: 0.22 !important;
+      z-index: 9999 !important;
+      white-space: nowrap;
+      pointer-events: none;
     }
     .wm-red { color: #dc2626 !important; }
     .wm-blue { color: #2563eb !important; }
     .wm-pink { color: #db2777 !important; }
+
+    .print-header-box {
+      border: 2px solid #000000;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      text-align: center;
+      background: #f8fafc !important;
+    }
+    .print-header-box h2 {
+      font-size: 18px;
+      color: #000000;
+      margin-bottom: 3px;
+      font-weight: 900;
+    }
+    .print-header-box h3 {
+      font-size: 13.5px;
+      color: #1e293b;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+    .print-header-box p {
+      font-size: 11px;
+      color: #334155;
+      font-weight: 800;
+    }
+    .print-inst {
+      background: #f8fafc !important;
+      border-left: 3px solid #f59e0b !important;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #000000 !important;
+      page-break-inside: avoid !important;
+    }
+    .print-q-box {
+      margin-bottom: 12px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      page-break-inside: avoid !important;
+    }
+    .print-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 900;
+      font-size: 11.5px;
+    }
+    .print-q-marks {
+      background: #f59e0b !important;
+      color: #000000 !important;
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid #000000 !important;
+      border-radius: 10px;
+      font-weight: 900 !important;
+    }
+    .print-q-text {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #000000 !important;
+      margin-bottom: 3px;
+    }
+    .print-q-en {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1e293b !important;
+    }
+    .page-footer-credit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ef4444;
+      padding-top: 4px;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+    .page-footer-credit .pink-tag { color: #db2777; }
+    .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+    .final-telegram-banner {
+      margin-top: 22px;
+      padding: 16px;
+      border: 3px solid #dc2626;
+      border-radius: 8px;
+      text-align: center;
+      background: #fff5f5 !important;
+      page-break-inside: avoid !important;
+    }
+    .final-telegram-banner h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #dc2626;
+      margin-bottom: 6px;
+    }
+    .final-telegram-banner a {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff !important;
+      background: #dc2626 !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 6px;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="print-watermark-overlay">
-  <div class="diag-wm-text wm-red" id="diagWm">
-    SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀<br>
-    UPSC Mains Essay 2013 · https://t.me/Avigat1210
-  </div>
+<div id="print-container">
+  <div class="watermark-print wm-red" id="printWatermark">SACHIN SHARMA</div>
+  <div id="print-content"></div>
 </div>
 
 <div class="wrap">
-  <div class="top-actions">
+  <div class="top-bar">
     <a href="../index.html" class="btn-back">← वापस पोर्टल पर जाएं</a>
-    <button class="btn-print" onclick="printWithCycle()">🖨️ PDF प्रिंट करें</button>
+    <button class="btn-print" onclick="runEssayPrint()">🖨️ Print PDF Result</button>
   </div>
 
-  <div class="paper-sheet">
-    <div class="header-meta-box">
+  <div class="sheet">
+    <div class="meta-box">
       <div class="meta-pill">विवरण · UPSC Mains · निबन्ध (Essay) · वर्ष 2013</div>
       <h1>UPSC सिविल सेवा मुख्य परीक्षा 2013 — निबन्ध (ESSAY)</h1>
-      <div class="sub-info">समय : तीन घंटे (Three Hours) | पूर्णांक : 250 अंक (किसी एक निबंध पर) | शब्द सीमा : अधिकतम 2500 शब्द</div>
-      <div class="brand-row">
-        SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀
-        <span class="print-only-link" style="display:none;">
-          | <a href="https://t.me/Avigat1210" target="_blank" rel="noopener noreferrer">https://t.me/Avigat1210</a>
-        </span>
+      <div class="meta-sub">समय : 3 घंटे | पूर्णांक : 250 अंक (किसी एक निबंध पर) | शब्द सीमा : अधिकतम 2500 शब्द</div>
+      <div class="brand-screen">SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+    </div>
+
+    <div class="instruction-box">
+      निर्देश: निम्नलिखित में से किसी एक विषय पर निबन्ध लिखें, जो 2500 शब्दों से अधिक में न हों (Write an essay on any ONE of the following topics in NOT MORE than 2500 words):
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-head">
+        <span class="q-badge">Q. 1</span>
+        <span class="marks-badge">250 अंक</span>
       </div>
-    </div>
-
-    <div class="instruction-note">
-      निर्देश: निम्नलिखित में से किसी एक विषय पर निबन्ध लिखें, जो 2500 शब्दों से अधिक में न हों — पूर्णांक : 250 अंक (Write an essay on any ONE of the following topics in NOT MORE than 2500 words):
-    </div>
-
-    <div class="q-card">
-      <div class="q-title">Q. 1: जो बदलाव आप दूसरों में देखना चाहते हैं—पहले स्वयं में लाइए (गाँधीजी)।</div>
+      <div class="q-hi">जो बदलाव आप दूसरों में देखना चाहते हैं—पहले स्वयं में लाइए (गाँधीजी)।</div>
       <div class="q-en">Be the change you want to see in others — Gandhiji.</div>
     </div>
 
-    <div class="q-card">
-      <div class="q-title">Q. 2: क्या औपनिवेशिक मानसिकता भारत की सफलता में बाधक हो रही है ?</div>
+    <div class="topic-card">
+      <div class="topic-head">
+        <span class="q-badge">Q. 2</span>
+        <span class="marks-badge">250 अंक</span>
+      </div>
+      <div class="q-hi">क्या औपनिवेशिक मानसिकता भारत की सफलता में बाधक हो रही है ?</div>
       <div class="q-en">Is the Colonial mentality hindering India's success ?</div>
     </div>
 
-    <div class="q-card">
-      <div class="q-title">Q. 3: सकल घरेलू उत्पाद (GDP) के साथ-साथ सकल घरेलू खुशहाली (GDH) देश की सम्पन्नता के मूल्यांकन के सही सूचकांक होंगे।</div>
+    <div class="topic-card">
+      <div class="topic-head">
+        <span class="q-badge">Q. 3</span>
+        <span class="marks-badge">250 अंक</span>
+      </div>
+      <div class="q-hi">सकल घरेलू उत्पाद (GDP) के साथ-साथ सकल घरेलू खुशहाली (GDH) देश की सम्पन्नता के मूल्यांकन के सही सूचकांक होंगे।</div>
       <div class="q-en">GDP (Gross Domestic Product) along with GDH (Gross Domestic Happiness) would be the right indices for judging the well-being of a country.</div>
     </div>
 
-    <div class="q-card">
-      <div class="q-title">Q. 4: राष्ट्र के विकास व सुरक्षा के लिए विज्ञान व प्रौद्योगिकी (टेक्नोलॉजी) सर्वोपचार हैं।</div>
+    <div class="topic-card">
+      <div class="topic-head">
+        <span class="q-badge">Q. 4</span>
+        <span class="marks-badge">250 अंक</span>
+      </div>
+      <div class="q-hi">राष्ट्र के विकास व सुरक्षा के लिए विज्ञान व प्रौद्योगिकी (टेक्नोलॉजी) सर्वोपचार हैं।</div>
       <div class="q-en">Science and Technology is the panacea for the growth and security of the nation.</div>
-    </div>
-
-    <div class="print-only-link">
-      <div>SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
-      <div>Official Telegram: <a href="https://t.me/Avigat1210" target="_blank" rel="noopener noreferrer">https://t.me/Avigat1210</a></div>
     </div>
   </div>
 </div>
 
 <script>
-  let wmIdx = 0;
-  const wmColors = ['wm-red', 'wm-blue', 'wm-pink'];
-  function printWithCycle() {
+  const essayTopics = [
+    {
+      qNo: "Q. 1",
+      marks: "250 अंक",
+      hi: "जो बदलाव आप दूसरों में देखना चाहते हैं—पहले स्वयं में लाइए (गाँधीजी)।",
+      en: "Be the change you want to see in others — Gandhiji."
+    },
+    {
+      qNo: "Q. 2",
+      marks: "250 अंक",
+      hi: "क्या औपनिवेशिक मानसिकता भारत की सफलता में बाधक हो रही है ?",
+      en: "Is the Colonial mentality hindering India's success ?"
+    },
+    {
+      qNo: "Q. 3",
+      marks: "250 अंक",
+      hi: "सकल घरेलू उत्पाद (GDP) के साथ-साथ सकल घरेलू खुशहाली (GDH) देश की सम्पन्नता के मूल्यांकन के सही सूचकांक होंगे।",
+      en: "GDP (Gross Domestic Product) along with GDH (Gross Domestic Happiness) would be the right indices for judging the well-being of a country."
+    },
+    {
+      qNo: "Q. 4",
+      marks: "250 अंक",
+      hi: "राष्ट्र के विकास व सुरक्षा के लिए विज्ञान व प्रौद्योगिकी (टेक्नोलॉजी) सर्वोपचार हैं।",
+      en: "Science and Technology is the panacea for the growth and security of the nation."
+    }
+  ];
+
+  let wmStep = 0;
+  const wmClasses = ["wm-red", "wm-blue", "wm-pink"];
+
+  function buildPrintSheet() {
+    let html = `
+      <div class="print-header-box">
+        <h2>UPSC सिविल सेवा मुख्य परीक्षा 2013</h2>
+        <h3>निबन्ध (ESSAY) — अनिवार्य प्रश्न-पत्र</h3>
+        <p>समय : 3 घंटे | पूर्णांक : 250 अंक (किसी एक निबंध पर) | शब्द सीमा : अधिकतम 2500 शब्द</p>
+      </div>
+      <div class="print-inst">
+        निर्देश: निम्नलिखित में से किसी एक विषय पर निबन्ध लिखें, जो 2500 शब्दों से अधिक में न हों (Write an essay on any ONE of the following topics in NOT MORE than 2500 words):
+      </div>
+    `;
+
+    essayTopics.forEach((item) => {
+      html += `
+        <div class="print-q-box">
+          <div class="print-q-head">
+            <span>${item.qNo}</span>
+            <span class="print-q-marks">${item.marks}</span>
+          </div>
+          <div class="print-q-text">${item.hi}</div>
+          <div class="print-q-en">${item.en}</div>
+          <div class="page-footer-credit">
+            <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+            <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+          </div>
+        </div>
+      `;
+    });
+
+    html += `
+      <div class="final-telegram-banner">
+        <h1>TELEGRAM ID @Avigat1210</h1>
+        <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Official Test Solutions & Study Materials</p>
+        <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+      </div>
+    `;
+
+    document.getElementById("print-content").innerHTML = html;
+  }
+
+  function runEssayPrint() {
     document.title = "SACHIN SHARMA - UPSC Mains Essay 2013 - SACHIN SHARMA";
-    const el = document.getElementById('diagWm');
-    if (el) {
-      el.classList.remove('wm-red', 'wm-blue', 'wm-pink');
-      el.classList.add(wmColors[wmIdx % wmColors.length]);
-      wmIdx++;
+    buildPrintSheet();
+    const wm = document.getElementById("printWatermark");
+    if (wm) {
+      wm.classList.remove("wm-red", "wm-blue", "wm-pink");
+      wm.classList.add(wmClasses[wmStep % wmClasses.length]);
+      wmStep++;
     }
     window.print();
   }
+
+  buildPrintSheet();
 </script>
 </body>
 </html>
