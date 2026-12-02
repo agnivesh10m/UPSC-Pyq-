@@ -42,7 +42,8 @@
   }
   
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: background 0.3s, color 0.3s; position: relative; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 85px; transition: background 0.3s, color 0.3s; position: relative; }
   
   /* SPLASH SCREEN */
   #splashScreen {
@@ -239,14 +240,31 @@
     font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 4px;
   }
 
+  /* BOTTOM LEFT TAG & BOTTOM RIGHT BACK-TO-TOP BUTTON */
   .sachin-bottom-tag {
-    position: fixed; bottom: 8px; left: 10px; z-index: 100000;
+    position: fixed; bottom: 10px; left: 10px; z-index: 100000;
     background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px);
-    border: 1px solid rgba(217, 119, 6, 0.6); padding: 5px 12px;
-    border-radius: 20px; font-size: 11px; font-weight: 800; letter-spacing: 1px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border: 1px solid rgba(217, 119, 6, 0.65); padding: 6px 12px;
+    border-radius: 20px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
   }
   .sachin-bottom-tag a { color: #fef3c7; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+
+  .back-to-top-btn {
+    position: fixed; bottom: 10px; right: 12px; z-index: 100000;
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #ffffff; border: 1.5px solid #fef3c7;
+    padding: 7px 13px; border-radius: 20px;
+    font-size: 11.5px; font-weight: 900; letter-spacing: 0.4px;
+    cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    display: inline-flex; align-items: center; gap: 4px;
+    opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .back-to-top-btn.visible {
+    opacity: 1; pointer-events: auto; transform: translateY(0);
+  }
+  .back-to-top-btn:active { transform: scale(0.94); }
 
   /* MODALS */
   .modal-overlay {
@@ -330,8 +348,18 @@
   .tele-tag { display: block; font-size: 9.5px; color: #60a5fa; font-weight: 600; }
   .signature { display: block; font-size: 9px; color: #f59e0b; letter-spacing: 1px; margin-top: 2px; }
 
-  footer { text-align: center; margin-top: 40px; padding: 20px; font-size: 12px; border-top: 1px solid var(--border); color: #64748b; line-height: 1.6; position: relative; z-index: 5; }
+  footer {
+    text-align: center; margin-top: 40px; padding: 22px 16px 36px;
+    font-size: 12px; border-top: 1px solid var(--border); color: #64748b;
+    line-height: 1.65; position: relative; z-index: 5;
+  }
   footer a { color: var(--gold); text-decoration: none; font-weight: bold; }
+  .footer-warning-box {
+    max-width: 720px; margin: 12px auto 0; padding: 10px 14px;
+    border-radius: 10px; background: rgba(217, 119, 6, 0.08);
+    border: 1px dashed rgba(217, 119, 6, 0.45);
+    font-size: 11.5px; color: var(--text);
+  }
 
   /* DIAGONAL PRINT WATERMARK LAYER (HIDDEN ON NORMAL SCREEN) */
   .print-watermark-overlay { display: none; }
@@ -344,8 +372,8 @@
       padding: 0 !important;
     }
     #splashScreen, header, .info-box, #prelimsSection, #mainsMainCards, #optionalMainCards,
-    .btn-back, .btn-test, .btn-soon, .sachin-bottom-tag, .drawer-overlay, .side-drawer,
-    .modal-overlay, footer, .no-print {
+    .btn-back, .btn-test, .btn-soon, .sachin-bottom-tag, .back-to-top-btn,
+    .drawer-overlay, .side-drawer, .modal-overlay, footer, .no-print {
       display: none !important;
     }
     .container {
@@ -403,7 +431,7 @@
   }
 </style>
 </head>
-<body>
+<body id="topPage">
 
 <!-- PRINT DIAGONAL WATERMARK CONTAINER -->
 <div class="print-watermark-overlay" id="printWatermarkLayer">
@@ -437,11 +465,17 @@
   <button class="drawer-link" onclick="openOptionalSubject('ज्योग्राफी'); closeDrawer();">🌍 Optional: ज्योग्राफी</button>
 </aside>
 
+<!-- BOTTOM LEFT BRAND TAG -->
 <div class="sachin-bottom-tag">
   <a href="https://t.me/Avigat1210" target="_blank" rel="noopener">
     <span>🥀</span> <b>SACHIN SHARMA · @Avigat1210</b>
   </a>
 </div>
+
+<!-- BOTTOM RIGHT BACK TO TOP BUTTON -->
+<button class="back-to-top-btn" id="backToTopBtn" onclick="scrollToTop()" aria-label="ऊपर जाएं">
+  ↑ ऊपर जाएं
+</button>
 
 <!-- SPLASH SCREEN -->
 <div id="splashScreen" onclick="this.style.display='none'">
@@ -613,10 +647,27 @@
 
 <footer>
   <p>© 2026 <strong>SACHIN SHARMA - UPSC MASTER PORTAL</strong> · All Rights Reserved.</p>
-  <p style="margin-top: 5px;">Official Owner ID: <a href="https://t.me/Avigat1210" target="_blank">@Avigat1210 (Telegram)</a></p>
+  <p style="margin-top: 4px;">Official Owner ID: <a href="https://t.me/Avigat1210" target="_blank">@Avigat1210 (Telegram)</a> · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</p>
+  <div class="footer-warning-box">
+    ⚠️ <strong>आवश्यक सूचना एवं स्वामित्व चेतावनी:</strong> इस पोर्टल पर उपलब्ध सभी टेस्ट सेट्स, प्रश्न-पत्र एवं पीडीएफ केवल व्यक्तिगत अध्ययन हेतु हैं। बिना पूर्व अनुमति के मूल ब्रांडिंग/वॉटरमार्क हटाना, फाइलों में फेरबदल करना या किसी अन्य चैनल/समूह पर अपने नाम से पुनः साझा करना पूर्णतः प्रतिबंधित है।
+  </div>
 </footer>
 
 <script>
+  // BACK TO TOP BUTTON VISIBILITY & SCROLL
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 280) {
+      backToTopBtn.classList.add('visible');
+    } else {
+      backToTopBtn.classList.remove('visible');
+    }
+  });
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   // 1. DYNAMIC THUMBNAIL LOADER VIA thumbnail.json
   (async function loadThumbnailFromJson() {
     try {
@@ -703,7 +754,7 @@
     if (customMsg) {
       el.innerHTML = customMsg;
     } else {
-      el.innerHTML = `प्रिय अभ्यर्थी, हम इस वर्ष के प्रश्न-पत्र को 100% शुद्धता, प्रामाणिक उत्तर कुंजी और विस्तृत समाधान के साथ तैयार करने का लगातार प्रयास कर रहे हैं。<br><br>समय के थोड़े अभाव के कारण इसे तैयार किया जा रहा है और बहुत जल्द अपलोड कर दिया जाएगा। कृपया थोड़ा धैर्य रखें और अन्य उपलब्ध वर्षों से अपना अभ्यास जारी रखें。`;
+      el.innerHTML = `प्रिय अभ्यर्थी, हम इस वर्ष के प्रश्न-पत्र को 100% शुद्धता, प्रामाणिक उत्तर कुंजी और विस्तृत समाधान के साथ तैयार करने का लगातार प्रयास कर रहे हैं।<br><br>समय के थोड़े अभाव के कारण इसे तैयार किया जा रहा है और बहुत जल्द अपलोड कर दिया जाएगा। कृपया थोड़ा धैर्य रखें और अन्य उपलब्ध वर्षों से अपना अभ्यास जारी रखें।`;
     }
     document.getElementById('noticeModal').classList.add('active');
   }
@@ -761,14 +812,12 @@
 
   buildPortal();
 
-  // 5. MAINS & OPTIONAL DATA REPOSITORY HOOK (ADD QUESTION ARRAYS HERE AS YOU UPLOAD)
+  // 5. MAINS & OPTIONAL DATA REPOSITORY HOOK
   const MAINS_DATA = {
-    // Example format when adding data:
     // "GS 1_2024": [{ qNo: "Q.1", marks: "10 अंक / 150 शब्द", text: "प्रश्न यहाँ लिखें..." }]
   };
 
   const OPTIONAL_DATA = {
-    // Example format when adding data:
     // "ज्योग्राफी_2024": [{ qNo: "Q.1", marks: "10 अंक", text: "प्रश्न यहाँ लिखें..." }]
   };
 
