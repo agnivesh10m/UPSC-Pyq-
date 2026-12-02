@@ -7,8 +7,8 @@
 <meta name="copyright" content="© 2026 SACHIN SHARMA. All rights reserved.">
 <title>UPSC PYQ SOLVER & MASTER PORTAL | SACHIN SHARMA</title>
 
-<link rel="icon" type="image/jpeg" href="https://files.catbox.moe/84df9j.jpg">
-<link rel="apple-touch-icon" href="https://files.catbox.moe/84df9j.jpg">
+<link id="dynamicFavicon" rel="icon" type="image/jpeg" href="https://files.catbox.moe/84df9j.jpg">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="https://files.catbox.moe/84df9j.jpg">
 <meta name="theme-color" content="#0d192b">
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -42,9 +42,9 @@
   }
   
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.3s, color 0.3s; position: relative; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: background 0.3s, color 0.3s; position: relative; }
   
-  /* SPLASH SCREEN: PURE CSS TIMER TO PREVENT ANY FREEZE */
+  /* SPLASH SCREEN */
   #splashScreen {
     position: fixed; inset: 0; background: #030712 !important; z-index: 999999;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -74,20 +74,55 @@
   .loader-bar::after { content: ''; display: block; width: 40%; height: 100%; background: var(--gold); animation: loadAnim 1s infinite alternate; }
   @keyframes loadAnim { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 
+  /* SIDE DRAWER MENU (3 LINES) */
+  .drawer-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100001;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+  }
+  .drawer-overlay.active { opacity: 1; pointer-events: auto; }
+  .side-drawer {
+    position: fixed; top: 0; left: -290px; width: 280px; max-width: 82vw; height: 100%;
+    background: var(--card); border-right: 2px solid var(--gold); z-index: 100002;
+    padding: 20px 16px; overflow-y: auto; transition: left 0.28s ease;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.45);
+  }
+  .side-drawer.active { left: 0; }
+  .drawer-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+  }
+  .drawer-head h3 { font-size: 15px; color: var(--gold); font-family: Georgia, serif; }
+  .drawer-close {
+    background: var(--accent); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 10px; font-weight: bold; cursor: pointer;
+  }
+  .drawer-group-title {
+    font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase;
+    margin: 14px 0 6px; letter-spacing: 0.6px;
+  }
+  body.dark-mode .drawer-group-title { color: #94a3b8; }
+  .drawer-link {
+    display: block; width: 100%; text-align: left; background: var(--accent);
+    color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    padding: 9px 12px; margin-bottom: 6px; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-decoration: none; transition: 0.15s;
+  }
+  .drawer-link:hover { border-color: var(--gold); }
+
   header { 
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
-    color: white; padding: 30px 16px 25px 16px; text-align: center; 
+    color: white; padding: 26px 16px 24px 16px; text-align: center; 
     border-bottom: 4px solid var(--gold); position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
   
   .top-bar { 
     display: flex; justify-content: space-between; align-items: center; 
-    margin-bottom: 15px; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto;
+    margin-bottom: 15px; width: 100%; max-width: 850px; margin-left: auto; margin-right: auto;
     flex-wrap: wrap; gap: 8px;
   }
   .top-btn { 
-    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); 
-    color: white; padding: 6px 14px; border-radius: 20px; cursor: pointer; 
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); 
+    color: white; padding: 6px 12px; border-radius: 20px; cursor: pointer; 
     font-size: 12px; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; 
     transition: 0.2s;
   }
@@ -114,7 +149,7 @@
 
   .section-title { font-size: 17px; margin: 26px 0 14px; border-left: 4px solid var(--gold); padding-left: 10px; color: var(--text); font-weight: 700; font-family: Georgia, serif; }
   
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   .card { 
     background: var(--card); border: 1px solid var(--border); border-radius: 14px; 
     padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); 
@@ -122,12 +157,12 @@
   }
   .card h3 { font-size: 16.5px; margin-bottom: 8px; color: var(--primary); font-family: Georgia, serif; }
   body.dark-mode .card h3 { color: #60a5fa; }
-  .card p { font-size: 12.5px; color: #64748b; margin-bottom: 15px; line-height: 1.5; }
+  .card p { font-size: 12.5px; color: #64748b; margin-bottom: 14px; line-height: 1.5; }
   body.dark-mode .card p { color: #94a3b8; }
   
   .year-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
   .year-item { 
-    display: flex; justify-content: space-between; align-items: center; 
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
     background: var(--accent); padding: 10px 14px; border-radius: 8px; 
     border: 1px solid var(--border); font-size: 12.5px; font-weight: bold; 
   }
@@ -138,16 +173,23 @@
     display: inline-block; background: linear-gradient(135deg, #d97706, #b45309); 
     color: white !important; padding: 7px 14px; border-radius: 6px; 
     text-decoration: none; font-size: 12px; font-weight: bold; border: none; cursor: pointer; text-align: center;
-    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3); transition: 0.2s;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.3); transition: 0.2s; white-space: nowrap;
   }
   .btn-test:active { transform: scale(0.96); }
 
   .btn-soon { 
     display: inline-block; background: #64748b; color: white !important; 
     padding: 7px 12px; border-radius: 6px; text-decoration: none; font-size: 11.5px; 
-    font-weight: bold; border: none; cursor: pointer; text-align: center; opacity: 0.85; transition: 0.2s;
+    font-weight: bold; border: none; cursor: pointer; text-align: center; opacity: 0.85; transition: 0.2s; white-space: nowrap;
   }
   .btn-soon:hover { opacity: 1; }
+
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent); color: var(--text); border: 1.5px solid var(--gold);
+    padding: 7px 14px; border-radius: 8px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; margin-bottom: 14px;
+  }
 
   .clean-watermark-badge {
     display: inline-block;
@@ -155,6 +197,46 @@
     color: #ffffff; font-size: 11px; font-weight: 900; letter-spacing: 2px;
     padding: 3px 10px; border-radius: 6px; margin-bottom: 8px;
     box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3); text-transform: uppercase;
+  }
+
+  /* MAINS & OPTIONAL EXPLORER PANEL */
+  .explorer-box {
+    background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
+    padding: 18px; margin-top: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  .sub-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px;
+  }
+  .sub-choice-btn {
+    background: var(--accent); color: var(--text); border: 1.5px solid var(--border);
+    padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800;
+    cursor: pointer; text-align: center; transition: 0.2s;
+  }
+  .sub-choice-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+  .questions-sheet {
+    background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1;
+    border-radius: 12px; padding: 20px; margin-top: 14px;
+  }
+  .sheet-top-meta {
+    border: 1.5px solid #0f172a; border-radius: 10px; padding: 14px;
+    margin-bottom: 18px; background: #f8fafc;
+  }
+  .sheet-top-meta .meta-tag {
+    display: inline-block; background: #0f172a; color: #ffffff;
+    font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px;
+  }
+  .sheet-top-meta h4 { font-size: 16px; color: #0f172a; margin-bottom: 4px; }
+  .sheet-top-meta .brand-line { font-size: 12px; font-weight: 800; color: #b45309; }
+  .q-block {
+    border-bottom: 1px dashed #cbd5e1; padding: 14px 0;
+  }
+  .q-block:last-child { border-bottom: none; }
+  .q-bold-title {
+    font-size: 14.5px; font-weight: 900; color: #0f172a; line-height: 1.65;
+  }
+  .q-meta-sub {
+    font-size: 11.5px; font-weight: 700; color: #475569; margin-top: 4px;
   }
 
   .sachin-bottom-tag {
@@ -250,9 +332,110 @@
 
   footer { text-align: center; margin-top: 40px; padding: 20px; font-size: 12px; border-top: 1px solid var(--border); color: #64748b; line-height: 1.6; position: relative; z-index: 5; }
   footer a { color: var(--gold); text-decoration: none; font-weight: bold; }
+
+  /* DIAGONAL PRINT WATERMARK LAYER (HIDDEN ON NORMAL SCREEN) */
+  .print-watermark-overlay { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 14mm; }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+    }
+    #splashScreen, header, .info-box, #prelimsSection, #mainsMainCards, #optionalMainCards,
+    .btn-back, .btn-test, .btn-soon, .sachin-bottom-tag, .drawer-overlay, .side-drawer,
+    .modal-overlay, footer, .no-print {
+      display: none !important;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .explorer-box, .questions-sheet {
+      display: block !important;
+      background: #ffffff !important;
+      color: #000000 !important;
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .sheet-top-meta {
+      background: #ffffff !important;
+      border: 1.5px solid #000000 !important;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .q-bold-title {
+      font-weight: 900 !important;
+      color: #000000 !important;
+    }
+    .print-watermark-overlay {
+      display: block !important;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999999;
+      overflow: hidden;
+    }
+    .diag-wm-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-35deg);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      white-space: nowrap;
+      opacity: 0.16;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .wm-color-red { color: #dc2626 !important; }
+    .wm-color-blue { color: #2563eb !important; }
+    .wm-color-pink { color: #db2777 !important; }
+  }
 </style>
 </head>
 <body>
+
+<!-- PRINT DIAGONAL WATERMARK CONTAINER -->
+<div class="print-watermark-overlay" id="printWatermarkLayer">
+  <div class="diag-wm-text wm-color-red" id="diagWatermarkText">
+    SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀<br>
+    https://t.me/Avigat1210
+  </div>
+</div>
+
+<!-- 3-LINE SIDE DRAWER MENU -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="side-drawer" id="sideDrawer">
+  <div class="drawer-head">
+    <h3>☰ UPSC MASTER MENU</h3>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+
+  <div class="drawer-group-title">Prelims & CSAT</div>
+  <a href="#prelimsSection" class="drawer-link" onclick="closeDrawer()">📘 UPSC Prelims PYQ</a>
+  <a href="#csat-list" class="drawer-link" onclick="closeDrawer()">📗 UPSC CSAT PYQ</a>
+
+  <div class="drawer-group-title">UPSC Mains Papers</div>
+  <button class="drawer-link" onclick="openMainsSubject('GS 1'); closeDrawer();">📝 UPSC GS 1</button>
+  <button class="drawer-link" onclick="openMainsSubject('GS 2'); closeDrawer();">📝 UPSC GS 2</button>
+  <button class="drawer-link" onclick="openMainsSubject('GS 3'); closeDrawer();">📝 UPSC GS 3</button>
+  <button class="drawer-link" onclick="openMainsSubject('GS 4'); closeDrawer();">📝 UPSC GS 4</button>
+
+  <div class="drawer-group-title">Optional Subjects</div>
+  <button class="drawer-link" onclick="openOptionalSubject('हिंदी साहित्य'); closeDrawer();">📚 Optional: हिंदी साहित्य</button>
+  <button class="drawer-link" onclick="openOptionalSubject('हिस्ट्री'); closeDrawer();">🏛️ Optional: हिस्ट्री</button>
+  <button class="drawer-link" onclick="openOptionalSubject('ज्योग्राफी'); closeDrawer();">🌍 Optional: ज्योग्राफी</button>
+</aside>
 
 <div class="sachin-bottom-tag">
   <a href="https://t.me/Avigat1210" target="_blank" rel="noopener">
@@ -262,7 +445,7 @@
 
 <!-- SPLASH SCREEN -->
 <div id="splashScreen" onclick="this.style.display='none'">
-  <img src="https://files.catbox.moe/84df9j.jpg" alt="SACHIN SHARMA LOGO">
+  <img id="splashThumbImg" src="https://files.catbox.moe/84df9j.jpg" alt="SACHIN SHARMA LOGO">
   <h2 style="font-size:18px; font-family:Georgia,serif; letter-spacing:1px; color:#fef3c7; margin-bottom: 6px;">SACHIN SHARMA PORTAL</h2>
   <div class="splash-credit">DEVELOPED BY SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
   <div class="loader-bar"></div>
@@ -273,7 +456,7 @@
   <div class="modal-box" onclick="event.stopPropagation()">
     <div style="font-size:32px; margin-bottom:6px;">⏳</div>
     <h4>शीघ्र उपलब्ध कराया जा रहा है!</h4>
-    <p>
+    <p id="noticeModalText">
       प्रिय अभ्यर्थी, हम इस वर्ष के प्रश्न-पत्र को 100% शुद्धता, प्रामाणिक उत्तर कुंजी और विस्तृत समाधान के साथ तैयार करने का लगातार प्रयास कर रहे हैं।<br><br>
       समय के थोड़े अभाव के कारण इसे तैयार किया जा रहा है और बहुत जल्द अपलोड कर दिया जाएगा। कृपया थोड़ा धैर्य रखें और अन्य उपलब्ध वर्षों से अपना अभ्यास जारी रखें।
     </p>
@@ -335,7 +518,8 @@
   <div style="margin-bottom: 6px;"><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
 
   <div class="top-bar">
-    <div style="display: flex; gap: 8px; align-items: center;">
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <button class="top-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
       <a href="https://t.me/Avigat1210" target="_blank" rel="noopener" class="top-btn"><span>🥀</span> @Avigat1210</a>
       <button class="top-btn" onclick="openAspirantCard()" style="border-color: var(--gold); color: #fef3c7;">
         <span>🪪</span> <span id="userTopName">मेरा कार्ड</span>
@@ -344,10 +528,10 @@
     <button class="top-btn" onclick="toggleDark()">🌙</button>
   </div>
   
-  <img src="https://files.catbox.moe/84df9j.jpg" alt="Logo" class="logo-img-full">
+  <img id="headerThumbImg" src="https://files.catbox.moe/84df9j.jpg" alt="Logo" class="logo-img-full">
   
   <h1>𝚾 𝚫 𝚬 𝚸 · ༎🥀 — UPSC PYQ SOLVER & MASTER PORTAL</h1>
-  <p>संचालित एवं प्रबंधितकर्ता: <strong>SACHIN SHARMA</strong> (Official Prelims Test Series 2013-2026)</p>
+  <p>संचालित एवं प्रबंधितकर्ता: <strong>SACHIN SHARMA</strong> (Official Prelims, Mains & Optional Archive 2013-2026)</p>
 </header>
 
 <div class="container">
@@ -356,27 +540,73 @@
     <div><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
     <h3>🎯 UPSC PYQ & Test Portal Ki Karyapranali:</h3>
     <p>
-      इस पोर्टल पर संघ लोक सेवा आयोग (UPSC) की प्रारंभिक परीक्षा के पिछले 14 वर्षों (2013-2026) के प्रश्न-पत्र उपलब्ध कराए जा रहे हैं। प्रत्येक प्रश्न-पत्र में रियल-टाइम परीक्षा इंजन, आधिकारिक उत्तर कुंजी, विस्तृत समाधान, नकारात्मक अंकन (+2/-0.66 GS एवं +2.5/-0.83 CSAT) और परिणाम का A4 साइज़ PDF प्रिंट आउट की सुविधा दी गई है।
+      इस पोर्टल पर संघ लोक सेवा आयोग (UPSC) की प्रारंभिक परीक्षा, मुख्य परीक्षा (GS 1–4) तथा वैकल्पिक विषयों (Optional) के पिछले 14 वर्षों (2013-2026) के प्रश्न-पत्र व्यवस्थित रूप से उपलब्ध कराए जा रहे हैं। Prelims और CSAT में रियल-टाइम टेस्ट इंजन (+2/-0.66 GS एवं +2.5/-0.83 CSAT) तथा Mains व Optional में बोल्ड प्रश्न व प्रिंट/PDF सुविधा दी गई है।
     </p>
   </div>
 
-  <div class="section-title">📂 Prelims Previous Years Question Papers (2013 - 2026)</div>
-  
-  <div class="grid">
-    <!-- General Studies Paper 1 (2026 to 2013) -->
-    <div class="card">
-      <div><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
-      <h3>Prelims GS Paper 1</h3>
-      <p>General Studies Paper-1 के 2013 से 2026 तक के वर्षवार ओरिजिनल सेट्स, टाइमर और आधिकारिक उत्तर कुंजी के साथ।</p>
-      <div class="year-list" id="gs-list"></div>
-    </div>
+  <!-- PRELIMS & CSAT SECTION -->
+  <div id="prelimsSection">
+    <div class="section-title">📂 Prelims Previous Years Question Papers (2013 - 2026)</div>
+    
+    <div class="grid">
+      <!-- General Studies Paper 1 (2026 to 2013) -->
+      <div class="card">
+        <div><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
+        <h3>Prelims GS Paper 1</h3>
+        <p>General Studies Paper-1 के 2013 से 2026 तक के वर्षवार ओरिजिनल सेट्स, टाइमर और आधिकारिक उत्तर कुंजी के साथ।</p>
+        <div class="year-list" id="gs-list"></div>
+      </div>
 
-    <!-- CSAT Paper 2 (2026 to 2013) -->
-    <div class="card">
-      <h3>Prelims CSAT Paper 2</h3>
-      <p>Civil Services Aptitude Test (CSAT) के वर्षवार प्रैक्टिस सेट्स, कॉम्प्रिहेंशन, रीजनिंग और क्वांट व्याख्या सहित।</p>
-      <div class="year-list" id="csat-list"></div>
+      <!-- CSAT Paper 2 (2026 to 2013) -->
+      <div class="card">
+        <h3>Prelims CSAT Paper 2</h3>
+        <p>Civil Services Aptitude Test (CSAT) के वर्षवार प्रैक्टिस सेट्स, कॉम्प्रिहेंशन, रीजनिंग और क्वांट व्याख्या सहित।</p>
+        <div class="year-list" id="csat-list"></div>
+      </div>
     </div>
+  </div>
+
+  <!-- MAINS SECTION (GS 1 TO GS 4) -->
+  <div id="mainsSection">
+    <div class="section-title">📝 UPSC Mains Papers (GS 1 - GS 4)</div>
+    <div id="mainsMainCards" class="grid">
+      <div class="card">
+        <h3>GS Paper 1</h3>
+        <p>भारतीय विरासत और संस्कृति, विश्व का इतिहास एवं समाज तथा भूगोल (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('GS 1')">देखें (2013–2026) →</button>
+      </div>
+      <div class="card">
+        <h3>GS Paper 2</h3>
+        <p>शासन, संविधान, राजव्यवस्था, सामाजिक न्याय तथा अंतर्राष्ट्रीय संबंध (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('GS 2')">देखें (2013–2026) →</button>
+      </div>
+      <div class="card">
+        <h3>GS Paper 3</h3>
+        <p>प्रौद्योगिकी, आर्थिक विकास, जैव विविधता, पर्यावरण, सुरक्षा एवं आपदा प्रबंधन (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('GS 3')">देखें (2013–2026) →</button>
+      </div>
+      <div class="card">
+        <h3>GS Paper 4</h3>
+        <p>नीतिशास्त्र, सत्यनिष्ठा और अभिरुचि / केस स्टडीज (2013–2026)।</p>
+        <button class="btn-test" onclick="openMainsSubject('GS 4')">देखें (2013–2026) →</button>
+      </div>
+    </div>
+    <div id="mainsExplorer" style="display:none;"></div>
+  </div>
+
+  <!-- OPTIONAL SECTION -->
+  <div id="optionalSection">
+    <div class="section-title">🎓 UPSC Optional Subjects (2013 - 2026)</div>
+    <div id="optionalMainCards" class="card">
+      <h3>वैकल्पिक विषय चुनें (Optional Subjects)</h3>
+      <p>हिंदी साहित्य, हिस्ट्री और ज्योग्राफी के 2013 से 2026 तक के प्रश्न-पत्रों के लिए विषय चुनें।</p>
+      <div class="sub-grid">
+        <button class="sub-choice-btn" onclick="openOptionalSubject('हिंदी साहित्य')">📚 हिंदी साहित्य</button>
+        <button class="sub-choice-btn" onclick="openOptionalSubject('हिस्ट्री')">🏛️ हिस्ट्री</button>
+        <button class="sub-choice-btn" onclick="openOptionalSubject('ज्योग्राफी')">🌍 ज्योग्राफी</button>
+      </div>
+    </div>
+    <div id="optionalExplorer" style="display:none;"></div>
   </div>
 
 </div>
@@ -387,6 +617,40 @@
 </footer>
 
 <script>
+  // 1. DYNAMIC THUMBNAIL LOADER VIA thumbnail.json
+  (async function loadThumbnailFromJson() {
+    try {
+      const res = await fetch("thumbnail.json?v=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        const imgUrl = data.thumbnail_url || data.url || data.image;
+        if (imgUrl && typeof imgUrl === "string") {
+          const hImg = document.getElementById("headerThumbImg");
+          const sImg = document.getElementById("splashThumbImg");
+          const fav = document.getElementById("dynamicFavicon");
+          const appIcon = document.getElementById("dynamicAppleIcon");
+          if (hImg) hImg.src = imgUrl;
+          if (sImg) sImg.src = imgUrl;
+          if (fav) fav.href = imgUrl;
+          if (appIcon) appIcon.href = imgUrl;
+        }
+      }
+    } catch (err) {
+      // Keep default thumbnail if thumbnail.json is not yet present
+    }
+  })();
+
+  // 2. DRAWER CONTROLS
+  function openDrawer() {
+    document.getElementById('drawerOverlay').classList.add('active');
+    document.getElementById('sideDrawer').classList.add('active');
+  }
+  function closeDrawer() {
+    document.getElementById('drawerOverlay').classList.remove('active');
+    document.getElementById('sideDrawer').classList.remove('active');
+  }
+
+  // 3. USER CARD & AUTH CONTROLS
   function getUserData() {
     try {
       const saved = localStorage.getItem('upsc_logged_user');
@@ -431,9 +695,18 @@
     }
   }
 
+  // 4. PRELIMS & CSAT BUILDER (2026 TO 2013)
   const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013];
 
-  function showNotice() { document.getElementById('noticeModal').classList.add('active'); }
+  function showNotice(customMsg) {
+    const el = document.getElementById('noticeModalText');
+    if (customMsg) {
+      el.innerHTML = customMsg;
+    } else {
+      el.innerHTML = `प्रिय अभ्यर्थी, हम इस वर्ष के प्रश्न-पत्र को 100% शुद्धता, प्रामाणिक उत्तर कुंजी और विस्तृत समाधान के साथ तैयार करने का लगातार प्रयास कर रहे हैं。<br><br>समय के थोड़े अभाव के कारण इसे तैयार किया जा रहा है और बहुत जल्द अपलोड कर दिया जाएगा। कृपया थोड़ा धैर्य रखें और अन्य उपलब्ध वर्षों से अपना अभ्यास जारी रखें。`;
+    }
+    document.getElementById('noticeModal').classList.add('active');
+  }
   function closeNotice() { document.getElementById('noticeModal').classList.remove('active'); }
 
   async function checkFileExists(url) {
@@ -450,7 +723,6 @@
     const csatList = document.getElementById('csat-list');
 
     for (let yr of years) {
-      // 1. GS Paper 1
       const gsUrl = `prelims/gs1_${yr}.html`;
       const gsItem = document.createElement('div');
       gsItem.className = 'year-item';
@@ -468,7 +740,6 @@
         });
       }
 
-      // 2. CSAT Paper 2
       const csatUrl = `prelims/csat_${yr}.html`;
       const csatItem = document.createElement('div');
       csatItem.className = 'year-item';
@@ -488,8 +759,158 @@
     }
   }
 
-  // BUILD PORTAL IMMEDIATELY
   buildPortal();
+
+  // 5. MAINS & OPTIONAL DATA REPOSITORY HOOK (ADD QUESTION ARRAYS HERE AS YOU UPLOAD)
+  const MAINS_DATA = {
+    // Example format when adding data:
+    // "GS 1_2024": [{ qNo: "Q.1", marks: "10 अंक / 150 शब्द", text: "प्रश्न यहाँ लिखें..." }]
+  };
+
+  const OPTIONAL_DATA = {
+    // Example format when adding data:
+    // "ज्योग्राफी_2024": [{ qNo: "Q.1", marks: "10 अंक", text: "प्रश्न यहाँ लिखें..." }]
+  };
+
+  let activePrintLabel = "UPSC PYQ";
+  let printCycleIndex = 0;
+  const watermarkColors = ["wm-color-red", "wm-color-blue", "wm-color-pink"];
+
+  function applyPrintBranding(labelText) {
+    activePrintLabel = labelText;
+    const wmEl = document.getElementById("diagWatermarkText");
+    if (wmEl) {
+      wmEl.classList.remove("wm-color-red", "wm-color-blue", "wm-color-pink");
+      wmEl.classList.add(watermarkColors[printCycleIndex % watermarkColors.length]);
+      wmEl.innerHTML = `SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀<br>${labelText} · https://t.me/Avigat1210`;
+    }
+    const cleanFileName = `SACHIN SHARMA - ${labelText} - SACHIN SHARMA`;
+    document.title = cleanFileName;
+  }
+
+  function triggerCustomPrint(labelText) {
+    applyPrintBranding(labelText);
+    printCycleIndex++;
+    window.print();
+  }
+
+  // MAINS NAVIGATION
+  function openMainsSubject(paperName) {
+    document.getElementById('mainsMainCards').style.display = 'none';
+    const exp = document.getElementById('mainsExplorer');
+    exp.style.display = 'block';
+
+    let rowsHtml = '';
+    for (let yr of years) {
+      rowsHtml += `
+        <div class="year-item">
+          <div><b>UPSC Mains ${yr}</b> <br><span>${paperName} (2013–2026)</span></div>
+          <button class="btn-test" onclick="viewMainsYear('${paperName}', ${yr})">देखें →</button>
+        </div>
+      `;
+    }
+
+    exp.innerHTML = `
+      <div class="explorer-box">
+        <button class="btn-back" onclick="closeMainsExplorer()">← वापस Mains पेपर्स पर जाएं</button>
+        <h3 style="color:var(--primary); margin-bottom:10px;">${paperName} — वर्ष चुनें (2013–2026)</h3>
+        <div class="year-list">${rowsHtml}</div>
+      </div>
+    `;
+    exp.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function closeMainsExplorer() {
+    document.getElementById('mainsExplorer').style.display = 'none';
+    document.getElementById('mainsExplorer').innerHTML = '';
+    document.getElementById('mainsMainCards').style.display = 'grid';
+  }
+
+  function viewMainsYear(paperName, yr) {
+    const key = `${paperName}_${yr}`;
+    const qList = MAINS_DATA[key];
+    if (!qList || !qList.length) {
+      showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
+      return;
+    }
+    renderQuestionSheet('mainsExplorer', `Mains ${paperName}`, yr, qList, () => openMainsSubject(paperName), '← वर्ष सूची पर वापस जाएं');
+  }
+
+  // OPTIONAL NAVIGATION
+  function openOptionalSubject(subjectName) {
+    document.getElementById('optionalMainCards').style.display = 'none';
+    const exp = document.getElementById('optionalExplorer');
+    exp.style.display = 'block';
+
+    let rowsHtml = '';
+    for (let yr of years) {
+      rowsHtml += `
+        <div class="year-item">
+          <div><b>Optional ${yr}</b> <br><span>${subjectName} (2013–2026)</span></div>
+          <button class="btn-test" onclick="viewOptionalYear('${subjectName}', ${yr})">देखें →</button>
+        </div>
+      `;
+    }
+
+    exp.innerHTML = `
+      <div class="explorer-box">
+        <button class="btn-back" onclick="closeOptionalExplorer()">← वापस वैकल्पिक विषयों पर जाएं</button>
+        <h3 style="color:var(--primary); margin-bottom:10px;">Optional: ${subjectName} — वर्ष चुनें (2013–2026)</h3>
+        <div class="year-list">${rowsHtml}</div>
+      </div>
+    `;
+    exp.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function closeOptionalExplorer() {
+    document.getElementById('optionalExplorer').style.display = 'none';
+    document.getElementById('optionalExplorer').innerHTML = '';
+    document.getElementById('optionalMainCards').style.display = 'block';
+  }
+
+  function viewOptionalYear(subjectName, yr) {
+    const key = `${subjectName}_${yr}`;
+    const qList = OPTIONAL_DATA[key];
+    if (!qList || !qList.length) {
+      showNotice(`<b>Optional — ${subjectName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
+      return;
+    }
+    renderQuestionSheet('optionalExplorer', `Optional ${subjectName}`, yr, qList, () => openOptionalSubject(subjectName), '← वर्ष सूची पर वापस जाएं');
+  }
+
+  // RENDER BOLD QUESTIONS + TOP HEADER + PRINT/PDF BUTTON
+  function renderQuestionSheet(targetId, categoryLabel, yr, qList, backFn, backLabel) {
+    const labelText = `${categoryLabel} - ${yr}`;
+    applyPrintBranding(labelText);
+
+    const blocksHtml = qList.map((item, idx) => `
+      <div class="q-block">
+        <div class="q-bold-title">${item.qNo || ('प्रश्न ' + (idx + 1))}: ${item.text}</div>
+        ${item.marks ? `<div class="q-meta-sub">${item.marks}</div>` : ''}
+      </div>
+    `).join('');
+
+    const container = document.getElementById(targetId);
+    container.innerHTML = `
+      <div class="explorer-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <button class="btn-back" id="sheetBackBtn" style="margin-bottom:0;">${backLabel}</button>
+          <button class="btn-test" onclick="triggerCustomPrint('${labelText.replace(/'/g, "\\'")}')">🖨️ PDF प्रिंट करें</button>
+        </div>
+
+        <div class="questions-sheet">
+          <div class="sheet-top-meta">
+            <div class="meta-tag">विवरण · ${categoryLabel} · वर्ष ${yr}</div>
+            <h4>UPSC ${categoryLabel} — प्रश्न पत्र (${yr})</h4>
+            <div class="brand-line">SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀 | https://t.me/Avigat1210</div>
+          </div>
+          ${blocksHtml}
+        </div>
+      </div>
+    `;
+    document.getElementById('sheetBackBtn').onclick = backFn;
+    container.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   function toggleDark() {
     document.body.classList.toggle('dark-mode');
