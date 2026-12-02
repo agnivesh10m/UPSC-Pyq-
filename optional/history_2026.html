@@ -168,7 +168,7 @@
   .map-panel {
     margin-top: 12px;
     background: #111827;
-    border: 1px dashed #f59e0b;
+    border: 1.5px solid #f59e0b;
     border-radius: 10px;
     padding: 12px;
   }
@@ -176,21 +176,23 @@
     text-align: center;
     background: #ffffff;
     border-radius: 8px;
-    padding: 8px;
+    padding: 10px;
     margin-bottom: 10px;
   }
   .map-img-wrap img {
+    width: 100%;
     max-width: 100%;
     height: auto;
     border-radius: 6px;
     display: block;
     margin: 0 auto;
+    filter: contrast(1.15);
   }
   .map-note {
     font-size: 11.5px;
     color: #cbd5e1;
     margin-bottom: 10px;
-    font-weight: 700;
+    font-weight: 800;
   }
   .map-grid {
     display: grid;
@@ -313,6 +315,23 @@
       border-bottom: 1px solid #cbd5e1;
       page-break-inside: avoid !important;
     }
+    .print-map-sheet {
+      border: 1.5px solid #000000;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+      background: #ffffff !important;
+      page-break-inside: avoid !important;
+    }
+    .print-map-img {
+      width: 100%;
+      max-width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 4px auto 10px;
+      filter: contrast(1.15);
+    }
     .print-q-head {
       display: flex;
       justify-content: space-between;
@@ -340,13 +359,6 @@
       font-size: 11px;
       font-weight: 800;
       color: #1e293b !important;
-    }
-    .print-map-img {
-      max-width: 100%;
-      max-height: 260px;
-      object-fit: contain;
-      display: block;
-      margin: 6px auto 8px;
     }
     .page-footer-credit {
       display: flex;
@@ -429,10 +441,7 @@
 
       <div class="map-panel">
         <div class="map-img-wrap">
-          <img src="history_2026_map.jpg" alt="UPSC History Optional 2026 Map (i) to (xx)" onerror="this.style.display='none'; document.getElementById('mapImgFallback').style.display='block';">
-          <div id="mapImgFallback" style="display:none; color:#0f172a; font-size:12px; font-weight:800; padding:12px;">
-            मानचित्र छवि (<code>optional/history_2026_map.jpg</code>) अपलोड करें या नीचे दिए गए (i) से (xx) तक के संकेतों व मानचित्र ग्रिड विवरण के अनुसार अभ्यास करें।
-          </div>
+          <img src="https://files.catbox.moe/nk0m7l.jpg" alt="UPSC History Optional 2026 Map (i) to (xx)">
         </div>
         <div class="map-note">मानचित्र संदर्भ: भारत मानचित्र (Scale 1 : 14,000,000), अक्षांश ~8°N–36°N व देशांतर ~68°E–96°E के भीतर अंकित (i) से (xx) तक कुल 20 स्थल।</div>
         <div class="map-grid" id="map-points-render"></div>
@@ -467,6 +476,8 @@
 </div>
 
 <script>
+  const MAP_IMAGE_URL = "https://files.catbox.moe/nk0m7l.jpg";
+
   const mapPoints = [
     { id: "(i)", hi: "विकर्णीय नगर योजना वाला हड़प्पीय स्थल / हड़प्पीय शवाधान स्थल", en: "Harappan site with radial town planning / Harappan burial site", loc: "कच्छ/सौराष्ट्र तट क्षेत्र (~23°N, ~69°E)" },
     { id: "(ii)", hi: "मध्यताम्रपाषाणिक स्थल", en: "Meso-Chalcolithic site", loc: "उत्तर-पश्चिमी क्षेत्र (~27.5°N, ~75°E)" },
@@ -610,8 +621,8 @@
       </div>
 
       <div class="print-sec">प्रश्न-पत्र-I · खण्ड-A · प्रश्न 1 (मानचित्र पहचान — 50 अंक)</div>
-      <div class="print-q-box">
-        <img src="history_2026_map.jpg" alt="History 2026 Map" class="print-map-img" onerror="this.style.display='none'">
+      <div class="print-map-sheet">
+        <img src="${MAP_IMAGE_URL}" alt="History 2026 Map" class="print-map-img">
         <div class="print-q-text" style="display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:10.5px;">${mapPrintList}</div>
         <div class="page-footer-credit">
           <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
