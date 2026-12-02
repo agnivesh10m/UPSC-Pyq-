@@ -205,6 +205,9 @@
     background: var(--card); border: 2px solid var(--gold); border-radius: 14px;
     padding: 18px; margin-top: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08);
   }
+  .compact-year-drawer {
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+  }
   .sub-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 10px;
   }
@@ -460,9 +463,9 @@
   <button class="drawer-link" onclick="openMainsSubject('GS 2'); closeDrawer();">📝 UPSC GS 2</button>
   <button class="drawer-link" onclick="openMainsSubject('GS 3'); closeDrawer();">📝 UPSC GS 3</button>
   <button class="drawer-link" onclick="openMainsSubject('GS 4'); closeDrawer();">📝 UPSC GS 4</button>
-  <button class="drawer-link" onclick="openMainsSubject('Essay'); closeDrawer();">✍️ UPSC Essay (निबंध)</button>
-  <button class="drawer-link" onclick="openMainsSubject('Compulsory Hindi'); closeDrawer();">📖 Compulsory Hindi (हिंदी अनिवार्य)</button>
-  <button class="drawer-link" onclick="openMainsSubject('Compulsory English'); closeDrawer();">📕 Compulsory English (अंग्रेजी अनिवार्य)</button>
+  <button class="drawer-link" onclick="openCompactPaperDrawer('Essay'); closeDrawer();">✍️ Essay (2013–2026)</button>
+  <button class="drawer-link" onclick="openCompactPaperDrawer('Compulsory Hindi'); closeDrawer();">📖 Compulsory Hindi (2013–2026)</button>
+  <button class="drawer-link" onclick="openCompactPaperDrawer('Compulsory English'); closeDrawer();">📕 Compulsory English (2013–2026)</button>
 
   <div class="drawer-group-title">Optional Subjects</div>
   <button class="drawer-link" onclick="openOptionalSubject('Hindi Literature'); closeDrawer();">📚 Optional: Hindi Literature</button>
@@ -579,7 +582,7 @@
     <div><span class="clean-watermark-badge">SACHIN SHARMA</span></div>
     <h3>🎯 UPSC PYQ & Test Portal Ki Karyapranali:</h3>
     <p>
-      इस पोर्टल पर संघ लोक सेवा आयोग (UPSC) की प्रारंभिक परीक्षा, मुख्य परीक्षा (GS 1–4, Essay, Compulsory Hindi & English) तथा वैकल्पिक विषयों (Hindi Literature, History, Geography) के पिछले 14 वर्षों (2013-2026) के प्रश्न-पत्र व्यवस्थित रूप से उपलब्ध कराए जा रहे हैं। Prelims और CSAT में रियल-टाइम टेस्ट इंजन (+2/-0.66 GS एवं +2.5/-0.83 CSAT) तथा Mains व Optional में बोल्ड प्रश्न व प्रिंट/PDF सुविधा दी गई है।
+      इस पोर्टल पर संघ लोक सेवा आयोग (UPSC) की प्रारंभिक परीक्षा, मुख्य परीक्षा (GS 1–4, Essay, Compulsory Hindi & Compulsory English) तथा वैकल्पिक विषयों (Hindi Literature, History, Geography) के पिछले 14 वर्षों (2013-2026) के प्रश्न-पत्र व्यवस्थित रूप से उपलब्ध कराए जा रहे हैं। Prelims और CSAT में रियल-टाइम टेस्ट इंजन (+2/-0.66 GS एवं +2.5/-0.83 CSAT) तथा Mains व Optional में बोल्ड प्रश्न व प्रिंट/PDF सुविधा दी गई है।
     </p>
   </div>
 
@@ -605,9 +608,9 @@
     </div>
   </div>
 
-  <!-- MAINS SECTION (GS 1-4, ESSAY, COMPULSORY HINDI & ENGLISH) -->
+  <!-- MAINS SECTION (GS 1 TO GS 4 KEPT AS-IS) -->
   <div id="mainsSection">
-    <div class="section-title">📝 UPSC Mains Papers (GS 1 - 4, Essay & Compulsory Papers)</div>
+    <div class="section-title">📝 UPSC Mains Papers (GS 1 - GS 4)</div>
     <div id="mainsMainCards" class="grid">
       <div class="card">
         <h3>GS Paper 1</h3>
@@ -629,23 +632,38 @@
         <p>नीतिशास्त्र, सत्यनिष्ठा और अभिरुचि / केस स्टडीज (2013–2026)।</p>
         <button class="btn-test" onclick="openMainsSubject('GS 4')">देखें (2013–2026) →</button>
       </div>
-      <div class="card">
-        <h3>Essay (निबंध)</h3>
-        <p>UPSC Mains Essay प्रश्न-पत्र के वर्षवार विषय (2013–2026)।</p>
-        <button class="btn-test" onclick="openMainsSubject('Essay')">देखें (2013–2026) →</button>
-      </div>
-      <div class="card">
-        <h3>Compulsory Hindi (हिंदी अनिवार्य)</h3>
-        <p>अनिवार्य भारतीय भाषा — हिंदी प्रश्न-पत्र (2013–2026)।</p>
-        <button class="btn-test" onclick="openMainsSubject('Compulsory Hindi')">देखें (2013–2026) →</button>
-      </div>
-      <div class="card">
-        <h3>Compulsory English (अंग्रेजी अनिवार्य)</h3>
-        <p>अनिवार्य अंग्रेजी प्रश्न-पत्र (2013–2026)।</p>
-        <button class="btn-test" onclick="openMainsSubject('Compulsory English')">देखें (2013–2026) →</button>
-      </div>
     </div>
     <div id="mainsExplorer" style="display:none;"></div>
+  </div>
+
+  <!-- COMPACT EXPANDABLE PAPERS: ESSAY, COMPULSORY HINDI & COMPULSORY ENGLISH -->
+  <div id="extraPapersSection">
+    <div class="section-title">✍️ Essay & Compulsory Papers (2013 - 2026)</div>
+    <div class="grid">
+      <!-- ESSAY -->
+      <div class="card" id="card-Essay">
+        <h3>Essay</h3>
+        <p>2013 से 2026 तक के प्रश्न-पत्र (2013 से 2026)</p>
+        <button class="btn-test" id="toggle-Essay" onclick="toggleCompactPaper('Essay')">देखें (2013–2026) ↓</button>
+        <div class="compact-year-drawer" id="drawer-Essay" style="display:none;"></div>
+      </div>
+
+      <!-- COMPULSORY HINDI -->
+      <div class="card" id="card-Compulsory Hindi">
+        <h3>Compulsory Hindi</h3>
+        <p>2013 से 2026 तक के प्रश्न-पत्र (2013 से 2026)</p>
+        <button class="btn-test" id="toggle-Compulsory Hindi" onclick="toggleCompactPaper('Compulsory Hindi')">देखें (2013–2026) ↓</button>
+        <div class="compact-year-drawer" id="drawer-Compulsory Hindi" style="display:none;"></div>
+      </div>
+
+      <!-- COMPULSORY ENGLISH -->
+      <div class="card" id="card-Compulsory English">
+        <h3>Compulsory English</h3>
+        <p>2013 से 2026 तक के प्रश्न-पत्र (2013 से 2026)</p>
+        <button class="btn-test" id="toggle-Compulsory English" onclick="toggleCompactPaper('Compulsory English')">देखें (2013–2026) ↓</button>
+        <div class="compact-year-drawer" id="drawer-Compulsory English" style="display:none;"></div>
+      </div>
+    </div>
   </div>
 
   <!-- OPTIONAL SECTION (ENGLISH SUBJECT NAMES) -->
@@ -864,9 +882,15 @@
 
   buildPortal();
 
-  // 5. MAINS & OPTIONAL DATA REPOSITORY HOOK
+  // 5. DATA REPOSITORY HOOKS (ADD QUESTION ARRAYS HERE AS YOU UPLOAD)
   const MAINS_DATA = {
     // "GS 1_2024": [{ qNo: "Q.1", marks: "10 अंक / 150 शब्द", text: "प्रश्न यहाँ लिखें..." }]
+  };
+
+  const EXTRA_PAPERS_DATA = {
+    // "Essay_2024": [{ qNo: "Section A - 1", marks: "125 अंक", text: "निबंध विषय यहाँ लिखें..." }],
+    // "Compulsory Hindi_2024": [{ qNo: "Q.1", marks: "100 अंक", text: "प्रश्न यहाँ लिखें..." }],
+    // "Compulsory English_2024": [{ qNo: "Q.1", marks: "100 अंक", text: "Question text here..." }]
   };
 
   const OPTIONAL_DATA = {
@@ -895,7 +919,69 @@
     window.print();
   }
 
-  // MAINS NAVIGATION
+  // COMPACT INLINE DRAWER FOR ESSAY, COMPULSORY HINDI & COMPULSORY ENGLISH
+  function openCompactPaperDrawer(paperName) {
+    const drawer = document.getElementById(`drawer-${paperName}`);
+    const btn = document.getElementById(`toggle-${paperName}`);
+    if (!drawer) return;
+
+    let rowsHtml = '';
+    for (let yr of years) {
+      rowsHtml += `
+        <div class="year-item">
+          <div><b>${paperName} ${yr}</b> <br><span>वर्ष ${yr} (2013–2026)</span></div>
+          <button class="btn-test" onclick="viewCompactPaperYear('${paperName.replace(/'/g, "\\'")}', ${yr})">देखें →</button>
+        </div>
+      `;
+    }
+
+    drawer.innerHTML = `
+      <button class="btn-back" onclick="closeCompactPaperDrawer('${paperName.replace(/'/g, "\\'")}')">← बंद करें (Back)</button>
+      <div class="year-list">${rowsHtml}</div>
+    `;
+    drawer.style.display = 'block';
+    if (btn) btn.style.display = 'none';
+    drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function closeCompactPaperDrawer(paperName) {
+    const drawer = document.getElementById(`drawer-${paperName}`);
+    const btn = document.getElementById(`toggle-${paperName}`);
+    if (drawer) {
+      drawer.style.display = 'none';
+      drawer.innerHTML = '';
+    }
+    if (btn) btn.style.display = 'inline-block';
+  }
+
+  function toggleCompactPaper(paperName) {
+    const drawer = document.getElementById(`drawer-${paperName}`);
+    if (drawer && drawer.style.display === 'block') {
+      closeCompactPaperDrawer(paperName);
+    } else {
+      openCompactPaperDrawer(paperName);
+    }
+  }
+
+  function viewCompactPaperYear(paperName, yr) {
+    const key = `${paperName}_${yr}`;
+    const qList = EXTRA_PAPERS_DATA[key];
+    if (!qList || !qList.length) {
+      showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
+      return;
+    }
+    const drawer = document.getElementById(`drawer-${paperName}`);
+    renderQuestionSheetInElement(
+      drawer,
+      paperName,
+      yr,
+      qList,
+      () => openCompactPaperDrawer(paperName),
+      '← वर्ष सूची पर वापस जाएं'
+    );
+  }
+
+  // MAINS NAVIGATION (GS 1 - GS 4)
   function openMainsSubject(paperName) {
     document.getElementById('mainsMainCards').style.display = 'none';
     const exp = document.getElementById('mainsExplorer');
@@ -934,7 +1020,8 @@
       showNotice(`<b>${paperName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
       return;
     }
-    renderQuestionSheet('mainsExplorer', `Mains ${paperName}`, yr, qList, () => openMainsSubject(paperName), '← वर्ष सूची पर वापस जाएं');
+    const exp = document.getElementById('mainsExplorer');
+    renderQuestionSheetInElement(exp, `Mains ${paperName}`, yr, qList, () => openMainsSubject(paperName), '← वर्ष सूची पर वापस जाएं');
   }
 
   // OPTIONAL NAVIGATION
@@ -976,11 +1063,13 @@
       showNotice(`<b>Optional — ${subjectName} (${yr})</b> के प्रश्न-पत्र अभी अपलोड किए जा रहे हैं।<br><br>जैसे ही संबंधित फाइल/डेटा जुड़ जाएगा, यहाँ प्रश्न बोल्ड रूप में दिखेंगे और आप PDF प्रिंट कर सकेंगे।`);
       return;
     }
-    renderQuestionSheet('optionalExplorer', `Optional ${subjectName}`, yr, qList, () => openOptionalSubject(subjectName), '← Back to Years');
+    const exp = document.getElementById('optionalExplorer');
+    renderQuestionSheetInElement(exp, `Optional ${subjectName}`, yr, qList, () => openOptionalSubject(subjectName), '← Back to Years');
   }
 
   // RENDER BOLD QUESTIONS + TOP HEADER + PRINT/PDF BUTTON
-  function renderQuestionSheet(targetId, categoryLabel, yr, qList, backFn, backLabel) {
+  function renderQuestionSheetInElement(container, categoryLabel, yr, qList, backFn, backLabel) {
+    if (!container) return;
     const labelText = `${categoryLabel} - ${yr}`;
     applyPrintBranding(labelText);
 
@@ -991,11 +1080,10 @@
       </div>
     `).join('');
 
-    const container = document.getElementById(targetId);
     container.innerHTML = `
       <div class="explorer-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <button class="btn-back" id="sheetBackBtn" style="margin-bottom:0;">${backLabel}</button>
+          <button class="btn-back" id="activeSheetBackBtn" style="margin-bottom:0;">${backLabel}</button>
           <button class="btn-test" onclick="triggerCustomPrint('${labelText.replace(/'/g, "\\'")}')">🖨️ PDF प्रिंट करें</button>
         </div>
 
@@ -1009,7 +1097,8 @@
         </div>
       </div>
     `;
-    document.getElementById('sheetBackBtn').onclick = backFn;
+    const backBtn = container.querySelector('#activeSheetBackBtn');
+    if (backBtn) backBtn.onclick = backFn;
     container.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 </script>
