@@ -653,7 +653,7 @@
     </div>
   </div>
 
-  <!-- MAINS SECTION (GS 1 TO GS 4 KEPT AS-IS) -->
+  <!-- MAINS SECTION (GS 1 TO GS 4) -->
   <div id="mainsSection">
     <div class="section-title">📝 UPSC Mains Papers (GS 1 - GS 4)</div>
     <div id="mainsMainCards" class="grid">
@@ -737,26 +737,21 @@
 </footer>
 
 <script>
-  // INSTALL BUTTON + POPUP VISIBILITY (AUTO-HIDE WHEN INSTALLED)
+  // INSTALL BUTTON + POPUP VISIBILITY (AUTO-HIDE ONLY WHEN RUNNING IN STANDALONE/INSTALLED MODE)
   let deferredInstallPrompt = null;
-  const INSTALLED_STORAGE_KEY = 'upsc_portal_installed_v1';
 
-  function isAppAlreadyInstalled() {
-    const isStandaloneDisplay =
+  function isRunningAsInstalledApp() {
+    return (
       window.matchMedia('(display-mode: standalone)').matches ||
       window.matchMedia('(display-mode: fullscreen)').matches ||
-      window.navigator.standalone === true;
-    const isFlagSaved = localStorage.getItem(INSTALLED_STORAGE_KEY) === '1';
-    if (isStandaloneDisplay) {
-      localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
-    }
-    return isStandaloneDisplay || isFlagSaved;
+      window.navigator.standalone === true
+    );
   }
 
   function syncInstallUI() {
     const btn = document.getElementById('headerInstallBtn');
     const popup = document.getElementById('installPopupModal');
-    if (isAppAlreadyInstalled()) {
+    if (isRunningAsInstalledApp()) {
       if (btn) btn.style.display = 'none';
       if (popup) popup.classList.remove('active');
     } else {
@@ -765,7 +760,7 @@
   }
 
   function openInstallPopup() {
-    if (isAppAlreadyInstalled()) {
+    if (isRunningAsInstalledApp()) {
       syncInstallUI();
       return;
     }
@@ -780,7 +775,7 @@
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
-    if (isAppAlreadyInstalled()) {
+    if (isRunningAsInstalledApp()) {
       syncInstallUI();
       return;
     }
@@ -789,7 +784,7 @@
   });
 
   async function triggerAppInstall() {
-    if (isAppAlreadyInstalled()) {
+    if (isRunningAsInstalledApp()) {
       syncInstallUI();
       return;
     }
@@ -798,28 +793,26 @@
       const choiceResult = await deferredInstallPrompt.userChoice;
       deferredInstallPrompt = null;
       if (choiceResult && choiceResult.outcome === 'accepted') {
-        localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
         syncInstallUI();
       }
     } else {
       closeInstallPopup();
       showNotice(
         "<b>ऐप इंस्टॉल करने का तरीका:</b><br><br>" +
-        "ब्राउज़र के ऊपर-दाएँ मेन्यू (<b>⋮</b>) पर टैप करें और <b>\"Add to Home screen\"</b> या <b>\"Install app\"</b> चुनें। इंस्टॉल होते ही यह विकल्प और पॉप-अप अपने आप बंद हो जाएगा।"
+        "ब्राउज़र के ऊपर-दाएँ मेन्यू (<b>⋮</b>) पर टैप करें और <b>\"Add to Home screen\"</b> या <b>\"Install app\"</b> चुनें। इंस्टॉल किए गए ऐप से खोलने पर यह विकल्प और पॉप-अप अपने आप छिप जाएगा।"
       );
     }
   }
 
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
-    localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
     syncInstallUI();
   });
 
   syncInstallUI();
-  if (!isAppAlreadyInstalled()) {
+  if (!isRunningAsInstalledApp()) {
     setTimeout(() => {
-      if (!isAppAlreadyInstalled()) {
+      if (!isRunningAsInstalledApp()) {
         openInstallPopup();
       }
     }, 1500);
@@ -949,7 +942,7 @@
     }
   }
 
-  // 4. PRELIMS & CSAT BUILDER + AUTO FILE DETECTION FOR ALL PAPERS (2026 TO 2013)
+  // 4. AUTO FILE-DETECTION SYSTEM FOR PRELIMS, MAINS, ESSAY, COMPULSORY & OPTIONAL (2026 TO 2013)
   const years = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013];
 
   const PAPER_FILE_PATHS = {
