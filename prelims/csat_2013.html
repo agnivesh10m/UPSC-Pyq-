@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UPSC CSE Prelims 2013 - CSAT Paper 2 (Series A) | SACHIN SHARMA</title>
+    <style>
+        :root {
+            --home-bg-top: #0f172a;
+            --home-bg-bot: #020617;
+            --home-card: #1e293b;
+            --home-box: #334155;
+            --home-text-accent: #f59e0b;
+            --home-btn: #f59e0b;
+            --bg-dark: #0b0f19;
+            --card-dark: #151b2b;
+            --primary: #f59e0b;
+            --secondary: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --option-bg: #0b0f19;
+            --correct: #10b981;
+            --wrong: #ef4444;
+            --skipped: #3b82f6;
+            --current: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-dark); color: var(--text-main); display: flex; justify-content: center; height: 100vh; height: 100dvh; overflow: hidden; }
+
+        .app-container { width: 100%; max-width: 540px; background-color: var(--bg-dark); display: flex; flex-direction: column; position: relative; height: 100%; border: none; }
+        .hidden { display: none !important; }
+        #print-container { display: none; }
+
+        #home-screen { background: linear-gradient(180deg, var(--home-bg-top) 0%, var(--home-bg-bot) 100%); padding: 18px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 100%; overflow-y: auto; }
+
+        .portal-back-row { width: 100%; display: flex; justify-content: flex-start; margin-bottom: 10px; }
+        .portal-back-btn { background: rgba(255,255,255,0.08); color: #fef3c7; border: 1px solid rgba(245,158,11,0.55); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+
+        .brand-header { text-align: center; margin-bottom: 12px; width: 100%; }
+        .brand-header h1 { color: var(--home-text-accent); font-size: 21px; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(245, 158, 11, 0.4); }
+        .brand-header p { color: #e2e8f0; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; }
+
+        .test-info-card { background: var(--home-card); padding: 16px; border-radius: 16px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(245, 158, 11, 0.25); }
+        .test-title { font-size: 15.5px; font-weight: bold; text-align: center; margin-bottom: 4px; color: white; }
+        .test-subtitle { font-size: 11.5px; color: #cbd5e1; text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.25); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .info-box { background: var(--home-box); padding: 8px 6px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        .info-val { font-size: 16px; font-weight: 800; color: var(--home-text-accent); margin-bottom: 2px; }
+        .info-lbl { font-size: 9.5px; color: white; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+        .quick-rules { background: #0b0f19; border: 1px dashed rgba(245, 158, 11, 0.55); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+        .quick-rules b { color: var(--home-text-accent); }
+
+        .name-input-container { margin-bottom: 12px; }
+        .name-input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--home-text-accent); background: #0b0f19; color: white; font-size: 14px; font-weight: bold; text-align: center; outline: none; }
+        .name-input::placeholder { color: #94a3b8; font-weight: normal; }
+
+        .start-btn { width: 100%; padding: 13px; border-radius: 10px; background: var(--home-btn); color: #0f172a; font-size: 15px; font-weight: bold; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .start-btn:active { transform: scale(0.97); }
+
+        .topic-btn { width: 100%; padding: 10px; border-radius: 8px; background: transparent; color: var(--home-text-accent); font-size: 12.5px; font-weight: 800; border: 1.5px solid var(--home-text-accent); cursor: pointer; margin-top: 9px; }
+
+        .channel-links-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; width: 100%; }
+        .social-link-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: bold; text-decoration: none; text-transform: uppercase; }
+        .telegram-btn { background: #0088cc; color: white; }
+
+        .topic-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 200; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .topic-modal-overlay.show { opacity: 1; pointer-events: auto; }
+        .topic-modal-content { background: var(--card-dark); padding: 18px; border-radius: 14px; width: 90%; max-width: 400px; text-align: center; border: 1px solid var(--primary); }
+        .topic-modal-title { color: var(--primary); font-size: 16px; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .topic-list { text-align: left; background: var(--bg-dark); padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px dashed var(--primary); font-size: 12px; line-height: 1.55; color: #cbd5e1; }
+        .close-topic-btn { background: var(--primary); color: #0f172a; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%; }
+
+        #test-screen { display: flex; flex-direction: column; height: 100%; background: var(--bg-dark); }
+        .test-header { flex-shrink: 0; background: var(--card-dark); border-bottom: 1px solid var(--border-color); padding: 10px 14px; }
+        .header-row { display: flex; justify-content: space-between; align-items: flex-start; }
+        .head-left h2 { font-size: 12.5px; color: var(--primary); font-weight: 800; margin-bottom: 2px; text-transform: uppercase; }
+        .head-left p { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .head-right { text-align: right; }
+        .head-right p { font-size: 11px; color: var(--text-main); font-weight: bold; margin-bottom: 2px; }
+        .timer-box { font-size: 12.5px; font-weight: bold; color: #0b0f19; background: var(--primary); padding: 2px 7px; border-radius: 4px; display: inline-block; }
+
+        .progress-bar-container { height: 3px; background: var(--border-color); width: 100%; }
+        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+        .sub-header { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11.5px; font-weight: 600; background: var(--bg-dark); color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
+
+        .question-area { flex: 1; padding: 12px 14px; overflow-y: auto; background: var(--bg-dark); }
+        .q-card { background: var(--card-dark); padding: 14px 12px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 10px; }
+        .q-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap; }
+        .q-tag { background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .q-topic-tag { background: var(--primary); color: #000; padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 800; }
+
+        .q-text { font-size: 13.8px; line-height: 1.6; font-weight: 600; margin-bottom: 12px; color: #fff; white-space: pre-line; }
+        .q-visual-box {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .q-visual-box img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 4px auto;
+            border-radius: 4px;
+            filter: contrast(1.08);
+        }
+        .q-visual-box svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 2px auto;
+        }
+        .vis-cap {
+            font-size: 11px;
+            font-weight: 800;
+            color: #b45309;
+            margin: 6px 0 3px;
+            text-align: center;
+        }
+        .q-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            color: #0f172a;
+            font-weight: 700;
+            margin: 2px auto;
+        }
+        .q-tbl th, .q-tbl td {
+            border: 1px solid #334155;
+            padding: 5px 6px;
+            text-align: center;
+        }
+        .q-tbl th {
+            background: #fef3c7;
+            color: #0f172a;
+            font-weight: 900;
+        }
+
+        .options-list { display: flex; flex-direction: column; gap: 8px; }
+        .option { display: flex; align-items: center; padding: 10px 12px; background: var(--option-bg); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .option.selected { border-color: var(--primary); background: rgba(245, 158, 11, 0.12); }
+        .opt-letter { width: 22px; height: 22px; border-radius: 4px; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: bold; margin-right: 10px; color: var(--text-muted); flex-shrink: 0; }
+        .option.selected .opt-letter { background: var(--primary); color: #000; border: none; }
+        .opt-text { font-size: 13px; line-height: 1.4; color: #f1f5f9; font-weight: 600; }
+
+        .bottom-actions-container { flex-shrink: 0; background: var(--card-dark); padding: 8px 12px; border-top: 1px solid var(--border-color); }
+        .nav-buttons-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+        .nav-btn { flex: 1; height: 36px; border-radius: 6px; font-size: 12px; font-weight: 700; border: none; background: var(--bg-dark); color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .nav-btn.icon-btn { flex: 0.35; font-size: 15px; }
+
+        .big-green-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 100%; height: 38px; background: #10b981; color: white;
+            border-radius: 6px; font-weight: bold; font-size: 13.5px; border: none;
+            cursor: pointer; text-transform: uppercase;
+        }
+
+        .palette-modal { position: absolute; bottom: 0; left: 0; width: 100%; max-height: 75vh; background: var(--card-dark); border-top-left-radius: 18px; border-top-right-radius: 18px; padding: 16px; transform: translateY(100%); transition: transform 0.3s ease; z-index: 100; display: flex; flex-direction: column; border-top: 1px solid var(--primary); }
+        .palette-modal.open { transform: translateY(0); }
+        .palette-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .palette-header h3 { font-size: 15px; color: #fff; }
+        .close-palette { background: transparent; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+        .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow-y: auto; padding-bottom: 10px; flex: 1; }
+        .q-grid-btn { width: 100%; aspect-ratio: 1; border-radius: 6px; border: none; background: var(--bg-dark); color: var(--text-main); font-weight: bold; font-size: 12px; cursor: pointer; }
+        .status-answered { background: var(--correct) !important; color: white !important; }
+        .status-current { background: var(--current) !important; color: #000 !important; }
+
+        #result-screen { background: var(--bg-dark); color: var(--text-main); height: 100%; overflow-y: auto; padding: 16px 14px; flex: 1; }
+        .res-header { text-align: center; margin-bottom: 12px; }
+        .res-header h2 { font-size: 18px; color: var(--primary); margin-bottom: 2px; }
+        .res-header p { font-size: 11.5px; color: var(--text-muted); }
+
+        .score-card-compact { background: var(--card-dark); border: 1px solid var(--primary); padding: 14px; border-radius: 10px; text-align: center; margin-bottom: 12px; }
+        .score-card-compact h1 { font-size: 34px; color: #fff; margin-bottom: 2px; }
+        .score-card-compact p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+        .res-grid-compact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+        .res-box-compact { background: var(--card-dark); padding: 8px 4px; border-radius: 6px; text-align: center; border: 1px solid var(--border-color); }
+        .res-box-compact .val { font-size: 15px; font-weight: 900; margin-bottom: 1px; color: #fff; }
+        .res-box-compact .lbl { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+        .btn-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+        .r-btn-small { flex: 1; min-width: 120px; padding: 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; border: none; text-align: center; }
+        .r-btn-small.primary { background: var(--card-dark); color: #fff; border: 1px solid var(--border-color); }
+        .r-btn-small.print-btn { background: var(--secondary); color: #fff; }
+        .r-btn-small.retake-btn { background: #d97706; color: white; }
+
+        .review-box { background: var(--card-dark); padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .review-q { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #fff; line-height: 1.5; white-space: pre-line; }
+        .ans-row { display: flex; gap: 6px; font-size: 12px; margin-bottom: 3px; }
+        .ans-lbl { color: var(--text-muted); width: 80px; flex-shrink: 0; font-weight: bold; }
+        .ans-val { font-weight: 600; }
+        .solution-box { background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--primary); border-radius: 4px; padding: 8px; margin-top: 10px; font-size: 12px; color: #e2e8f0; line-height: 1.5; }
+        .solution-title { font-weight: bold; margin-bottom: 3px; color: var(--primary); font-size: 10.5px; text-transform: uppercase; }
+
+        .copyright-tag { text-align: center; font-size: 10.5px; color: var(--text-muted); padding: 14px 0; border-top: 1px solid var(--border-color); margin-top: 16px; font-weight: 600; }
+
+        /* PRINT STYLING & CLEAN WATERMARKS */
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 12mm 18mm 12mm; }
+            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; font-family: Arial, sans-serif !important; height: auto !important; overflow: visible !important; display: block !important; }
+            .app-container { display: none !important; }
+            #print-container { display: block !important; width: 100%; max-width: 950px; margin: 0 auto; position: relative; }
+
+            .watermark-print {
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+                font-size: 72px; font-weight: 900; color: #dc2626 !important; opacity: 0.16 !important;
+                z-index: 9999 !important; white-space: nowrap; pointer-events: none;
+            }
+
+            .print-header-box { border: 2px solid #000; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; text-align: center; background: #f8fafc !important; }
+            .print-header-box h2 { font-size: 19px; color: #000; margin-bottom: 3px; text-transform: uppercase; font-weight: 900; }
+            .print-header-box h3 { font-size: 14px; color: #333; margin-bottom: 6px; }
+            .print-header-box p { font-size: 11px; color: #555; margin-bottom: 8px; font-weight: bold; }
+            .print-score-row { display: flex; justify-content: space-around; border-top: 1px dashed #000; padding-top: 6px; font-size: 12px; font-weight: bold; }
+
+            .print-q-box { margin-bottom: 14px !important; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; page-break-inside: avoid !important; }
+            .print-q-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: bold; }
+            .print-q-topic { background: #f59e0b !important; color: #000 !important; padding: 2px 6px; font-size: 9.5px; border: 1px solid #000 !important; border-radius: 10px; font-weight: 800 !important; }
+            .print-q-text { font-size: 12px; margin-bottom: 5px; font-weight: 700; color: #000 !important; white-space: pre-line; }
+            .q-visual-box { border: 1px solid #64748b !important; padding: 6px !important; margin: 6px 0 !important; page-break-inside: avoid !important; }
+            .q-visual-box img { max-height: 290px !important; width: auto !important; max-width: 100% !important; }
+            .q-visual-box svg { max-height: 240px !important; }
+            .print-options-grid { display: grid; grid-template-columns: 1fr; gap: 2px; margin-bottom: 5px; font-size: 11.5px; padding-left: 6px; }
+            .print-ans-row { font-size: 11px; margin-bottom: 2px; }
+            .print-sol-box { background: #f8fafc !important; border-left: 3px solid #f59e0b !important; padding: 6px !important; margin-top: 5px; font-size: 11px; color: #1e293b !important; }
+
+            .page-footer-credit {
+                display: flex; justify-content: space-between; align-items: center;
+                border-top: 1px solid #ef4444; padding-top: 4px; margin-top: 10px;
+                font-size: 10px; font-weight: bold;
+            }
+            .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+            .page-footer-credit .pink-tag { color: #db2777; }
+            .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+            .final-telegram-banner {
+                margin-top: 25px; padding: 18px; border: 3px solid #dc2626;
+                border-radius: 8px; text-align: center; background: #fff5f5 !important;
+                page-break-inside: avoid !important;
+            }
+            .final-telegram-banner h1 { font-size: 26px; font-weight: 900; color: #dc2626; margin-bottom: 6px; text-transform: uppercase; }
+            .final-telegram-banner a {
+                display: inline-block; font-size: 20px; font-weight: 900; color: #ffffff !important;
+                background: #dc2626 !important; padding: 8px 18px; border-radius: 6px;
+                text-decoration: none; margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="print-container">
+        <div class="watermark-print">SACHIN SHARMA</div>
+        <div id="print-content"></div>
+    </div>
+
+    <div class="app-container" id="main-app">
+
+        <div id="home-screen">
+            <div class="portal-back-row">
+                <a href="../index.html" class="portal-back-btn">← वापस पोर्टल पर जाएं</a>
+            </div>
+
+            <div class="brand-header">
+                <h1>UPSC CSE PRELIMS 2013</h1>
+                <p>GENERAL STUDIES PAPER - II (CSAT)</p>
+            </div>
+
+            <div class="test-info-card">
+                <div class="test-title">Booklet Series A (T.B.C.: B-BRO-M-HTB)</div>
+                <div class="test-subtitle">आधिकारिक उत्तर कुंजी, स्पष्ट चित्र/ग्राफ़ एवं विस्तृत समाधान</div>
+
+                <div class="grid-2">
+                    <div class="info-box"><div class="info-val" id="home-q-count">80</div><div class="info-lbl">Questions</div></div>
+                    <div class="info-box"><div class="info-val" id="home-time-count">120 Min</div><div class="info-lbl">Duration</div></div>
+                    <div class="info-box"><div class="info-val" style="color: var(--correct);">+2.50</div><div class="info-lbl">Marks/Qn</div></div>
+                    <div class="info-box"><div class="info-val" style="color: var(--wrong);">-0.83*</div><div class="info-lbl">Negative</div></div>
+                </div>
+
+                <div class="quick-rules">
+                    <b>📌 मुख्य अनुदेश:</b> कुल 80 प्रश्न (पूर्णांक 200) | समय 2 घंटे | प्रश्न 1–74 पर गलत उत्तर के लिए <b>-0.83</b> दंड | <b>*प्रश्न 75–80 (निर्णयन) पर कोई ऋणात्मक अंकन नहीं (0 दंड)</b> | प्रश्न 67–74 केवल अंग्रेज़ी भाषा बोधन के हैं।
+                </div>
+
+                <div class="name-input-container">
+                    <input type="text" id="candidate-name" class="name-input" placeholder="यहाँ अपना नाम लिखें..." autocomplete="off">
+                </div>
+
+                <button class="start-btn" id="start-btn" onclick="startTest()">▶|| परीक्षा शुरू करें (Start Test)</button>
+                <button class="topic-btn" onclick="toggleTopicModal()">📋 विस्तृत परीक्षा निर्देश एवं नियम देखें</button>
+
+                <div class="channel-links-box">
+                    <a href="https://t.me/Avigat1210" target="_blank" class="social-link-btn telegram-btn">
+                        ✈️ Telegram: @Avigat1210
+                    </a>
+                </div>
+            </div>
+            <div class="copyright-tag">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+        </div>
+
+        <div class="topic-modal-overlay" id="topic-modal-overlay" onclick="closeTopicModal(event)">
+            <div class="topic-modal-content" onclick="event.stopPropagation()">
+                <div class="topic-modal-title">📖 CSAT 2013 परीक्षा निर्देश एवं अंकन योजना</div>
+                <div class="topic-list">
+                    <div>1. इस प्रश्न-पत्र (सामान्य अध्ययन प्रश्न-पत्र II — CSAT) में कुल 80 वस्तुनिष्ठ प्रश्न हैं।</div>
+                    <div>2. कुल समय अवधि 2 घंटे (120 मिनट) तथा पूर्णांक 200 है।</div>
+                    <div>3. प्रत्येक सही उत्तर के लिए +2.50 अंक मिलेंगे।</div>
+                    <div>4. प्रश्न 1 से 74 में प्रत्येक गलत उत्तर के लिए एक-तिहाई (-0.833) अंक दंड कटेगा।</div>
+                    <div>5. प्रश्न 75 से 80 (निर्णयन एवं समस्या समाधान) में गलत उत्तर पर कोई दंड (0 Penalty) नहीं है।</div>
+                    <div>6. प्रश्न 67 से 74 अंग्रेज़ी भाषा बोधन के हैं, जो मूल प्रश्न-पत्र की तरह केवल अंग्रेज़ी में हैं।</div>
+                </div>
+                <button class="close-topic-btn" onclick="toggleTopicModal()">✕ बंद करें</button>
+            </div>
+        </div>
+
+        <div id="test-screen" class="hidden">
+            <div class="test-header">
+                <div class="header-row">
+                    <div class="head-left">
+                        <h2>UPSC CSAT 2013 (SERIES A)</h2>
+                        <p>+2.50 / -0.83 (Q.75–80: 0 Neg)</p>
+                    </div>
+                    <div class="head-right">
+                        <p id="display-name-header">NAME</p>
+                        <div class="timer-box" id="timer-display">120:00</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="sub-header">
+                <span id="q-counter">प्रश्न 1 / 80</span>
+                <span id="answered-counter">उत्तर दिए: 0</span>
+            </div>
+
+            <div class="question-area">
+                <div class="q-card">
+                    <div class="q-header-row">
+                        <div class="q-tag" id="q-num-display">Q. 1 / 80</div>
+                        <div class="q-topic-tag" id="q-topic-display">UPSC CSAT Paper 2</div>
+                    </div>
+                    <div class="q-text" id="q-text">लोड हो रहा है...</div>
+                    <div id="q-visual-wrap"></div>
+                    <div class="options-list" id="options-container"></div>
+                </div>
+            </div>
+
+            <div class="bottom-actions-container">
+                <div class="nav-buttons-row">
+                    <button class="nav-btn" onclick="prevQuestion()">◀ पिछला</button>
+                    <button class="nav-btn" onclick="markSkipped()">छोड़ें</button>
+                    <button class="nav-btn icon-btn" onclick="togglePalette()">▦</button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()" style="background: var(--primary); color: #000;">अगला ▶</button>
+                </div>
+                <button class="big-green-btn" onclick="submitTest()">✅ परीक्षा सबमिट करें</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay" onclick="togglePalette()" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:none; z-index:50;"></div>
+        <div class="palette-modal" id="palette-modal">
+            <div class="palette-header">
+                <h3>Question Palette</h3>
+                <button class="close-palette" onclick="togglePalette()">✕</button>
+            </div>
+            <div class="q-grid" id="palette-grid"></div>
+            <div class="palette-footer" style="margin-top:10px;">
+                <button class="big-green-btn" onclick="submitTest()">✅ परिणाम देखें</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <div class="res-header">
+                <h2>EXAM RESULT SUMMARY</h2>
+                <p><span id="res-display-name"></span> | UPSC CSAT 2013 (SERIES A)</p>
+            </div>
+
+            <div class="score-card-compact">
+                <h1 id="final-score">0.00</h1>
+                <p>कुल प्राप्तांक (Total Marks — Q.75–80: No Negative Marking)</p>
+            </div>
+
+            <div class="res-grid-compact">
+                <div class="res-box-compact"><div class="val" id="stat-correct" style="color: var(--correct);">0</div><div class="lbl">सही</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-wrong" style="color: var(--wrong);">0</div><div class="lbl">गलत</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-skipped" style="color: var(--skipped);">0</div><div class="lbl">छूटे</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-accuracy" style="color: var(--primary);">0%</div><div class="lbl">सटीकता</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-time" style="color: var(--primary);">0m 0s</div><div class="lbl">समय</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-avg-time" style="color: var(--primary);">0s</div><div class="lbl">औसत/प्रश्न</div></div>
+            </div>
+
+            <div class="btn-row">
+                <button class="r-btn-small print-btn" onclick="window.print()">🖨️ Print PDF Result</button>
+                <button class="r-btn-small retake-btn" onclick="retakeTest()">🔄 पुनः टेस्ट दें</button>
+                <button class="r-btn-small primary" onclick="document.getElementById('result-screen').scrollTo({top: document.getElementById('review-container').offsetTop - 20, behavior: 'smooth'})">🔍 समीक्षा देखें</button>
+            </div>
+
+            <div class="channel-links-box" style="margin-bottom: 16px;">
+                <a href="https://t.me/Avigat1210" target="_blank" class="social-link-btn telegram-btn">
+                    ✈️ Telegram @Avigat1210 से जुड़ें
+                </a>
+            </div>
+
+            <h3 style="font-size: 13.5px; margin-top: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; color: var(--primary);">📝 आधिकारिक उत्तर कुंजी एवं समाधान</h3>
+            <div id="review-container"></div>
+
+            <div class="copyright-tag">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+        </div>
+
+    </div>
+
+    <script>
+        // UPSC PRELIMS CSAT 2013 (SERIES A) QUESTIONS DATA (PART 1: Q.1 TO Q.40)
+        const questions = [
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (प्रश्न 1 और 2):\nहाल के वर्षों में, लोकतंत्र के विषय को लेकर उसके आस-पास जिस प्रकार से शब्दाडंबर प्रयुक्त हुए हैं, उसके फलस्वरूप यह विषय अत्यंत संभ्रमपूर्ण हो गया है। गैर-पश्चिमी विश्व के देशों पर लोकतंत्र 'अधिरोपित' करने के समर्थकों (वस्तुतः इन देशों के 'स्वहित' में ही), और ऐसे 'अधिरोपण' के विरोधियों (उन देशों के 'अपने तौर-तरीकों' के लिए समादर होने के कारण) के बीच एक बढ़ता हुआ, विचित्र रूप से भ्रांत द्विभाजन बन गया है। किंतु, इन दोनों ही पक्षों के द्वारा प्रयुक्त 'अधिरोपण' की पूरी भाषा असाधारण रूप से असंगत है, क्योंकि इससे यह अस्पष्ट धारणा बनती है कि लोकतंत्र अनन्य रूप से पश्चिमी देशों से ही सम्बन्ध रखता है, यह मानते हुए कि यह सर्वोत्कृष्टता से 'पश्चिमी' विचार है जो केवल पश्चिम में ही जन्मा और फला-फूला।\n\nकिंतु इस अभिधारणा को, और इससे विश्व में लोकतांत्रिक प्रथा की सम्भावना के बारे में जनित निराशावाद को, औचित्यपूर्ण ठहराना बहुत कठिन होगा। प्राचीन भारत में स्थानीय लोकतंत्र के अनेक प्रयोग किए गए हैं। सचमुच, विश्व में लोकतंत्र की जड़ों को समझने के लिए हमें विश्व के विभिन्न भागों में हुई जन-सहभागिता और लोक-विवेचन के इतिहास में रुचि लेनी होगी। यूरोपीय और अमेरिकी क्रमविकास के आधार पर हमें मात्र लोकतंत्र के विचारण के परे देखना होगा। यदि हम लोकतंत्र को पश्चिम का एक प्रकार का विशेषीकृत सांस्कृतिक उत्पाद मान लें, तो अरस्तू ने दूरगामी अंतर्दृष्टि के साथ सहभागी जीवन की जिन व्यापक माँगों के विषय में बात की थी, उन्हें समझने में हम असफल हो जाएँगे। वास्तव में इस पर संदेह नहीं किया जा सकता कि लोकतंत्र की समकालीन प्रथा का सांस्थानिक ढाँचा अधिकांश रूप में यूरोप और अमेरिका के गत कुछ शताब्दियों में हुए अनुभवों की देन है। इसे पहचानना अत्यंत महत्त्वपूर्ण है, क्योंकि सांस्थानिक प्ररूपों में ये विकास अत्यधिक नवपरिवर्तनशील और अंततः प्रभावी हुए। इसमें कोई संशय नहीं हो सकता कि यहाँ एक प्रमुख 'पश्चिमी' उपलब्धि है।\n\n1. उपर्युक्त परिच्छेद में यथा-उल्लिखित, निम्नलिखित में से कौन-सा, लोकतंत्र के दृष्टिकोण के सर्वाधिक निकट है ?",
+                options: [
+                    "लोकतंत्र का विषय, इसे गैर-पश्चिमी देशों के लिए 'अन्यदेशीय', पश्चिमी अवधारणा के रूप में चित्रित करने की इच्छा के कारण संभ्रमपूर्ण है।",
+                    "लोकतंत्र के अधिरोपण की भाषा अनुपयुक्त है। तथापि, इस अवधारणा पर गैर-पश्चिमी समाज के 'अपने तौर-तरीकों' के सांस्कृतिक पृष्ठपट पर विचार करने की आवश्यकता है।",
+                    "यद्यपि लोकतंत्र अनन्य रूप से पश्चिम से जुड़ा, मूलतः पश्चिमी विचार नहीं है, फिर भी, प्रचलित लोकतांत्रिक प्रथाओं की संस्थागत संरचना उन्हीं का योगदान है।",
+                    "उपर्युक्त (a), (b) और (c) में से कोई भी कथन सही नहीं है।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> परिच्छेद स्पष्ट करता है कि लोकतंत्र की जड़ें केवल पश्चिम तक सीमित नहीं हैं (प्राचीन भारत आदि में भी इसके प्रयोग हुए), परंतु समकालीन लोकतंत्र का सांस्थानिक ढाँचा मुख्यतः यूरोपीय व अमेरिकी अनुभवों का योगदान है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त लोकतंत्र परिच्छेद के आधार पर):\n\n2. परिच्छेद के संदर्भ में, निम्नलिखित धारणाएँ बनाई गई हैं :\n1. अनेक गैर-पश्चिमी देश लोकतंत्र लाने में असफल रहे हैं, क्योंकि वे लोकतंत्र को पश्चिम का विशिष्ट सांस्कृतिक उत्पाद होने के रूप में देखते हैं।\n2. पश्चिमी देश हमेशा गैर-पश्चिमी देशों पर लोकतंत्र अधिरोपित करने का प्रयास करते हैं।\nकौन-सी उपर्युक्त धारणा/धारणाएँ वैध है/हैं ?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1 न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 न ही 2</b>। परिच्छेद में ऐसा कहीं नहीं कहा गया कि गैर-पश्चिमी देश लोकतंत्र लाने में इसलिए असफल रहे हैं (1 गलत), और न ही यह कहा गया कि पश्चिमी देश 'हमेशा' लोकतंत्र अधिरोपित करते हैं (2 गलत)।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (प्रश्न 3 और 4):\nनिगमित अभिशासन कुछ सिद्धांतों पर आधारित होता है, जैसे कि, समस्त निष्ठा और निष्पक्षता से कारबार का संचालन करना, सभी संव्यवहारों में पारदर्शी होना, सभी आवश्यक प्रकटनों और निर्णयों को करना, देश के सभी कानूनों का अनुपालन करना, पणधारियों के प्रति जवाबदेह और जिम्मेदार होना तथा नैतिक रीति से कारोबार के संचालन की प्रतिबद्धता रखना। निगमित अभिशासन के विषय में जिस दूसरी बात पर विशेष बल दिया गया है, वह है, कम्पनी का प्रबंधन करते समय नियंत्रण करने वालों द्वारा व्यक्तिगत एवम् निगमित निधियों के बीच भेद करने की क्षमता।\n\nमूलतः, जो कम्पनी अच्छे निगमित अभिशासन के लिए जानी जाती है, उसके साथ विश्वास का एक स्तर जुड़ा होता है। बोर्ड में स्वतंत्र निदेशकों के एक सक्रिय समूह का होना बाज़ार में विश्वास सुनिश्चित करने में बहुत बड़ा योगदान करता है। निगमित अभिशासन को उस एक मानदण्ड के रूप में जाना जाता है, जिस पर विदेशी संस्थागत निवेशक, यह निर्णय करते समय कि किन कम्पनियों में निवेश किया जाए, अधिकाधिक निर्भर होते जा रहे हैं। इसे उस कम्पनी की शेयर कीमतों पर सकारात्मक प्रभाव रखने वाले के रूप में भी जाना जाता है। निगमित अभिशासन के मोरचे पर स्वच्छ छवि का रखना कम्पनियों के लिए अपेक्षाकृत अधिक उचित लागतों पर पूँजी उद्गम करने को भी सुगमतर बना सकता है। दुर्भाग्यवश, निगमित अभिशासन बहुधा किसी बड़े घोटाले के प्रकटन के बाद ही चर्चा के केंद्र में आता है।\n\n3. परिच्छेद के अनुसार, निम्नलिखित में से कौन-सा/से, अच्छे निगमित अभिशासन का/के व्यवहार होना/होने चाहिए ?\n1. कम्पनियों को हमेशा देश के श्रम व कर कानूनों का अनुपालन करना चाहिए।\n2. देश की प्रत्येक कम्पनी के बोर्ड में, पारदर्शिता सुनिश्चित करने हेतु, स्वतंत्र निदेशकों में से एक, सरकारी प्रतिनिधि होना चाहिए।\n3. कम्पनी के प्रबंधक को अपनी व्यक्तिगत निधियों का कम्पनी में कभी भी निवेश नहीं करना चाहिए।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 2 और 3",
+                    "केवल 1 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। परिच्छेद 'देश के सभी कानूनों का अनुपालन' करने की बात करता है (1 सही)। सरकारी प्रतिनिधि (2) या व्यक्तिगत निधियों के निवेश पर पूर्ण प्रतिबंध (3) की बात नहीं कही गई है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (उपर्युक्त निगमित अभिशासन परिच्छेद के आधार पर):\n\n4. परिच्छेद के अनुसार, निम्नलिखित में से, अच्छे निगमित अभिशासन का/के प्रमुख लाभ क्या है/हैं ?\n1. अच्छा निगमित अभिशासन कम्पनी की शेयर कीमत में वृद्धि कर देता है।\n2. अच्छा निगमित अभिशासन युक्त कम्पनी हमेशा अपने व्यवसाय आवर्त में तेज़ी से वृद्धि करती है।\n3. अच्छा निगमित अभिशासन, विदेशी संस्थागत निवेशकों द्वारा कम्पनी खरीदने में निर्णय लेने हेतु, प्रमुख मानदण्ड होता है।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 2 और 3",
+                    "केवल 1 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। परिच्छेद में शेयर कीमत पर सकारात्मक प्रभाव का स्पष्ट उल्लेख है (1 सही)। कथन 2 ('हमेशा तेज़ी से आवर्त वृद्धि') व कथन 3 ('कम्पनी खरीदने हेतु प्रमुख मानदण्ड' — जबकि परिच्छेद में 'निवेश करने के मानदण्डों में से एक' लिखा है) गलत हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3 (प्रश्न 5 और 6):\nकुपोषण छह माह से दो साल की आयु के बीच होना सर्वाधिक आम है। बड़े बच्चे की तुलना में छोटे बच्चे की भोजन की आवश्यकता कम होने के बावजूद ऐसा होता है। बहुधा कुपोषण का कारण ग़रीबी मानी जाती है, परन्तु यह पाया गया है कि ऐसे परिवारों में भी जहाँ वयस्क पर्याप्त मात्रा में भोजन ग्रहण करते हैं, पाँच वर्ष से कम आयु के 50 प्रतिशत से अधिक बच्चे पर्याप्त आहार नहीं लेते। किसी और द्वारा खाना खिलाने हेतु बच्चे की निर्भरता कुपोषण के लिए प्राथमिक रूप से उत्तरदायी है। बहुधा माँ कामकाजी होती है और छोटे बच्चे को खाना खिलाने की जिम्मेदारी उसके बड़े भाई-बहन पर छोड़ दी जाती है। इसलिए, बच्चे की खाद्य आवश्यकताओं के, और उन्हें कैसे पूरा किया जाए, इसके सम्बन्ध में जागरूकता को बढ़ाना अत्यंत महत्त्वपूर्ण है।\n\n5. परिच्छेद के अनुसार, बच्चों में कुपोषण कैसे घटाया जा सकता है ?",
+                options: [
+                    "यदि बच्चे भोजन की नियमित खुराक ग्रहण करें।",
+                    "जब वे पाँच वर्ष की आयु पूरी कर लें।",
+                    "यदि छोटे बच्चों की खाद्य आवश्यकताएँ ज्ञात हों।",
+                    "यदि छोटे बच्चों को भोजन कराने की जिम्मेदारी वयस्कों को दे दी जाए।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) यदि छोटे बच्चों की खाद्य आवश्यकताएँ ज्ञात हों</b>। परिच्छेद के अंतिम वाक्य में स्पष्ट कहा गया है कि बच्चे की खाद्य आवश्यकताओं और उन्हें पूरा करने के तरीकों के संबंध में जागरूकता बढ़ाना अत्यंत महत्त्वपूर्ण है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3 (उपर्युक्त कुपोषण परिच्छेद के आधार पर):\n\n6. लेखक के अनुसार, कुपोषण का मुख्य कारण ग़रीबी नहीं है, बल्कि यह तथ्य कि :\n1. छोटे बच्चों की देखरेख करना कामकाजी माताओं की प्राथमिकता नहीं होती।\n2. लोक स्वास्थ्य अधिकारियों द्वारा पोषण सम्बन्धी ज़रूरतों की जानकारी का प्रचार नहीं किया जाता।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1 न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 न ही 2</b>। लेखक ने कुपोषण का प्राथमिक कारण किसी और पर बच्चे की निर्भरता व जागरूकता की कमी बताया है; उसने न तो कामकाजी माताओं की प्राथमिकता पर सवाल उठाया और न ही लोक स्वास्थ्य अधिकारियों का उल्लेख किया।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4 (प्रश्न 7 और 8):\nअनेक आनुभविक अध्ययनों से पता चलता है कि कृषक जोखिम उठाने के अनिच्छुक होते हैं, यद्यपि अनेक मामलों में ऐसा मामूली रूप से पाया जाता है। यह दर्शाने के भी प्रमाण हैं कि कृषकों की जोखिम उठाने की अनिच्छुकता ऐसे फसल प्रतिरूपों और निविष्टि उपयोग में परिणत होती है, जो आय को अधिकतम करने के स्थान पर जोखिम को कम करने हेतु अभिकल्पित हैं। कृषक, कृषिगत जोखिमों को संभालने और उनका सामना करने के लिए अनेक रणनीतियाँ अपनाते हैं। इनके अंतर्गत, फसल एवं जोतों का विविधीकरण, गैर-कृषि रोजगार, माल का भंडारण एवं परिवार के सदस्यों का रणनीतिक प्रवास, इत्यादि पद्धतियाँ सम्मिलित हैं। बँटाई काश्तकारी से लेकर नातेदारी, विस्तारित परिवार तथा अनौपचारिक ऋण अभिकरण जैसी संस्थाएँ भी हैं। कृषकों द्वारा जोखिम उठाने में एक प्रमुख बाधा यह है कि एक ही प्रकार के जोखिम उस क्षेत्र में बड़ी संख्या में किसानों को प्रभावित कर सकते हैं। आनुभविक अध्ययन यह दिखाते हैं कि परंपरागत तरीके पर्याप्त नहीं हैं। अतः नीतिगत हस्तक्षेप आवश्यक है, विशेषकर ऐसे उपाय जो विभिन्न भौगोलिक क्षेत्रों में एकसमान कारगर हों।\n\nनीतियों का उद्देश्य प्रत्यक्ष अथवा परोक्ष रूप से कृषिगत जोखिमों का मुकाबला करना हो सकता है। विशेषतः जोखिम को ध्यान में रखकर बनी नीतियों के उदाहरण हैं, फसलों का बीमा, कीमत स्थिरीकरण और ऐसी क़िस्मों का विकास जिनमें कीटों और बीमारियों के प्रति प्रतिरोधशक्ति हो। सिंचाई, आर्थिक सहायता प्राप्त ऋण एवं सूचना तक पहुँच ऐसी नीतियाँ हैं जो जोखिम को अप्रत्यक्ष रूप से प्रभावित करती हैं। विशेषतः जोखिम पर ध्यान देने वाली ऐसी कोई अकेली नीति नहीं है जो इसे घटाने हेतु पर्याप्त हो और जिसके पार्श्व-प्रभाव न हों, जबकि ऐसी नीतियाँ जो विशेष तौर पर जोखिम से सम्बद्ध न हों, सामान्य स्थिति पर प्रभाव डालती हैं एवं जोखिमों को केवल अप्रत्यक्ष रूप से प्रभावित करती हैं। फसल बीमा पर, प्रत्यक्ष रूप से कृषिगत जोखिम को साधने के एक नीतिगत उपाय के रूप में, भारत एवं अन्य अनेक विकासशील देशों के संदर्भ में, सावधानीपूर्वक विचार करने की आवश्यकता है क्योंकि बहुसंख्यक कृषक वर्षा सिंचित कृषि पर निर्भर हैं और अनेक क्षेत्रों में उनकी आय अस्थिरता का मुख्य कारण उपज में अस्थिरता है।\n\n7. कृषि में जोखिम घटाने हेतु नीतिगत हस्तक्षेप की आवश्यकता इसलिए है, क्योंकि :",
+                options: [
+                    "कृषक जोखिम उठाने के नितान्त अनिच्छुक होते हैं।",
+                    "कृषक यह नहीं जानते कि जोखिमों को किस प्रकार घटाया जाए।",
+                    "कृषकों द्वारा अपनाए गए तरीके और जोखिम में सहभागिता करने वाली वर्तमान संस्थाएँ पर्याप्त नहीं हैं।",
+                    "बहुसंख्यक कृषक वर्षा सिंचित कृषि पर निर्भर हैं।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> परिच्छेद स्पष्ट कहता है कि आनुभविक अध्ययन दिखाते हैं कि कृषकों के परंपरागत तरीके व वर्तमान संस्थाएँ जोखिम संभालने में पर्याप्त नहीं हैं, अतः नीतिगत हस्तक्षेप आवश्यक है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4 (उपर्युक्त कृषि जोखिम परिच्छेद के आधार पर):\n\n8. उपर्युक्त परिच्छेद से निम्नलिखित प्रेक्षणों में से कौन-सा उभर कर सामने आता है ?",
+                options: [
+                    "एक अकेली ऐसी नीति की पहचान की जा सकती है जो बिना किसी पार्श्व-प्रभाव के जोखिम को घटा सके।",
+                    "विशेषतः जोखिम को लेकर कोई ऐसी अकेली नीति नहीं हो सकती जो कृषिगत जोखिम को घटाने हेतु पर्याप्त हो।",
+                    "जोखिम को अप्रत्यक्ष रूप से प्रभावित करने वाली नीतियाँ इसका निराकरण कर सकती हैं।",
+                    "सरकार का नीतिगत हस्तक्षेप कृषिगत जोखिमों को पूर्ण रूप से कम कर सकता है।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> परिच्छेद में सीधे लिखा है: 'विशेषतः जोखिम पर ध्यान देने वाली ऐसी कोई अकेली नीति नहीं है जो इसे घटाने हेतु पर्याप्त हो और जिसके पार्श्व-प्रभाव न हों'।"
+            },
+            {
+                topic: "तार्किक निगमन (Logical Deduction)",
+                text: "9. निम्नलिखित कथनों पर विचार कीजिए :\n(i) प्राथमिक समूह आकार में अपेक्षाकृत छोटा होता है।\n(ii) घनिष्ठता प्राथमिक समूह का मुख्य अभिलक्षण है।\n(iii) एक परिवार प्राथमिक समूह का उदाहरण हो सकता है।\nउपर्युक्त कथनों के प्रकाश में, निम्नलिखित में से कौन-सा एक सही है ?",
+                options: [
+                    "सभी परिवार प्राथमिक समूह हैं।",
+                    "सभी प्राथमिक समूह परिवार हैं।",
+                    "अपेक्षाकृत छोटे आकार का समूह हमेशा प्राथमिक समूह होता है।",
+                    "प्राथमिक समूह के सदस्य एक-दूसरे को घनिष्ठता से जानते हैं।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) प्राथमिक समूह के सदस्य एक-दूसरे को घनिष्ठता से जानते हैं</b>। कथन (ii) के अनुसार घनिष्ठता प्राथमिक समूह का मुख्य/अनिवार्य अभिलक्षण है, जिससे विकल्प (D) सीधे सिद्ध होता है।"
+            },
+            {
+                topic: "तार्किक तुलना (Logical Comparison)",
+                text: "10. चार दोस्त A, B, C और D आपस में कुछ राशि इस तरह बाँटते हैं कि राशि A को B से एक कम, C को D से 5 ज़्यादा और D को B से 3 ज़्यादा मिलती है। सबसे कम राशि किसको मिलती है ?",
+                options: ["A", "B", "C", "D"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) A</b>। माना B = x ⇒ A = x − 1, D = x + 3 तथा C = (x + 3) + 5 = x + 8। क्रम: A < B < D < C। अतः सबसे कम राशि <b>A</b> को मिलती है।"
+            },
+            {
+                topic: "नेटवर्क पहेली (Transport Network)",
+                text: "निर्देश (प्रश्न 11 से 14): पाँच नगर P, Q, R, S और T परिवहन की निम्नलिखित विभिन्न प्रणालियों से जुड़े हुए हैं :\n• P और Q नौका और रेल द्वारा जुड़े हैं।\n• S और R बस और नौका द्वारा जुड़े हैं।\n• Q और T केवल विमान द्वारा जुड़े हैं।\n• P और R केवल नौका द्वारा जुड़े हैं।\n• T और R रेल और बस द्वारा जुड़े हैं।\n\n11. किसी व्यक्ति को Q से चलकर R तक, बिना परिवहन प्रणाली बदले हुए, पहुँचने के लिए कौन-सी परिवहन प्रणाली सहायक होगी ?",
+                options: ["नौका", "रेल", "बस", "विमान"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) नौका</b>। Q से P तक नौका और फिर P से R तक नौका द्वारा बिना परिवहन प्रणाली बदले पहुँचा जा सकता है।"
+            },
+            {
+                topic: "नेटवर्क पहेली (Transport Network)",
+                text: "निर्देश (उपर्युक्त पाँच नगरों P, Q, R, S, T के परिवहन तंत्र के आधार पर):\n\n12. यदि कोई व्यक्ति P से शुरू कर हर स्थान पर जाता है और P पर वापस आता है, तो निम्नलिखित में से किस स्थान पर वह दो बार जाएगा ?",
+                options: ["Q", "R", "S", "T"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) R</b>। नगर S केवल एक ही नगर R से जुड़ा हुआ है। अतः S तक जाने और वहाँ से वापस आने के लिए व्यक्ति को मार्ग R → S → R से गुजरना पड़ेगा, जिससे वह <b>R</b> पर दो बार जाएगा।"
+            },
+            {
+                topic: "नेटवर्क पहेली (Transport Network)",
+                text: "निर्देश (उपर्युक्त पाँच नगरों P, Q, R, S, T के परिवहन तंत्र के आधार पर):\n\n13. निम्नलिखित में से कौन-सा एक नगर युग्म, किसी अन्य नगर में जाए बिना, किसी भी मार्ग से सीधे जुड़ा है ?",
+                options: ["P और T", "T और S", "Q और R", "इनमें से कोई नहीं"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) इनमें से कोई नहीं</b>। सीधे जुड़े युग्म केवल (P,Q), (S,R), (Q,T), (P,R) और (T,R) हैं। विकल्पों में दिए गए P–T, T–S और Q–R में से कोई भी सीधे नहीं जुड़ा है।"
+            },
+            {
+                topic: "नेटवर्क पहेली (Transport Network)",
+                text: "निर्देश (उपर्युक्त पाँच नगरों P, Q, R, S, T के परिवहन तंत्र के आधार पर):\n\n14. नीचे दिए गए नगर युग्मों में से किन दो नगरों के बीच अधिकतम यात्रा विकल्प उपलब्ध हैं ?",
+                options: ["Q और S", "P और R", "P और T", "Q और R"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) Q और S</b>। Q से S जाने के दो मार्ग हैं: (1) Q→P→R→S = 2×1×2 = 4 विकल्प; (2) Q→T→R→S = 1×2×2 = 4 विकल्प ⇒ कुल <b>8 यात्रा विकल्प</b>। जबकि P–R के 5, P–T के 4 और Q–R के 4 विकल्प हैं।"
+            },
+            {
+                topic: "टीम चयन पहेली (Selection Puzzle)",
+                text: "निर्देश (प्रश्न 15 से 17): कोई टेनिस कोच आगे आने वाले टूर्नामेन्ट के लिए चार खिलाड़ियों की एक टीम इकट्ठी करना चाहता है। इसके लिए सात खिलाड़ी उपलब्ध हैं — पुरुष A, B और C; और महिलाएँ W, X, Y और Z। टीम में कम-से-कम दो पुरुषों का होना ज़रूरी है। लेकिन B, W के साथ नहीं खेल सकता, C, Z के साथ नहीं खेल सकता और W, Y के साथ नहीं खेल सकती।\n\n15. यदि Y को चुना जाए और B न चुना जाए, तो टीम निम्नलिखित समूहों में से किस एक से मिलकर बनेगी ?",
+                options: ["A, C, W और Y", "A, C, X और Y", "A, C, Y और Z", "A, W, Y और Z"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) A, C, X और Y</b>। B बाहर होने पर कम-से-कम दो पुरुषों के लिए A और C दोनों का चयन अनिवार्य है। C के कारण Z बाहर और Y के कारण W बाहर हो जाती है। अतः चौथी खिलाड़ी X होगी ⇒ <b>A, C, X और Y</b>।"
+            },
+            {
+                topic: "टीम चयन पहेली (Selection Puzzle)",
+                text: "निर्देश (उपर्युक्त टेनिस टीम चयन पहेली के आधार पर):\n\n16. यदि B चुना जाए और Y न चुना जाए, तो टीम निम्नलिखित समूहों में से किस एक से मिलकर बनेगी ?",
+                options: ["A, B, C और W", "A, B, C और Z", "A, B, C और X", "A, W, Y और Z"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) A, B, C और X</b>। B के होने से W नहीं आ सकती (a गलत); C के होने से Z नहीं आ सकती (b गलत); Y को अस्वीकार किया गया है (d गलत)। अतः एकमात्र वैध समूह <b>A, B, C और X</b> है।"
+            },
+            {
+                topic: "टीम चयन पहेली (Selection Puzzle)",
+                text: "निर्देश (उपर्युक्त टेनिस टीम चयन पहेली के आधार पर):\n\n17. यदि सभी तीन पुरुषों को चुन लिया जाए, तो चार सदस्यों की टीम के कितने संयोजन संभव हैं ?",
+                options: ["1", "2", "3", "4"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 2</b>। तीनों पुरुष (A, B, C) चुनने पर B के कारण W और C के कारण Z बाहर हो जाएँगी। अतः चौथे स्थान के लिए केवल X या Y को चुना जा सकता है ⇒ दो संयोजन: {A,B,C,X} व {A,B,C,Y}।"
+            },
+            {
+                topic: "टीम चयन पहेली (Selection Puzzle)",
+                text: "18. किसी फिल्म का संगीत निर्देशक एक संगीत रचना के विभिन्न पहलुओं पर काम करने के लिए चार व्यक्तियों को चुनना चाहता है। इस कार्य के लिए सात व्यक्ति उपलब्ध हैं — रोहित, तान्या, शोभा, कौशल, कुणाल, मुकेश और जसवंत।\n• रोहित और तान्या साथ काम नहीं करेंगे।\n• कुणाल और शोभा साथ काम नहीं करेंगे।\n• मुकेश और कुणाल साथ काम करना चाहते हैं।\nनिम्नलिखित में से कौन-सा, लोगों का सर्वाधिक स्वीकार्य समूह है जिसे संगीत निर्देशक द्वारा चुना जा सकता है ?",
+                options: [
+                    "रोहित, शोभा, कुणाल और कौशल",
+                    "तान्या, कौशल, शोभा और रोहित",
+                    "तान्या, मुकेश, कुणाल और जसवंत",
+                    "शोभा, तान्या, रोहित और मुकेश"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) तान्या, मुकेश, कुणाल और जसवंत</b>। (a) में कुणाल व शोभा साथ हैं; (b) व (d) में रोहित व तान्या साथ हैं। केवल विकल्प (C) सभी शर्तों को पूरा करता है।"
+            },
+            {
+                topic: "वृत्तीय बैठक व्यवस्था (Circular Arrangement)",
+                text: "19. पाँच व्यक्ति A, B, C, D और E एक गोल मेज़ के चारों ओर बैठे हैं। प्रत्येक कुर्सी सन्निकट कुर्सियों से समान दूरी पर स्थित है।\n(i) C, A के तुरंत बाद बैठा है।\n(ii) A, D से दो कुर्सी आगे बैठा है।\n(iii) B, A के तुरंत बाद नहीं बैठा है।\nनिम्नलिखित में से कौन-सा/से अवश्य सत्य है/हैं ?\n(I) D, B के तुरंत बाद बैठा है।\n(II) E, A के तुरंत बाद बैठा है।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल I", "केवल II", "I और II दोनों", "न तो I न ही II"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) I और II दोनों</b>। मेज़ पर 5 स्थान (1–5) मानने पर यदि A = 1 और C = 2, तो B ≠ 5 (क्योंकि B, A के बगल में नहीं है) ⇒ B ∈ {3, 4}। साथ ही D, A से दो स्थान दूर अर्थात् D ∈ {3, 4}। अतः D व B बगल में हैं (I सही) तथा शेष स्थान 5 पर E, A के बगल में है (II सही)।"
+            },
+            {
+                topic: "तार्किक पहेली (Sports Puzzle)",
+                text: "निर्देश (प्रश्न 20 से 22): चार मित्रों A, B, C और D में से :\n• A और B फुटबॉल और क्रिकेट खेलते हैं,\n• B और C क्रिकेट और हॉकी खेलते हैं,\n• A और D बास्केटबॉल और फुटबॉल खेलते हैं,\n• C और D हॉकी और बास्केटबॉल खेलते हैं।\n\n20. हॉकी कौन नहीं खेलता ?",
+                options: ["D", "C", "B", "A"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) A</b>। खेल सूची: A (फुटबॉल, क्रिकेट, बास्केटबॉल), B (फुटबॉल, क्रिकेट, हॉकी), C (क्रिकेट, हॉकी, बास्केटबॉल), D (बास्केटबॉल, फुटबॉल, हॉकी)। स्पष्टतः <b>A</b> हॉकी नहीं खेलता।"
+            },
+            {
+                topic: "तार्किक पहेली (Sports Puzzle)",
+                text: "निर्देश (उपर्युक्त चार मित्रों A, B, C, D के खेलों के आधार पर):\n\n21. फुटबॉल, बास्केटबॉल और हॉकी कौन खेलता है ?",
+                options: ["D", "C", "B", "A"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) D</b>। ऊपर की सूची से स्पष्ट है कि <b>D</b> फुटबॉल, बास्केटबॉल और हॉकी तीनों खेलता है।"
+            },
+            {
+                topic: "तार्किक पहेली (Sports Puzzle)",
+                text: "निर्देश (उपर्युक्त चार मित्रों A, B, C, D के खेलों के आधार पर):\n\n22. B, C और D कौन-सा खेल खेलते हैं ?",
+                options: ["बास्केटबॉल", "हॉकी", "क्रिकेट", "फुटबॉल"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) हॉकी</b>। B, C और D तीनों में उभयनिष्ठ खेल <b>हॉकी</b> है।"
+            },
+            {
+                topic: "तार्किक निगमन (Logical Deduction)",
+                text: "23. गीता अपनी चचेरी बहन मीना से उम्र में बड़ी है। मीना का भाई बिपिन गीता से उम्र में बड़ा है। जब मीना और बिपिन, गीता के घर जाते हैं, तो वे शतरंज खेलना पसंद करते हैं। गीता की अपेक्षा मीना प्रायः अधिक बार जीतती है।\nउपर्युक्त सूचना के आधार पर, नीचे दिए गए चार निष्कर्षों में से कौन-सा एक तर्कसंगत रूप से अनुगमित होता है ?",
+                options: [
+                    "गीता और मीना के साथ शतरंज खेलते समय, बिपिन अकसर हारता है।",
+                    "गीता तीनों में सबसे ज़्यादा उम्र की है।",
+                    "गीता खेल में हारना नापसंद करती है।",
+                    "मीना तीनों में सबसे कम उम्र की है।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) मीना तीनों में सबसे कम उम्र की है</b>। उम्र का क्रम: बिपिन > गीता > <b>मीना</b>। अतः मीना तीनों में सबसे छोटी है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (प्रश्न 24 से 27):\nपिछले कुछ वर्षों में भारत के वित्तीय बाज़ारों ने बृहत्तर गहनता और तरलता प्राप्त की है। 1991 से हुए सतत सुधारों ने विश्व अर्थव्यवस्था के साथ भारतीय अर्थव्यवस्था और इसकी वित्तीय व्यवस्था के अंतर्सम्बन्धों और एकीकरण को आगे बढ़ाया है। इसीलिए अंतर्राष्ट्रीय वित्तीय बाज़ारों में दुर्बल विश्व आर्थिक प्रत्याशाओं और अनवरत विद्यमान अनिश्चितताओं ने उभरती हुई बाज़ार अर्थव्यवस्थाओं पर स्पष्ट प्रभाव डाला है। सार्वभौम जोखिम से जुड़े सरोकारों ने, विशेषकर यूरो क्षेत्र में, ग्रीस की घोर ऋण समस्या की संक्रामकता से प्रभावित होकर, जो कि अस्थिरता के सामान्य से अधिक ऊँचे स्तर के रूप में भारत और अन्य अर्थव्यवस्थाओं में फैल रही है, पूरे वर्ष के बृहत्तर हिस्से में वित्तीय बाज़ारों को प्रभावित किया है।\n\nअंतर्राष्ट्रीय वित्तीय बाज़ारों की निधीयन बाधाएँ बैंकों और निगमों के लिए विदेशी निधीयन की उपलब्धता और लागत दोनों को प्रभावित कर सकती थीं। चूँकि, भारतीय वित्तीय तंत्र में बैंकों का प्रभुत्व है, बैंकों की तनाव को झेल पाने की क्षमता पूरी वित्तीय स्थिरता के लिए बहुत महत्त्वपूर्ण है। हालांकि, भारतीय बैंक, हाल के वर्षों में पूँजी से जोखिम भारित परिसंपत्तियों के अनुपात में गिरावट और गैर-निष्पादन-पूर्ण परिसंपत्तियों के स्तरों में वृद्धि के बावजूद मजबूत बने रहे हैं। पूँजी पर्याप्तता स्तर नियामक आवश्यकताओं से ऊपर बने हुए हैं। वित्तीय बाज़ार की आधारिक संरचना बिना किसी बड़ी रुकावट के परिचालित हो रही है। आगे वित्तीय तंत्र का और अधिक विश्वव्यापीकरण, संघटन, विनियंत्रण और विविधीकरण होने पर बैंकिंग कार्य और अधिक जटिल और जोखिमपूर्ण हो सकता है। इस परिप्रेक्ष्य में जोखिम और तरलता के प्रबंधन तथा कुशलता में वृद्धि जैसे मुद्दे और अधिक महत्त्वपूर्ण हो जाते हैं।\n\n24. परिच्छेद के अनुसार, निम्नलिखित में से किसके कारण हाल के वर्षों में वित्तीय बाज़ारों ने भारत सहित अन्य उभरती बाज़ार अर्थव्यवस्थाओं पर अपना प्रतिकूल प्रभाव छोड़ा है ?\n1. दुर्बल वैश्विक आर्थिक प्रत्याशाएँ।\n2. अंतर्राष्ट्रीय वित्तीय बाज़ारों की अनिश्चितताएँ।\n3. यूरो क्षेत्रों में सार्वभौम जोखिम के सरोकार।\n4. खराब मानसून और फलस्वरूप फसल में हानि।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल 1 और 2", "1, 2 और 3", "केवल 2 और 3", "2, 3 और 4"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 1, 2 और 3</b>। पहले अनुच्छेद में दुर्बल विश्व आर्थिक प्रत्याशाओं (1), अंतर्राष्ट्रीय वित्तीय बाज़ारों की अनिश्चितताओं (2) और यूरो क्षेत्र में सार्वभौम जोखिम सरोकारों (3) का स्पष्ट उल्लेख है; मानसून का कोई उल्लेख नहीं है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त भारतीय वित्तीय बाज़ार परिच्छेद के आधार पर):\n\n25. निम्नलिखित में से प्रमुखतः किसके कारण भारतीय वित्तीय बाज़ार विश्वव्यापी परिवर्तनों से प्रभावित हो रहे हैं ?",
+                options: [
+                    "विदेशों से प्रेषित राशि के बढ़े हुए अंतप्रवाह के कारण।",
+                    "विदेशी मुद्रा रिज़र्व में अत्यधिक वृद्धि के कारण।",
+                    "बढ़े हुए विश्व अंतर्संबंधों और भारतीय वित्तीय बाजारों के एकीकरण के कारण।",
+                    "ग्रीस की घोर ऋण समस्या के संक्रमण के कारण।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> 1991 से हुए सतत सुधारों से भारतीय अर्थव्यवस्था व वित्तीय व्यवस्था के वैश्विक अंतर्संबंधों और एकीकरण के बढ़ने के कारण यह विश्वव्यापी परिवर्तनों से प्रभावित हो रहा है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त भारतीय वित्तीय बाज़ार परिच्छेद के आधार पर):\n\n26. परिच्छेद के अनुसार, भारतीय वित्तीय तंत्र में, पूर्ण वित्तीय स्थिरता सुनिश्चित करने के लिए बैंकों की तनाव झेलने की क्षमता महत्त्वपूर्ण है क्योंकि भारतीय वित्तीय तंत्र :",
+                options: [
+                    "भारत सरकार द्वारा नियंत्रित होता है।",
+                    "बैंकों के साथ कम एकीकृत है।",
+                    "भारतीय रिज़र्व बैंक द्वारा नियंत्रित होता है।",
+                    "पर बैंकों का प्रभुत्व है।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) पर बैंकों का प्रभुत्व है</b>। परिच्छेद में सीधे लिखा है: 'चूँकि, भारतीय वित्तीय तंत्र में बैंकों का प्रभुत्व है (bank dominated), बैंकों की तनाव को झेल पाने की क्षमता पूरी वित्तीय स्थिरता के लिए बहुत महत्त्वपूर्ण है'।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त भारतीय वित्तीय बाज़ार परिच्छेद के आधार पर):\n\n27. निम्नलिखित में से किसके कारण जोखिम और तरलता के प्रबंधन को भविष्य में भारतीय बैंकिंग तंत्र में अधिक महत्त्व मिल सकता है ?\n1. और अधिक विश्वव्यापीकरण।\n2. वित्तीय तंत्र का और अधिक संघटन और विनियंत्रण।\n3. वित्तीय तंत्र का और अधिक विविधीकरण।\n4. अर्थव्यवस्था में और अधिक वित्तीय समावेशन।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["1, 2 और 3", "2, 3 और 4", "केवल 1 और 2", "केवल 3 और 4"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 1, 2 और 3</b>। अंतिम दो वाक्यों में स्पष्ट रूप से 'विश्वव्यापीकरण, संघटन, विनियंत्रण और विविधीकरण' (1, 2 और 3) का उल्लेख किया गया है।"
+            },
+            {
+                topic: "ल.स.प. (LCM)",
+                text: "28. एक कॉलेज में पाँच हॉबी क्लब हैं, जैसे कि फ़ोटोग्राफ़ी, नौकायन, शतरंज, इलेक्ट्रॉनिकी और बाग़बानी। बाग़बानी वाला समूह हर दूसरे दिन मिलता है, इलेक्ट्रॉनिकी वाला समूह हर तीसरे दिन मिलता है, शतरंज वाला समूह हर चौथे दिन मिलता है, नौकायन वाला समूह हर पाँचवें दिन मिलता है और फ़ोटोग्राफ़ी वाला समूह हर छठवें दिन मिलता है। 180 दिनों के अंदर सभी पाँच समूह कितनी बार एक ही दिन मिलते हैं ?",
+                options: ["3", "5", "10", "18"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 3</b>। 2, 3, 4, 5 और 6 का ल.स.प. (LCM) = 60 दिन। अतः 180 दिनों के अंदर सभी समूह 180 / 60 = <b>3 बार</b> (60वें, 120वें व 180वें दिन) एक साथ मिलेंगे।"
+            },
+            {
+                topic: "तार्किक पहेली (City Matching Puzzle)",
+                text: "29. A, B, C, D और E पाँच विभिन्न नगरों P, Q, R, S और T से हैं (अनिवार्यतः इसी क्रम में नहीं)। इनमें से प्रत्येक एक भिन्न नगर से है। पुनश्च दिया गया है :\n1. B और C, नगर Q से नहीं हैं।\n2. B और E, नगर P और R से नहीं हैं।\n3. A और C, नगर R, S और T से नहीं हैं।\n4. D और E, नगर Q और T से नहीं हैं।\nनिम्नलिखित में से कौन-सा कथन सही नहीं है ?",
+                options: ["C, नगर P से है", "D, नगर R से है", "A, नगर Q से है", "B, नगर S से है"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) B, नगर S से है</b>। कथन 3 व 1 से C = P और A = Q। शेष {R, S, T} में से D व E का नगर T नहीं है ⇒ <b>B = T</b>। कथन 2 से E ≠ R ⇒ E = S तथा D = R। अतः 'B, नगर S से है' गलत कथन है।"
+            },
+            {
+                topic: "क्रम व्यवस्था पहेली (Queue & Caps Puzzle)",
+                text: "30. A, B, C, D, E, F और G सात व्यक्ति हैं जो इसी क्रम में पंक्ति में खड़े हैं। प्रत्येक भिन्न रंग की टोपी पहने है, जैसे बैंगनी, जामुनी, नीली, हरी, पीली, नारंगी और लाल। D अपने सामने हरी और नीली तो देख पाता है, पर बैंगनी को नहीं। E बैंगनी और पीली को देख पाता है, पर लाल को नहीं। G नारंगी को छोड़कर सभी रंगों की टोपियाँ देख सकता है। यदि E जामुनी रंग की टोपी पहने है, तो F द्वारा पहनी हुई टोपी का रंग क्या है ?",
+                options: ["नीला", "बैंगनी", "लाल", "नारंगी"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) लाल</b>। G पंक्ति के अंत में है और नारंगी छोड़कर सबको देखता है ⇒ G = नारंगी। E = जामुनी। D के आगे (A,B,C) में हरी व नीली हैं पर बैंगनी नहीं; जबकि E (A,B,C,D में) बैंगनी व पीली देखता है ⇒ D = बैंगनी और {A,B,C} = {हरी, नीली, पीली}। एकमात्र शेष रंग <b>लाल</b> F ने पहना है।"
+            },
+            {
+                topic: "अनुपात एवं तुलना (Ratio Logic)",
+                text: "31. एक मेज़ पर लाल, हरे और पीले रंग की कुछ गेंदें रखी हुई हैं। जितनी पीली गेंदें हैं, उतनी ही लाल गेंदें हैं। पीली गेंदें, हरी गेंदों से दुगुनी हैं। लाल गेंदों की संख्या :",
+                options: [
+                    "पीली और हरी गेंदों के जोड़ जितनी है।",
+                    "हरी गेंदों से दुगुनी है।",
+                    "पीली गेंदों में से हरी गेंदों को घटाकर जो संख्या होगी उतनी है।",
+                    "नहीं बताई जा सकती है।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) हरी गेंदों से दुगुनी है</b>। दिया है लाल = पीली तथा पीली = 2 × हरी ⇒ लाल = <b>2 × हरी</b>।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (प्रश्न 32 और 33):\nकच्चा खनिज तेल जमीन से एक तीखी गंध के साथ गाढ़े काले या भूरे तरल के रूप में बाहर आता है। यह अनेक विभिन्न पदार्थों का, जिनके प्रत्येक के अपने विशिष्ट गुण हैं, जटिल मिश्रण है। उन पदार्थों में से अधिकांश विभिन्न अनुपातों में हाइड्रोजन और कार्बन के संयोग हैं। इस प्रकार के हाइड्रोकार्बन दूसरे रूपों, जैसे अलकतरा (राल), डामर तथा प्राकृतिक गैस के रूप में भी पाए जाते हैं। खनिज तेल समुद्र में रहने वाले लघु जीवों के मृतशरीरों तथा पौधों से उद्गमित होता है। लाखों वर्षों के दौरान, समुद्र-तल में मृत जीवों का विशाल ढेर जमा हो जाता है तथा समुद्री लहरें उन्हें बालू और गाद के आच्छादनों से ढक देती हैं। कड़ा होने के साथ यह खनिज अवसादी शैलों में बदल जाता है और प्रभावी रूप से ऑक्सीजन को बाहर रोक देता है, जिससे तल में इकट्ठा समुद्री जमावों का पूर्ण अपघटन निरुद्ध हो जाता है। अवसादी शैलों की परतें और मोटी तथा भारी हो जाती हैं। उनका दाब ऊष्मा उत्पन्न करता है, जो लघु मृतशरीरों को कच्चे तेल में परिवर्तित कर देता है, एक ऐसी प्रक्रिया के अंतर्गत जो आज भी जारी है।\n\n32. समुद्र तल के खनिज तेल जमाव पूर्णतया अपघटित नहीं हो पाते हैं क्योंकि वे :",
+                options: [
+                    "समुद्री तरंगों से निरन्तर धुलते जाते हैं।",
+                    "शैल बन जाते हैं और ऑक्सीजन को उनमें प्रवेश करने से रोक देते हैं।",
+                    "हाइड्रोजन और कार्बन का मिश्रण समाहित करते हैं।",
+                    "लवणीय दशाओं में पड़े रहने वाले जीवों के मृतशरीर हैं।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> परिच्छेद स्पष्ट कहता है कि बालू-गाद का आच्छादन कड़ा होकर अवसादी शैल बन जाता है और प्रभावी रूप से ऑक्सीजन को बाहर रोककर पूर्ण अपघटन को निरुद्ध कर देता है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त कच्चे खनिज तेल परिच्छेद के आधार पर):\n\n33. अवसादी शैल तेल जमावों के निर्माण का कारण बनते हैं क्योंकि :",
+                options: [
+                    "इसके नीचे कोई लवणीय दशाएँ नहीं होतीं।",
+                    "ये अपने नीचे जमा मृत जैव पदार्थों में कुछ घुली हुई ऑक्सीजन जाने देते हैं।",
+                    "उपरिशायी अवसादी परतों का भार ऊष्मा उत्पादित करता है।",
+                    "इनमें ऐसे पदार्थ होते हैं जो मृत जीवों को तेल में परिवर्तित करने हेतु आवश्यक रासायनिक प्रतिक्रियाओं का उत्प्रेरण करते हैं।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> परिच्छेद के अंतिम वाक्यों के अनुसार मोटी व भारी अवसादी परतों का दाब (भार) ऊष्मा उत्पन्न करता है, जो मृत जीवों को कच्चे तेल में परिवर्तित कर देता है।"
+            },
+            {
+                topic: "क्रम व्यवस्था (Ranking)",
+                text: "34. पैंतालीस विद्यार्थियों की एक कक्षा में, एक बालक का बीसवाँ स्थान है। जब दो और बालक प्रवेश लेते हैं, तो वह एक स्थान नीचे हो जाता है। उसका अन्त से नया स्थान क्या है ?",
+                options: ["25वाँ", "26वाँ", "27वाँ", "28वाँ"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 27वाँ</b>। दो बालक जुड़ने पर कुल विद्यार्थी = 45 + 2 = 47। एक स्थान नीचे आने पर ऊपर से नया स्थान = 20 + 1 = 21वाँ। अतः अंत से नया स्थान = 47 − 21 + 1 = <b>27वाँ</b>।"
+            },
+            {
+                topic: "समय, चाल और दूरी (Relative Speed)",
+                text: "35. 8 किमी/घंटे की चाल से दौड़ते हुए चोर का पीछा 10 किमी/घंटे की चाल से दौड़ता हुआ पुलिसवाला कर रहा है। यदि चोर पुलिसवाले से 100 मीटर आगे है, तो चोर को पकड़ने में पुलिसवाले को कितना समय लगेगा ?",
+                options: ["2 मिनट", "3 मिनट", "4 मिनट", "6 मिनट"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 3 मिनट</b>। सापेक्ष चाल = 10 − 8 = 2 किमी/घंटा = 2000 मीटर / 60 मिनट। 100 मीटर तय करने का समय = (100 / 2000) × 60 = <b>3 मिनट</b>।"
+            },
+            {
+                topic: "समय, चाल और दूरी (Train Speed)",
+                text: "36. कोई रेलगाड़ी किसी औसत चाल से 63 किमी दूरी तक चलती है और तब अपनी प्रारम्भिक चाल से 6 किमी/घंटा अधिक की औसत चाल से 72 किमी की दूरी तय करती है। यदि उसे पूरी यात्रा सम्पन्न करने में 3 घंटे लगते हैं, तो रेलगाड़ी की प्रारम्भिक चाल किमी/घंटा में क्या है ?",
+                options: ["24", "33", "42", "66"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 42</b>। समीकरण: 63/v + 72/(v + 6) = 3। विकल्प v = 42 रखने पर: 63/42 + 72/48 = 1.5 + 1.5 = <b>3 घंटे</b>।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (प्रश्न 37 से 41):\nविश्व के अनेक भागों में कानून कृषि-कर्दम (स्लरी) को जलमार्गों में छोड़ने को तेजी से प्रतिबंधित कर रहा है। सबसे सरल एवं प्रायः सबसे किफायती पद्धति पदार्थ को भूमि पर अर्ध-ठोस खाद अथवा छिड़काव योग्य कर्दम (स्लरी) के रूप में वापस कर देने की है। यह पर्यावरण में इसके गाढ़ापन को कम कर, जो एक अधिक आदिम एवं धारणीय प्रकार की कृषि में हो सकता था, प्रदूषक को उर्वरक में परिवर्तित कर देता है। मिट्टी के सूक्ष्मजीव गंदे पानी एवं कर्दम के जैविक संघटकों को अपघटित कर देते हैं और इस प्रकार अधिकतर खनिज पोषक तत्त्व वनस्पति द्वारा पुनः अवशोषित किए जाने हेतु उपलब्ध हो जाते हैं।\n\nकृषि-वाहित जल (और मानव मल-जल) के माध्यम से नाइट्रोजन एवं फ़ॉस्फोरस दोनों आधार वाले पोषकों के अधिक निवेश ने अनेक 'लाभप्रद' मित-पोषणी झीलों को सुपोषी दशाओं में बदल दिया है, जहाँ उच्च पोषक निवेश से उच्च पादकप्लवक उत्पादकता (कभी-कभी फुल्लिका निर्मात्री विषैली जातियों की प्रधानता के साथ) परिणामित हुई है। इससे जल गंदला हो जाता है, बड़े पादप विलुप्त हो जाते हैं तथा सबसे खराब स्थिति में अनॉक्सिता होकर मछलियों की मृत्यु हो जाती है। यह तथाकथित संवर्धनी सुपोषण है। इस प्रकार वन्य-शिकार मछलियों की संभारण सेवाओं और मनोरंजन से सम्बन्धित सांस्कृतिक सेवाओं समेत, महत्त्वपूर्ण पारितंत्र सेवाएँ समाप्त हो जाती हैं। वैज्ञानिकों का महासागरों में नदियों के मुहाने के समीप विशाल 'मृत क्षेत्रों' (जैसे मिसीसीपी व यांग्सी) पर हाल ही में ध्यान गया है जहाँ 70,000 वर्ग किमी तक सभी अकशेरुकी एवं मछलियों की मृत्यु हो जाती है। सम्पूर्ण विश्व में 150 से अधिक समुद्री क्षेत्र कृषि-वाहित उर्वरक और नगरों के मल-जल से शैवाल पुंजों के अपघटित होने के कारण ऑक्सीजन से वंचित हो रहे हैं।\n\n37. परिच्छेद के अनुसार, कृषि-कर्दम को जलमार्गों में छोड़ने पर क्यों प्रतिबन्ध लगाना चाहिए ?\n1. इस प्रकार से पोषकों की हानि आर्थिक दृष्टिकोण से अच्छी पद्धति नहीं है।\n2. जलमार्गों में वे सूक्ष्मजीव नहीं होते जो कृषि-कर्दम के जैव तत्त्वों को अपघटित कर सकते हैं।\n3. जलाशयों में कर्दम छोड़ने से उनके सुपोषण में वृद्धि हो सकती है।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल 1", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) केवल 1 और 3</b>। भूमि पर खाद के रूप में लौटाना सबसे किफायती पद्धति है (अतः जलमार्गों में बहाकर पोषक खोना आर्थिक रूप से सही नहीं — 1 सही) और इससे जलाशयों में सुपोषण बढ़ता है (3 सही)। कथन 2 परिच्छेद में नहीं दिया गया है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त कृषि-कर्दम एवं सुपोषण परिच्छेद के आधार पर):\n\n38. परिच्छेद में संदर्भित \"प्रदूषक से उर्वरक\" में परिवर्तन के प्रसंग में प्रदूषक क्या है और उर्वरक क्या है ?",
+                options: [
+                    "कर्दम का अपघटित जैव तत्त्व प्रदूषक होता है और मिट्टी में सूक्ष्मजीव उर्वरक बनाते हैं।",
+                    "छोड़ा गया कृषि-कर्दम प्रदूषक है और मिट्टी में अपघटित कर्दम उर्वरक है।",
+                    "छिड़का गया कर्दम प्रदूषक है और जलमार्ग उर्वरक है।",
+                    "इस सन्दर्भ में उपर्युक्त में से कोई भी अभिव्यक्ति सही नहीं है।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> जलमार्गों में छोड़ा जाने वाला कृषि-कर्दम प्रदूषक है, जिसे भूमि पर लौटाकर मिट्टी के सूक्ष्मजीवों द्वारा अपघटित करने पर वह वनस्पति हेतु उर्वरक बन जाता है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त कृषि-कर्दम एवं सुपोषण परिच्छेद के आधार पर):\n\n39. परिच्छेद के अनुसार, उर्वरकों के अन्धाधुन्ध प्रयोग के प्रभाव क्या हैं ?\n1. मिट्टी एवं जल में प्रदूषकों की वृद्धि।\n2. मिट्टी में अपघटन करने वाले सूक्ष्मजीवों का विनाश।\n3. जलाशयों में पोषकों का संवर्धन।\n4. शैवाल पुंजों का बनना।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल 1, 2 और 3", "केवल 1, 3 और 4", "केवल 2 और 4", "1, 2, 3 और 4"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 1, 3 और 4</b>। परिच्छेद में मिट्टी के सूक्ष्मजीवों के विनाश (2) का कोई उल्लेख नहीं है, जबकि प्रदूषकों की वृद्धि (1), जलाशयों में पोषक संवर्धन (3) और शैवाल पुंजों के बनने (4) का स्पष्ट वर्णन है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त कृषि-कर्दम एवं सुपोषण परिच्छेद के आधार पर):\n\n40. संवर्धनी सुपोषण से युक्त जलाशय की विशेषता/विशेषताएँ क्या है/हैं ?\n1. पारिस्थितिक तन्त्र की सेवाओं की हानि\n2. वनस्पति और प्राणिजात की हानि\n3. खनिज पोषकों की हानि\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल 1", "केवल 1 और 2", "केवल 2 और 3", "1, 2 और 3"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 1 और 2</b>। संवर्धनी सुपोषण में बड़े पादप विलुप्त होते हैं, मछलियाँ मरती हैं (2) और पारितंत्र सेवाएँ समाप्त होती हैं (1), जबकि खनिज पोषकों की हानि नहीं बल्कि अधिकता होती है (3 गलत)।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त कृषि-कर्दम एवं सुपोषण परिच्छेद के आधार पर):\n\n41. इस परिच्छेद में मूल विषय क्या है ?",
+                options: [
+                    "पर्यावरण की संरक्षा के लिए समुचित विधि-निर्माण अनिवार्य है।",
+                    "आधुनिक कृषि पर्यावरण के विनाश के लिए उत्तरदायी है।",
+                    "कृषि से अनुचित अपशिष्ट निस्तारण, जलीय पारितंत्र को विनष्ट कर सकता है।",
+                    "कृषि में रासायनिक उर्वरकों का उपयोग अवांछनीय है।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> संपूर्ण परिच्छेद यह दर्शाता है कि कृषि-कर्दम और पोषक तत्वों से समृद्ध अपवाह को जलमार्गों व जलाशयों में छोड़ने से सुपोषण और महासागरी मृत क्षेत्र बनकर जलीय पारितंत्र नष्ट हो जाते हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (प्रश्न 42 और 43):\nविश्व के दुखों को केवल भौतिक सहायता द्वारा मिटाया नहीं जा सकता। जब तक कि मनुष्य का स्वभाव न बदले, उसकी भौतिक आवश्यकताएँ सदैव बढ़ती रहेंगी, और दुखों को सदा अनुभव किया जाता रहेगा, और भौतिक सहायता की कोई भी मात्रा उन्हें पूर्णतः दूर नहीं कर सकेगी। समस्या का एकमात्र समाधान यह है कि मानव जाति को विशुद्ध बनाया जाए। अज्ञानता बुराई की जननी है, और उन सभी दुखों की भी, जिन्हें हम देखते हैं। मनुष्य को प्रकाश मिले, वे विशुद्ध और आत्मिक रूप से सशक्त एवं शिक्षित हों केवल तभी दुनिया से दुख कम होंगे। हम देश के प्रत्येक घर को धर्मार्थ-शरणस्थल में बदल सकते हैं, हम धरती को अस्पतालों से भर सकते हैं, परन्तु जब तक मनुष्य का चरित्र परिवर्तित न होगा मानवीय दुख अनवरत बने रहेंगे।\n\n42. परिच्छेद के अनुसार, निम्नलिखित कथनों में से कौन-सा, मनुष्य के दुखों के कारण के रूप में सर्वाधिक संभावित सत्य है ?",
+                options: [
+                    "समाज में व्याप्त बुरी आर्थिक और सामाजिक दशाएँ।",
+                    "मनुष्य का अपना चरित्र परिवर्तित करने से इंकार।",
+                    "उसके समाज से भौतिक और सांसारिक सहायता की अनुपस्थिति।",
+                    "परिवर्तनशील सामाजिक संरचना के कारण अनवरत बढ़ती हुई भौतिक आवश्यकताएँ।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> परिच्छेद के पहले और अंतिम वाक्य में स्पष्ट कहा गया है कि जब तक मनुष्य का स्वभाव और चरित्र परिवर्तित नहीं होता, तब तक मानवीय दुख अनवरत बने रहेंगे।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (उपर्युक्त मानवीय दुखों वाले परिच्छेद के आधार पर):\n\n43. परिच्छेद के संदर्भ में, निम्नलिखित धारणाएँ बनाई गई हैं :\n1. लेखक मानवीय दुखों के उन्मूलन में भौतिक और सांसारिक सहायता को प्राथमिक महत्त्व देता है।\n2. धर्मार्थ आवास, अस्पताल, इत्यादि मानवीय दुखों को एक बड़ी सीमा तक दूर कर सकते हैं।\nइन धारणाओं में कौन-सा/से वैध है/हैं ?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1 न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 न ही 2</b>। लेखक ने स्पष्ट रूप से कहा है कि भौतिक सहायता की कोई भी मात्रा तथा घर-घर धर्मार्थ-शरणस्थल या अस्पताल बना देने से भी मानवीय दुख दूर नहीं हो सकते। अतः दोनों धारणाएँ अमान्य हैं।"
+            },
+            {
+                topic: "आकृति अनुक्रम (Figure Sequence)",
+                text: "44. निम्नलिखित 1, 2, 3 और 4 आकृतियों पर विचार कीजिए :\nउपर्युक्त 1 से 4 आकृतियों में, दो प्रतीकों को एक नियमित दिशा में अपनी स्थिति बदलते हुए दर्शाया गया है। उसी क्रम में, निम्नलिखित में से कौन-सा एक, पाँचवें चरण पर आएगा ? (नीचे दिए गए चित्र से चुनें)",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">प्रश्न आकृतियाँ (1 से 4) एवं उत्तर विकल्प (a), (b), (c), (d)</div>
+                        <img src="https://files.catbox.moe/v6cg1l.jpg" alt="UPSC CSAT 2013 Q44 Sequence">
+                    </div>
+                `,
+                options: ["चित्र (a)", "चित्र (b)", "चित्र (c)", "चित्र (d)"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) चित्र (a)</b>। काला बिन्दु प्रत्येक चरण में 1 कोना दक्षिणावर्त (Clockwise) घूमता है (ऊपर-बाएँ → ऊपर-दाएँ → नीचे-दाएँ → नीचे-बाएँ → <b>ऊपर-बाएँ</b>) तथा त्रिभुज प्रत्येक चरण में 1 कोना वामावर्त (Anticlockwise) घूमता है (नीचे-बाएँ → नीचे-दाएँ → ऊपर-दाएँ → ऊपर-बाएँ → <b>नीचे-बाएँ</b>)। अतः पाँचवाँ चरण ठीक आकृति 1 जैसा अर्थात् <b>चित्र (a)</b> होगा।"
+            },
+            {
+                topic: "आकृति अनुक्रम (Figure Sequence)",
+                text: "45. निम्नांकित आकृतियों पर विचार कीजिए :\nपहली चार आकृतियाँ प्रश्न आकृतियों के रूप में नामित हैं और अगली चार आकृतियाँ उत्तर आकृतियों के रूप में नामित हैं जो (a), (b), (c) और (d) के रूप में निर्दिष्ट की गई हैं। प्रश्न आकृतियाँ एक विशेष अनुक्रम का अनुसरण करती हैं। उसी के अनुसार, चार उत्तर आकृतियों में से कौन-सी एक, पाँचवीं आकृति के रूप में आएगी ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">प्रश्न आकृतियाँ एवं उत्तर आकृतियाँ (a), (b), (c), (d)</div>
+                        <img src="https://files.catbox.moe/ta277z.jpg" alt="UPSC CSAT 2013 Q45 Sequence">
+                    </div>
+                `,
+                options: ["चित्र (a)", "चित्र (b)", "चित्र (c)", "चित्र (d)"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) चित्र (c)</b> (आधिकारिक UPSC उत्तर कुंजी)। चारों प्रश्न आकृतियों में प्रतीकों के घूर्णन व स्थान-परिवर्तन क्रम को आगे बढ़ाने पर पाँचवीं आकृति के रूप में <b>चित्र (c)</b> प्राप्त होता है।"
+            },
+            {
+                topic: "आकृति अनुक्रम (Figure Sequence)",
+                text: "46. निम्नांकित आकृतियों पर विचार कीजिए :\nपहली चार आकृतियाँ प्रश्न आकृतियों के रूप में नामित हैं और अगली चार आकृतियाँ उत्तर आकृतियों के रूप में नामित हैं जो (a), (b), (c) और (d) के रूप में निर्दिष्ट की गई हैं। प्रश्न आकृतियाँ एक विशेष अनुक्रम का अनुसरण करती हैं। उसी के अनुसार, चार उत्तर आकृतियों में से कौन-सी एक, पाँचवीं आकृति के रूप में आएगी ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">प्रश्न आकृतियाँ एवं उत्तर आकृतियाँ (a), (b), (c), (d)</div>
+                        <img src="https://files.catbox.moe/c037t2.jpg" alt="UPSC CSAT 2013 Q46 Sequence">
+                    </div>
+                `,
+                options: ["चित्र (a)", "चित्र (b)", "चित्र (c)", "चित्र (d)"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) चित्र (a)</b> (आधिकारिक UPSC उत्तर कुंजी)। त्रिभुज (△) और वृत्त (○) के नियमित विस्थापन क्रम का अनुसरण करने पर पाँचवें चरण पर <b>चित्र (a)</b> आएगा।"
+            },
+            {
+                topic: "आलेख व अनुपात (Inverse Proportion Graph)",
+                text: "47. निम्नलिखित आरेखों पर विचार कीजिए :\nx पुरुष एक स्थिर चाल से काम करते हुए एक विशेष कार्य को y दिन में पूरा करते हैं। इन आरेखों में से कौन-सा एक, x और y के बीच सम्बन्ध दर्शाता है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Diagram I -->
+                            <g transform="translate(8,8)">
+                                <line x1="25" y1="112" x2="100" y2="112" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="25" y1="112" x2="25" y2="15" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="22" y1="25" x2="88" y2="118" stroke="#dc2626" stroke-width="2"/>
+                                <text x="12" y="65" transform="rotate(-90 12 65)" text-anchor="middle" font-size="9.5" font-weight="bold">दिन (y)</text>
+                                <text x="62" y="125" text-anchor="middle" font-size="9.5" font-weight="bold">पुरुष (x)</text>
+                                <text x="55" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b45309">आरेख I</text>
+                            </g>
+                            <!-- Diagram II -->
+                            <g transform="translate(120,8)">
+                                <line x1="25" y1="112" x2="100" y2="112" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="25" y1="112" x2="25" y2="15" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="30" y1="104" x2="92" y2="25" stroke="#dc2626" stroke-width="2"/>
+                                <text x="12" y="65" transform="rotate(-90 12 65)" text-anchor="middle" font-size="9.5" font-weight="bold">दिन (y)</text>
+                                <text x="62" y="125" text-anchor="middle" font-size="9.5" font-weight="bold">पुरुष (x)</text>
+                                <text x="55" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b45309">आरेख II</text>
+                            </g>
+                            <!-- Diagram III -->
+                            <g transform="translate(232,8)">
+                                <line x1="25" y1="112" x2="100" y2="112" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="25" y1="112" x2="25" y2="15" stroke="#0f172a" stroke-width="1.5"/>
+                                <polyline points="42,25 42,95 95,95" fill="none" stroke="#dc2626" stroke-width="2"/>
+                                <text x="12" y="65" transform="rotate(-90 12 65)" text-anchor="middle" font-size="9.5" font-weight="bold">दिन (y)</text>
+                                <text x="62" y="125" text-anchor="middle" font-size="9.5" font-weight="bold">पुरुष (x)</text>
+                                <text x="55" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b45309">आरेख III</text>
+                            </g>
+                            <!-- Diagram IV -->
+                            <g transform="translate(344,8)">
+                                <line x1="25" y1="112" x2="100" y2="112" stroke="#0f172a" stroke-width="1.5"/>
+                                <line x1="25" y1="112" x2="25" y2="15" stroke="#0f172a" stroke-width="1.5"/>
+                                <path d="M32,24 Q42,88 95,104" fill="none" stroke="#16a34a" stroke-width="2.4"/>
+                                <text x="12" y="65" transform="rotate(-90 12 65)" text-anchor="middle" font-size="9.5" font-weight="bold">दिन (y)</text>
+                                <text x="62" y="125" text-anchor="middle" font-size="9.5" font-weight="bold">पुरुष (x)</text>
+                                <text x="55" y="140" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#16a34a">आरेख IV</text>
+                            </g>
+                        </svg>
+                    </div>
+                `,
+                options: ["आरेख I", "आरेख II", "आरेख III", "आरेख IV"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) आरेख IV</b>। कुल कार्य नियत होने पर पुरुषों की संख्या (x) और दिनों की संख्या (y) में व्युत्क्रमानुपाती संबंध होता है (x × y = नियतांक ⇒ y ∝ 1/x), जिसका ग्राफ़ एक आयताकार अतिपरवलय (Rectangular Hyperbola) होता है जैसा <b>आरेख IV</b> में दर्शाया गया है।"
+            },
+            {
+                topic: "संख्या आव्यूह (Number Matrix)",
+                text: "48. निम्नलिखित आव्यूह पर विचार कीजिए :\nऊपर दिए गए आव्यूह में 'X' के स्थान पर कौन-सी संख्या है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <table class="q-tbl">
+                            <tr><td>3</td><td>370</td><td>7</td></tr>
+                            <tr><td>2</td><td>224</td><td>6</td></tr>
+                            <tr><td>1</td><td>730</td><td style="color:#dc2626;font-weight:900;">X</td></tr>
+                        </table>
+                    </div>
+                `,
+                options: ["5", "8", "9", "11"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 9</b>। नियम: (बाएँ अंक का घन) + (दाएँ अंक का घन) = मध्य संख्या। पंक्ति 1: 3³ + 7³ = 27 + 343 = 370; पंक्ति 2: 2³ + 6³ = 8 + 216 = 224; पंक्ति 3: 1³ + X³ = 730 ⇒ X³ = 729 ⇒ X = <b>9</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन एवं चाल (Table & Speed)",
+                text: "49. चार कारें ₹6 प्रति किमी की दर और ₹40 प्रति लीटर डीज़ल की लागत पर किराये पर ली गयीं। इस सन्दर्भ में, निम्नलिखित सारणी में दिए गए ब्यौरे पर विचार कीजिए :\nकौन-सी कार ने अधिकतम औसत चाल बनाए रखी ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <table class="q-tbl">
+                            <tr><th>कार</th><th>मील-दूरी (किमी/लीटर)</th><th>घण्टे</th><th>कुल भुगतान (₹)</th></tr>
+                            <tr><td>A</td><td>8</td><td>20</td><td>2120</td></tr>
+                            <tr><td>B</td><td>10</td><td>25</td><td>1950</td></tr>
+                            <tr><td>C</td><td>9</td><td>24</td><td>2064</td></tr>
+                            <tr><td>D</td><td>11</td><td>22</td><td>1812</td></tr>
+                        </table>
+                    </div>
+                `,
+                options: ["कार A", "कार B", "कार C", "कार D"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) कार A</b>। प्रति किमी कुल लागत = ₹6 + (₹40 ÷ माइलेज)।\n• कार A: लागत = 6 + 40/8 = ₹11/किमी ⇒ दूरी = 2120/11 ≈ 192.73 किमी ⇒ चाल = 192.73/20 ≈ <b>9.64 किमी/घंटा (अधिकतम)</b>।\n• कार B: लागत = ₹10/किमी ⇒ दूरी = 195 किमी ⇒ चाल = 195/25 = 7.80 किमी/घंटा।\n• कार C: लागत = ₹94/9 प्रति किमी ⇒ दूरी ≈ 197.62 किमी ⇒ चाल ≈ 8.23 किमी/घंटा।\n• कार D: लागत = ₹106/11 प्रति किमी ⇒ दूरी ≈ 188.04 किमी ⇒ चाल ≈ 8.55 किमी/घंटा।"
+            },
+            {
+                topic: "संख्या प्रतिरूप (Number Pattern)",
+                text: "50. निम्नलिखित तीन आकृतियों का परीक्षण कीजिए जिनमें संख्याएँ एक विशिष्ट प्रतिरूप में हैं :\nऊपर की तीसरी आकृति में लुप्त संख्या (?) क्या है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 390 105" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Fig 1 -->
+                            <g transform="translate(15,10)">
+                                <polygon points="50,12 16,74 84,74" fill="#fef3c7" stroke="#0f172a" stroke-width="1.6"/>
+                                <text x="50" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">84</text>
+                                <text x="34" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">14</text>
+                                <text x="66" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">12</text>
+                            </g>
+                            <!-- Fig 2 -->
+                            <g transform="translate(145,10)">
+                                <polygon points="50,12 16,74 84,74" fill="#dbeafe" stroke="#0f172a" stroke-width="1.6"/>
+                                <text x="50" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">81</text>
+                                <text x="34" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">18</text>
+                                <text x="66" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">9</text>
+                            </g>
+                            <!-- Fig 3 -->
+                            <g transform="translate(275,10)">
+                                <polygon points="50,12 16,74 84,74" fill="#dcfce7" stroke="#0f172a" stroke-width="1.6"/>
+                                <text x="50" y="34" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">88</text>
+                                <text x="34" y="66" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">?</text>
+                                <text x="66" y="66" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">11</text>
+                            </g>
+                        </svg>
+                    </div>
+                `,
+                options: ["7", "16", "21", "28"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 16</b>। नियम: (नीचे की दोनों संख्याओं का गुणनफल) ÷ 2 = ऊपर की संख्या। पहली आकृति: (14 × 12)/2 = 84; दूसरी आकृति: (18 × 9)/2 = 81; तीसरी आकृति: (? × 11)/2 = 88 ⇒ ? = (88 × 2)/11 = <b>16</b>।"
+            },
+            {
+                topic: "घन एवं पासा (Dice Reasoning)",
+                text: "51. एक घन के फलकों पर 1, 2, 3, 4, 5 और 6 के छह अंक चिह्नित किए गए हैं। घन के तीन दृश्य नीचे दर्शाए गए हैं :\nघन पर क्रमशः A और B चिह्नित दो फलकों पर संभावित अंक क्या हो सकते हैं ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">घन के तीन दृश्य एवं A, B चिह्नित चौथा दृश्य</div>
+                        <img src="https://files.catbox.moe/a63lqv.jpg" alt="UPSC CSAT 2013 Q51 Cube Views">
+                    </div>
+                `,
+                options: ["2 और 3", "6 और 1", "1 और 4", "3 और 1"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 1 और 4</b>। पहले और दूसरे दृश्य से 3 के संलग्न 1, 2, 4, 6 हैं ⇒ 3 के विपरीत <b>5</b> है। दूसरे और तीसरे दृश्य से 6 के संलग्न 3, 4, 1, 5 हैं ⇒ 6 के विपरीत <b>2</b> है। अतः शेष विपरीत युग्म <b>1 और 4</b> है। चौथे दृश्य में सामने 5 है (पीछे 3), अतः उसके संलग्न फलकों A और B पर क्रमशः <b>1 और 4</b> आ सकते हैं।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph & Pie Chart)",
+                text: "निर्देश (प्रश्न 52 से 56): नीचे दिए गए दो संचित्रों (चित्र 1: विश्वविद्यालय में प्राध्यापकों की लिंग अनुसार संख्या; चित्र 2: भौतिकी के प्राध्यापकों की आयु) का अध्ययन कीजिए और उत्तर दीजिए :\n\n52. भौतिकी के कितने प्राध्यापक 35–44 के आयु समूह में हैं ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">चित्र 1: प्राध्यापकों की लिंग अनुसार संख्या एवं चित्र 2: भौतिकी प्राध्यापकों की आयु</div>
+                        <img src="https://files.catbox.moe/sxi5gh.jpg" alt="UPSC CSAT 2013 Q52-56 Graphs">
+                    </div>
+                `,
+                options: ["18", "16", "14", "12"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 16</b>। चित्र 1 के अनुसार भौतिकी में कुल प्राध्यापक = 32 (पुरुष) + 8 (स्त्री) = 40। चित्र 2 के अनुसार 35–44 आयु समूह का हिस्सा = 40% ⇒ 40 का 40% = <b>16</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph & Pie Chart)",
+                text: "निर्देश (उपर्युक्त विश्वविद्यालय प्राध्यापक संचित्रों के आधार पर):\n\n53. निम्नलिखित में से किस एक विभाग में पुरुष-स्त्री अनुपात सबसे अधिक है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <img src="https://files.catbox.moe/sxi5gh.jpg" alt="UPSC CSAT 2013 Q52-56 Graphs">
+                    </div>
+                `,
+                options: ["भौतिकी", "गणित", "रसायन विज्ञान", "अर्थशास्त्र"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) भौतिकी</b>। पुरुष : स्त्री अनुपात — भौतिकी = 32 : 8 = <b>4 : 1 (सर्वाधिक)</b>; गणित = 28 : 8 = 3.5 : 1; रसायन विज्ञान = 16 : 22; अर्थशास्त्र = 24 : 8 = 3 : 1।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph & Pie Chart)",
+                text: "निर्देश (उपर्युक्त विश्वविद्यालय प्राध्यापक संचित्रों के आधार पर):\n\n54. मनोविज्ञान के सभी प्राध्यापकों में स्त्रियों का प्रतिशत क्या है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <img src="https://files.catbox.moe/sxi5gh.jpg" alt="UPSC CSAT 2013 Q52-56 Graphs">
+                    </div>
+                `,
+                options: ["40%", "50%", "60%", "70%"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 60%</b>। मनोविज्ञान में पुरुष = 4 तथा स्त्री = 6 (कुल = 10)। स्त्रियों का प्रतिशत = (6 / 10) × 100 = <b>60%</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph & Pie Chart)",
+                text: "निर्देश (उपर्युक्त विश्वविद्यालय प्राध्यापक संचित्रों के आधार पर):\n\n55. यदि भौतिकी की 25–34 आयु समूह की स्त्री प्राध्यापकों की संख्या, उस आयु समूह के भौतिकी के कुल प्राध्यापकों का 25% है, तो 25–34 आयु समूह के भौतिकी के पुरुष प्राध्यापकों की संख्या क्या है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <img src="https://files.catbox.moe/sxi5gh.jpg" alt="UPSC CSAT 2013 Q52-56 Graphs">
+                    </div>
+                `,
+                options: ["9", "6", "3", "2"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 9</b>। 25–34 आयु समूह में भौतिकी के कुल प्राध्यापक = 40 का 30% = 12। इनमें से स्त्री = 12 का 25% = 3। अतः पुरुष प्राध्यापक = 12 − 3 = <b>9</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph & Pie Chart)",
+                text: "निर्देश (उपर्युक्त विश्वविद्यालय प्राध्यापक संचित्रों के आधार पर):\n\n56. यदि मनोविज्ञान के प्राध्यापकों की संख्या विश्वविद्यालय में कार्यरत कुल प्राध्यापकों की 2% है, तब इस विश्वविद्यालय में प्राध्यापकों की कुल संख्या कितनी है ?",
+                visual: `
+                    <div class="q-visual-box">
+                        <img src="https://files.catbox.moe/sxi5gh.jpg" alt="UPSC CSAT 2013 Q52-56 Graphs">
+                    </div>
+                `,
+                options: ["400", "500", "600", "700"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 500</b>। मनोविज्ञान के कुल प्राध्यापक = 4 + 6 = 10, जो विश्वविद्यालय के कुल प्राध्यापकों का 2% है। अतः कुल प्राध्यापक = (10 × 100) / 2 = <b>500</b>।"
+            },
+            {
+                topic: "आकृति अनुक्रम (Figure Series)",
+                text: "57. निम्नलिखित आकृतियों पर विचार कीजिए :\nनिम्नलिखित आकृतियों में से कौन-सी एक, तर्कसंगत रूप में, उपर्युक्त प्रश्न चिह्न (?) द्वारा दर्शाए गए 7वें स्थान पर आएगी ? (नीचे दिए गए चित्र से चुनें)",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">आकृतियाँ (1) से (7) एवं विकल्प (a), (b), (c), (d)</div>
+                        <img src="https://files.catbox.moe/ppd4z7.jpg" alt="UPSC CSAT 2013 Q57 Series">
+                    </div>
+                `,
+                options: ["चित्र (a)", "चित्र (b)", "चित्र (c)", "चित्र (d)"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) चित्र (b)</b> (आधिकारिक UPSC उत्तर कुंजी)। आकृतियों (1) से (6) तक में क्रमशः रेखाखण्डों के जुड़ने और घटने के सममित चक्र को पूरा करते हुए 7वें स्थान पर <b>चित्र (b)</b> आएगा।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (प्रश्न 58 और 59):\nसदी के आखिरी 25 वर्षों के दौरान किए गए पारिस्थितिक अनुसंधानों ने खनन, राजमार्ग निर्माण और वन प्रदेशों में की जाने वाली ऐसी अन्य अन्तर्वेधी गतिविधियों के कारण हुए आवास खण्डन के हानिकर प्रभावों को सिद्ध किया है। जब जंगलों का एक बड़ा खण्ड और छोटे टुकड़ों में विखण्डित हो जाता है, तो इन सभी टुकड़ों के कोर मानवीय क्रियाकलापों के संपर्क में आ जाते हैं और इसका परिणाम होता है संपूर्ण वन प्रदेश का अपकर्ष। वनाच्छादित भू-प्रदेशों और गलियारों का सातत्य भंग हो जाता है जिससे वन्य जीवन की अनेक विलोप-प्रवण जातियाँ प्रभावित होती हैं। इस प्रकार जैव-विविधता संरक्षण को सबसे गंभीर ख़तरा आवास-खण्डन से माना जाता है। खनन कम्पनियों को वन भूमि का तदर्थ अनुदान, साथ ही निरंकुश गैर-कानूनी खनन इस ख़तरे को और बढ़ा रहे हैं।\n\n58. इस परिच्छेद का केंद्र-बिन्दु क्या है ?",
+                options: [
+                    "वनों में गैर-कानूनी खनन",
+                    "वन्य जीवन का विलोपन",
+                    "प्रकृति का संरक्षण",
+                    "आवास का विघटन"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) आवास का विघटन</b>। संपूर्ण परिच्छेद खनन, राजमार्गों व मानवीय गतिविधियों के कारण होने वाले आवास-खण्डन (Disruption/fragmentation of habitat) और उससे उत्पन्न पर्यावरणीय खतरों पर केंद्रित है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त आवास खण्डन परिच्छेद के आधार पर):\n\n59. वनाच्छादित भू-प्रदेशों तथा गलियारों का सातत्य बनाए रखने का क्या प्रयोजन है ?\n1. जैव-विविधता का संरक्षण।\n2. खनिज संसाधनों का प्रबंधन।\n3. मानवीय क्रियाकलापों के लिए वन भूमि का अनुदान।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल 1", "1 और 2", "2 और 3", "1, 2 और 3"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। परिच्छेद स्पष्ट कहता है कि वनाच्छादित भू-प्रदेशों व गलियारों का सातत्य भंग होने से वन्य जीवन प्रभावित होता है और जैव-विविधता संरक्षण को सबसे गंभीर ख़तरा उत्पन्न होता है।"
+            },
+            {
+                topic: "अनुपात एवं समानुपात (Ratio & Proportion)",
+                text: "60. एक दुर्लभ सिक्कों के ढेर में, प्रति तीन अस्वर्ण सिक्कों पर एक स्वर्ण सिक्का है। ढेर में 10 स्वर्ण सिक्के और डाल दिए जाते हैं और स्वर्ण तथा अस्वर्ण सिक्कों का अनुपात 1 : 2 हो जाता है। इस सूचना के आधार पर, ढेर में कुल सिक्कों की संख्या अब क्या हो जाएगी ?",
+                options: ["90", "80", "60", "50"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 90</b>। माना प्रारंभ में स्वर्ण सिक्के = x तथा अस्वर्ण सिक्के = 3x। 10 स्वर्ण सिक्के डालने पर: (x + 10) / 3x = 1/2 ⇒ 2x + 20 = 3x ⇒ x = 20। अब कुल सिक्के = (20 + 10) + 60 = <b>90</b>।"
+            },
+            {
+                topic: "वर्ग एवं वर्गमूल (Squares)",
+                text: "61. एक माली के पास 1000 पौधे हैं। वह इन पौधों को इस प्रकार लगाना चाहता है जिससे पंक्तियों और स्तंभों की संख्या समान हो। इसके लिए उसको कम-से-कम कितने और अधिक पौधों की आवश्यकता है ?",
+                options: ["14", "24", "32", "34"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 24</b>। 31² = 961 (< 1000) तथा अगला पूर्ण वर्ग 32² = 1024 है। अतः कम-से-कम आवश्यक अतिरिक्त पौधे = 1024 − 1000 = <b>24</b>।"
+            },
+            {
+                topic: "समांतर श्रेणी (Arithmetic Progression)",
+                text: "62. किसी विद्यालय के विद्यार्थियों के समग्र शैक्षिक निष्पादन हेतु ₹700 की राशि में सात नकद पुरस्कार प्रदान किए जाने हैं। यदि प्रत्येक पुरस्कार उसके पिछले पुरस्कार से ₹20 कम है, तो पुरस्कार का न्यूनतम मूल्य क्या है ?",
+                options: ["₹30", "₹40", "₹60", "₹80"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) ₹40</b>। सात क्रमागत पदों का औसत (मध्य अर्थात् चौथा पुरस्कार) = 700 / 7 = ₹100। सबसे छोटा (सातवाँ) पुरस्कार = 100 − (3 × 20) = <b>₹40</b>।"
+            },
+            {
+                topic: "वेन आरेख (Venn Diagram)",
+                text: "63. किसी पद के लिए 120 आवेदकों में से 70 पुरुष हैं और 80 के पास ड्राइविंग लाइसेंस है। ड्राइविंग लाइसेंसधारी पुरुषों की अधिकतम और न्यूनतम संख्या के बीच क्या अनुपात होगा ? (अंग्रेज़ी पाठ: minimum to maximum)",
+                options: [
+                    "2 से 1 का (1 to 2)",
+                    "3 से 2 का (2 to 3)",
+                    "7 से 3 का (3 to 7)",
+                    "7 से 5 का (5 to 7)"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 3 : 7 (या 7 : 3)</b>। कुल आवेदक = 120, पुरुष = 70, महिलाएँ = 50, लाइसेंसधारी = 80। अधिकतम लाइसेंसधारी पुरुष = 70। न्यूनतम लाइसेंसधारी पुरुष = 80 − 50 = 30 (जब सभी 50 महिलाओं के पास लाइसेंस हो)। अनुपात = 30 : 70 = <b>3 : 7</b>।"
+            },
+            {
+                topic: "ऐकिक नियम (Unitary Method)",
+                text: "64. एक गैरिसन में 1000 सैनिकों के लिए एक महीने का भोजन था। 10 दिन के बाद, 1000 अतिरिक्त सैनिक गैरिसन में शामिल हुए। बचे हुए भोजन से सैनिक कितने दिन काम चला सकेंगे ?",
+                options: ["25 दिन", "20 दिन", "15 दिन", "10 दिन"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 10 दिन</b>। 1 माह = 30 दिन। 10 दिन बाद बचा हुआ भोजन 1000 सैनिकों के लिए 20 दिन का है। अब कुल सैनिक = 1000 + 1000 = 2000। अतः शेष भोजन चलेगा = (1000 × 20) / 2000 = <b>10 दिन</b>।"
+            },
+            {
+                topic: "प्रतिशत एवं व्युत्क्रमानुपात (Percentage)",
+                text: "65. अरुण की मोटर साइकिल में टंकी-भर पेट्रोल 10 दिन चलता है। यदि वह प्रतिदिन 25% अधिक उपयोग शुरू कर देता है, तो टंकी-भर पेट्रोल कितने दिन चलेगा ?",
+                options: ["5", "6", "7", "8"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 8</b>। माना कुल पेट्रोल = 10 × 100 = 1000 इकाई। 25% अधिक उपयोग करने पर दैनिक खपत = 125 इकाई। कुल दिन = 1000 / 125 = <b>8 दिन</b>।"
+            },
+            {
+                topic: "समय, चाल और दूरी (Time, Speed & Distance)",
+                text: "66. एक व्यक्ति छह घंटों में किसी दूरी को, एक तरफ से पैदल चलकर और दूसरी तरफ से गाड़ी में वापसी कर, तय कर सकता है। वह उस दूरी को दोनों तरफ पैदल चलकर 10 घंटों में तय कर सकता है। दोनों तरफ गाड़ी चलाकर उस दूरी को तय करने में उसे कितना समय लगेगा ?",
+                options: ["दो घंटे", "ढाई घंटे", "साढ़े पाँच घंटे", "चार घंटे"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) दो घंटे</b>। दोनों तरफ पैदल = 10 घंटे ⇒ एक तरफ पैदल = 5 घंटे। एक तरफ पैदल + एक तरफ गाड़ी = 6 घंटे ⇒ एक तरफ गाड़ी = 1 घंटा। अतः दोनों तरफ गाड़ी से = 2 × 1 = <b>दो घंटे</b>।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "Directions (Q.67 & Q.68 — English Only):\nEnglish Passage - 1:\nSeven-year-old Jim came home from the park without his new bicycle. \"An old man and a little boy borrowed it,\" he explained. \"They are going to bring it back at four o'clock.\" His parents were upset that he had given his expensive new bicycle, but were secretly proud of his kindness and faith. Came four o'clock, no bicycle. The parents were anxious. But at 4:30, the door bell rang, and there stood a happy man and a boy, with the bicycle and a box of chocolates. Jim suddenly disappeared into his bedroom, and then came running out. \"All right,\" he said, after examining the bicycle. \"You can have your watch back!\"\n\n67. When Jim came home without his bicycle, his parents :",
+                options: [
+                    "were angry with him.",
+                    "were worried.",
+                    "did not feel concerned.",
+                    "were eager to meet the old man and the little boy."
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) were worried</b>। परिच्छेद के अनुसार महँगी नई साइकिल बिना किसी पहचान वाले को दे आने से जिम के माता-पिता परेशान और चिंतित (upset and anxious) थे।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "English Passage - 1 (Based on the above Jim passage):\n\n68. Jim returned the watch to the old man and the little boy because :",
+                options: [
+                    "they gave him chocolates.",
+                    "his father was proud of him.",
+                    "he was satisfied with the condition of his bicycle.",
+                    "they were late only by 30 minutes."
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> जिम ने पहले अपनी साइकिल की अच्छी तरह जाँच की ('after examining the bicycle') और संतुष्ट होने के बाद ही उनकी घड़ी वापस लौटाई।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "Directions (Q.69 to Q.71 — English Only):\nEnglish Passage - 2:\nIt was already late when we set out for the next town, which according to the map was about fifteen kilometres away on the other side of the hills. There we felt that we would find a bed for the night. Darkness fell soon after we left the village, but luckily we met no one as we drove swiftly along the narrow winding road that led to the hills. As we climbed higher, it became colder and rain began to fall, making it difficult at times to see the road. I asked John, my companion, to drive more slowly. After we had travelled for about twenty kilometres, there was still no sign of the town which was marked on the map. We were beginning to get worried. Then without warning, the car stopped and we found we had run out of petrol.\n\n69. The author asked John to drive more slowly because :",
+                options: [
+                    "the road led to the hills.",
+                    "John was an inexperienced driver.",
+                    "the road was not clearly visible.",
+                    "they were in wilderness."
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> बारिश शुरू होने के कारण सड़क साफ़ दिखाई नहीं दे रही थी ('making it difficult at times to see the road'), इसलिए लेखक ने धीरे गाड़ी चलाने को कहा।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "English Passage - 2 (Based on the above passage):\n\n70. The travellers set out for the town although it was getting dark because :",
+                options: [
+                    "they were in a hurry.",
+                    "the next town was a short distance away and was a hill-resort.",
+                    "they were in wilderness.",
+                    "the next town was a short distance away and promised a good rest for the night."
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> नक्शे के अनुसार अगला कस्बा केवल 15 किमी दूर था और उन्हें लगा कि वहाँ रात बिताने के लिए बिस्तर (आराम) मिल जाएगा।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "English Passage - 2 (Based on the above passage):\n\n71. The travellers were worried after twenty kilometres because :",
+                options: [
+                    "it was a lonely countryside.",
+                    "they probably feared of having lost their way.",
+                    "the rain began to fall.",
+                    "it was getting colder as they drove."
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> 15 किमी दूर बताए गए कस्बे का 20 किमी चलने के बाद भी कोई निशान न मिलने से उन्हें रास्ता भटक जाने का डर सताने लगा था।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "Directions (Q.72 to Q.74 — English Only):\nEnglish Passage - 3:\nA stout old lady was walking with her basket down the middle of a street in Petrograd to the great confusion of the traffic and no small peril to herself. It was pointed out to her that the pavement was the place for foot-passengers, but she replied, \"I'm going to walk where I like. We've got liberty now.\" It did not occur to the dear lady that if liberty entitled the foot-passenger to walk down the middle of the road it also entitled the taxi-driver to drive on the pavement, and that the end of such liberty would be universal chaos. Everything would be getting in everybody else's way and nobody would get anywhere. Individual liberty would have become social anarchy.\n\n72. It was pointed out to the lady that she should walk on the pavement because she was :",
+                options: [
+                    "a pedestrian.",
+                    "carrying a basket.",
+                    "stout.",
+                    "an old lady."
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) a pedestrian</b>। परिच्छेद स्पष्ट कहता है कि फुटपाथ पैदल चलने वालों (foot-passengers / pedestrians) के लिए होता है।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "English Passage - 3 (Based on the above passage):\n\n73. The lady refused to move from the middle of the street because :",
+                options: [
+                    "she was not afraid of being killed.",
+                    "she felt that she is entitled to do whatever she liked.",
+                    "she did not like walking on the pavement.",
+                    "she was confused."
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> महिला को लगा कि आज़ादी (liberty) मिलने का अर्थ है कि वह जहाँ चाहे वहाँ चल सकती है।"
+            },
+            {
+                topic: "English Language Comprehension",
+                text: "English Passage - 3 (Based on the above passage):\n\n74. The old lady failed to realise that :",
+                options: [
+                    "she was not really free.",
+                    "her liberty was not unlimited.",
+                    "she was an old person.",
+                    "roads are made for motor vehicles only."
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) her liberty was not unlimited</b>। व्यक्तिगत स्वतंत्रता असीमित नहीं होती; दूसरों के अधिकारों व सामाजिक व्यवस्था की सीमा में ही स्वतंत्रता सार्थक रहती है।"
+            },
+            {
+                topic: "निर्णयन (Decision Making — No Negative Marking)",
+                text: "75. आप कार्यालयाध्यक्ष हैं। कुछ मकान कार्यालय कर्मियों को आबंटित करने के लिए सुरक्षित रखे गए हैं और आपको इस मामले में विवेकाधिकार प्राप्त है। मकानों के आबंटन के लिए कुछ नियम आपके द्वारा बनाए गए हैं और उन्हें सार्वजनिक कर दिया गया है। आपका निजी सचिव, जो आपके बहुत निकट है, आपके पास आता है और पैरवी करता है कि उसके पिता गंभीर रूप से बीमार हैं, अतः उसे मकान के आबंटन में प्राथमिकता दी जानी चाहिए। कार्यालय सचिवालय नियमानुसार इस प्रार्थना का परीक्षण कर उसके अनुरोध को ठुकरा देता है और नियमानुसार प्रक्रिया अपनाने की संस्तुति करता है। आप अपने निजी सचिव को नाराज़ नहीं करना चाहते। इन परिस्थितियों में, आप क्या करेंगे ?",
+                options: [
+                    "उसे अपने कमरे में बुलाएँगे और व्यक्तिगत रूप से स्पष्ट करेंगे कि आबंटन क्यों नहीं किया जा सकता।",
+                    "उसकी वफादारी जीतने के लिए उसे मकान आबंटित कर देंगे।",
+                    "यह सिद्ध करने के लिए कि आप निष्पक्ष हैं और आप किसी के साथ पक्षपात नहीं करते, कार्यालय टिप्पणी से सहमति व्यक्त करेंगे।",
+                    "फाइल अपने पास पड़े रहने देंगे और कोई आदेश नहीं देंगे।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) [निर्णयन — कोई ऋणात्मक अंक नहीं]</b>। सार्वजनिक नियमों का पालन करते हुए पारदर्शिता व निष्पक्षता बनाए रखना आवश्यक है, और साथ ही अधीनस्थ को व्यक्तिगत रूप से बुलाकर नियम समझाना प्रशासनिक संवेदनशीलता व कुशल नेतृत्व दर्शाता है।"
+            },
+            {
+                topic: "निर्णयन (Decision Making — No Negative Marking)",
+                text: "76. दिल्ली में पंजीकृत व्यावसायिक टैक्सी से (दूसरे राज्य के) करीबी शहर की ओर जाते हुए, आपका टैक्सी चालक आपको बताता है कि चूँकि उसके पास उस शहर में टैक्सी चलाने का परमिट नहीं है अतः वह उसके परिवहन कार्यालय पर रुकेगा और चालीस रुपए प्रतिदिन का निर्धारित शुल्क अदा करेगा। काउंटर पर शुल्क अदा करते समय आप पाते हैं कि परिवहन लिपिक पचास रुपए अतिरिक्त वसूल रहा है जिसके लिए कोई रसीद नहीं दी जा रही है। आप अपनी बैठक के लिए जल्दी में हैं। इन परिस्थितियों में, आप क्या करेंगे ?",
+                options: [
+                    "काउंटर पर जाएँगे और लिपिक से वह धन वापस माँगेंगे जो उसने अवैध रूप से लिया है।",
+                    "कोई हस्तक्षेप नहीं करेंगे क्योंकि यह मामला टैक्सी चालक और कर अधिकारियों के बीच का है।",
+                    "घटना का संज्ञान लेंगे और बाद में सम्बन्धित अधिकारियों से इसकी रिपोर्ट करेंगे।",
+                    "इसे एक साधारण मामला समझेंगे और भूल जाएँगे।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) [निर्णयन — कोई ऋणात्मक अंक नहीं]</b>। चूँकि आप बैठक के लिए जल्दी में हैं, अतः उस समय अनावश्यक विवाद में न उलझकर घटना का पूरा संज्ञान लेना और बाद में संबंधित उच्चाधिकारियों को औपचारिक शिकायत करना सर्वाधिक व्यावहारिक व जिम्मेदार कदम है।"
+            },
+            {
+                topic: "निर्णयन (Decision Making — No Negative Marking)",
+                text: "77. एक व्यक्ति दूर दराज के एक गाँव में रहता है जहाँ पहुँचने के लिए बस से लगभग दो घंटे लगते हैं। इस ग्रामीण का पड़ोसी बहुत ताकतवर भूस्वामी है जो इस ग़रीब ग्रामीण की जमीन जबर्दस्ती हथियाना चाहता है। आप जिला मजिस्ट्रेट हैं और स्थानीय मंत्री द्वारा बुलाई गई बैठक में व्यस्त हैं। ग्रामीण बस से और पैदल चलकर इतनी दूर से आपसे मिलने और उस ताकतवर भूस्वामी जमींदार से सुरक्षा हासिल कराने के लिए प्रार्थना-पत्र देने आया है। ग्रामीण सभा कक्ष के बाहर एक घंटे तक प्रतीक्षा करता रहा। आप बैठक से बाहर आते हैं और दूसरी बैठक के लिए जाने की शीघ्रता में हैं। ग्रामीण अपना प्रार्थना-पत्र देने के लिए आपके पीछे आने लगता है। आप क्या करेंगे ?",
+                options: [
+                    "उसे अगली बैठक से आपके लौटने तक दो घंटे और प्रतीक्षा करने के लिए कहेंगे।",
+                    "उसे बताएँगे कि मामला वास्तव में एक कनिष्ठ अधिकारी द्वारा देखा जाना है अतः वह प्रार्थना-पत्र उसे दे दे।",
+                    "अपने एक वरिष्ठ मातहत अधिकारी को बुलाकर निर्देश देंगे कि वह ग्रामीण की समस्या का हल निकाले।",
+                    "उसका प्रार्थना-पत्र तेज़ी से लेकर उससे कुछ प्रासंगिक प्रश्न उसकी समस्या के बारे में पूछेंगे और बैठक के लिए चले जाएँगे।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) [निर्णयन — कोई ऋणात्मक अंक नहीं]</b>। स्वयं प्रार्थना-पत्र स्वीकार कर संक्षिप्त प्रासंगिक प्रश्न पूछने से पीड़ित नागरिक का प्रशासन पर विश्वास बना रहता है, समस्या की गंभीरता स्पष्ट हो जाती है और आपकी अगली बैठक भी प्रभावित नहीं होती।"
+            },
+            {
+                topic: "निर्णयन (Decision Making — No Negative Marking)",
+                text: "78. जिस जिले में आप जिला मजिस्ट्रेट हैं वहाँ चीनी की किल्लत है। सरकार ने आदेश निकाला है कि वैवाहिक उत्सवों पर अधिकतम 30 किलो चीनी जारी की जा सकती है। आपके एक करीबी दोस्त के बेटे का विवाह होने वाला है और आपका मित्र अपने बेटे के विवाह के लिए कम-से-कम 50 किलो चीनी जारी करने का अनुरोध करता है। जब आप इस मामले में सरकारी नियंत्रण के बारे में बताते हैं तो वह नाराज़ हो जाता है। उसका विश्वास है कि चूँकि आप जिला मजिस्ट्रेट हैं आप कितनी भी मात्रा में चीनी जारी कर सकते हैं। आप उससे अपनी मित्रता में बिगाड़ नहीं चाहते। इन परिस्थितियों में, आप इस स्थिति से कैसे निपटेंगे ?",
+                options: [
+                    "उसे अतिरिक्त मात्रा में चीनी जारी कर देंगे जिसके लिए आपके मित्र ने अनुरोध किया है।",
+                    "अपने मित्र को अतिरिक्त मात्रा में चीनी जारी न करके नियमों का सख्ती से पालन करेंगे।",
+                    "अपने मित्र को सरकारी आदेशों की प्रति दिखलाएँगे और उसे नियमानुसार चीनी की कम मात्रा स्वीकार करने के लिए तैयार करेंगे।",
+                    "उसे, आबंटन करने वाले अधिकारी को सीधे प्रार्थना-पत्र देने की सलाह देंगे और सूचित करेंगे कि आप ऐसे मामलों में हस्तक्षेप नहीं करते।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) [निर्णयन — कोई ऋणात्मक अंक नहीं]</b>। सरकारी आदेशों की प्रति दिखाकर मित्र को विनम्रता से समझाना नियमों की निष्पक्षता बनाए रखने के साथ-साथ मित्रता में अनावश्यक कटुता से भी बचाता है।"
+            },
+            {
+                topic: "निर्णयन (Decision Making — No Negative Marking)",
+                text: "79. आप एक ऐसे क्षेत्र में परिवार नियोजन कार्यक्रम लागू करने के प्रभारी हैं, जहाँ वर्तमान नीति का कड़ा विरोध हो रहा है। आप निवासियों को छोटे परिवार रखने की आवश्यकता मनवाना चाहते हैं। इस संदेश को संप्रेषित करने का सर्वोत्तम तरीका क्या होगा ?",
+                options: [
+                    "निवासियों को स्वास्थ्य और जीवन स्तर सुधारने हेतु परिवार नियोजन की आवश्यकता तर्कसंगत रूप से समझाना।",
+                    "देर से विवाह एवं बच्चों के बीच उचित अंतर को प्रोत्साहित करना।",
+                    "परिवार नियोजन युक्तियाँ अपनाने के लिए प्रोत्साहन प्रदान करना।",
+                    "ऐसे लोगों से, जिनका बंध्यकरण हो चुका है अथवा जो गर्भनिरोधक प्रयोग कर रहे हैं, निवासियों से प्रत्यक्षतः बात करने का आग्रह करना।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) [निर्णयन — कोई ऋणात्मक अंक नहीं]</b>। जहाँ नीति का कड़ा विरोध हो, वहाँ निवासियों के स्वास्थ्य और जीवन स्तर में प्रत्यक्ष सुधार के लाभों को तर्कसंगत रूप से समझाना व्यवहार परिवर्तन का सबसे प्रभावी व लोकतांत्रिक माध्यम है।"
+            },
+            {
+                topic: "निर्णयन (Decision Making — No Negative Marking)",
+                text: "80. आप एक विश्वविद्यालय में शिक्षक हैं और एक विषय विशेष पर प्रश्न पत्र बना रहे हैं। आपके सहकर्मियों में से एक, जिसका पुत्र उसी विषय पर परीक्षा की तैयारी कर रहा है, आपके पास आता है और आपको सूचना देता है कि यह उसके पुत्र का परीक्षा को उत्तीर्ण करने का आखिरी अवसर है और आपसे, परीक्षा में आने वाले प्रश्नों के संकेत देकर, पुत्र की सहायता करने हेतु आग्रह करता है। अतीत में आपके उस सहकर्मी ने दूसरे मामले में आपकी सहायता की है। आपका सहकर्मी आपको सूचित करता है कि परीक्षा में अनुत्तीर्ण होने पर उसका पुत्र अवसाद से ग्रस्त हो जाएगा। इन परिस्थितियों में, आप क्या करेंगे ?",
+                options: [
+                    "अतीत में उसके द्वारा दी गई सहायता को देखते हुए आप उसकी सहायता करेंगे।",
+                    "खेद व्यक्त करेंगे कि आप उसकी कोई सहायता नहीं कर सकते।",
+                    "अपने सहकर्मी को आप समझाएँगे कि ऐसा करने से विश्वविद्यालय के अधिकारियों का विश्वास भंग होगा और आप उसकी सहायता करने की स्थिति में नहीं हैं।",
+                    "उच्चाधिकारियों को अपने सहकर्मी के आचार की शिकायत करेंगे।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) [निर्णयन — कोई ऋणात्मक अंक नहीं]</b>। गोपनीयता भंग करने से स्पष्ट इनकार करते हुए सहकर्मी को संस्थागत विश्वास और नैतिक मर्यादा का कारण समझाना सबसे संतुलित व ईमानदार आचरण है।"
+            }
+        ];
+
+        const TOTAL_Q = questions.length;
+        const MARKS_PER_CORRECT = 2.50;
+        const NEGATIVE_MARK = 2.50 / 3;
+        const TIME_MINUTES = 120;
+
+        document.getElementById('home-q-count').innerText = TOTAL_Q;
+
+        let totalSeconds = TIME_MINUTES * 60;
+        let timerInterval;
+        let currentQIndex = 0;
+        let userAnswers = new Array(TOTAL_Q).fill(null);
+        let studentName = "";
+
+        function toggleTopicModal() { document.getElementById('topic-modal-overlay').classList.toggle('show'); }
+        function closeTopicModal(e) { if (e.target.id === 'topic-modal-overlay') toggleTopicModal(); }
+
+        function startTest() {
+            studentName = document.getElementById('candidate-name').value.trim();
+            if (!studentName) {
+                alert("कृपया टेस्ट शुरू करने से पहले अपना नाम दर्ज करें!");
+                return;
+            }
+
+            document.getElementById('display-name-header').innerText = studentName;
+            document.getElementById('res-display-name').innerText = studentName;
+
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('test-screen').classList.remove('hidden');
+
+            initPalette();
+            loadQuestion(0);
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                let hrs = Math.floor(totalSeconds / 3600);
+                let mins = Math.floor((totalSeconds % 3600) / 60);
+                let secs = totalSeconds % 60;
+
+                let timeStr = "";
+                if (hrs > 0) {
+                    timeStr = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                } else {
+                    timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                }
+                document.getElementById('timer-display').innerText = timeStr;
+
+                if (totalSeconds <= 0) { clearInterval(timerInterval); submitTest(); }
+            }, 1000);
+        }
+
+        function loadQuestion(index) {
+            currentQIndex = index;
+            document.getElementById('q-counter').innerText = `प्रश्न ${index + 1} / ${TOTAL_Q}`;
+            document.getElementById('q-num-display').innerText = `Q. ${index + 1} / ${TOTAL_Q}`;
+
+            const q = questions[index];
+            document.getElementById('q-topic-display').innerText = q.topic;
+            document.getElementById('progress-bar').style.width = `${((index + 1) / TOTAL_Q) * 100}%`;
+            document.getElementById('q-text').innerText = q.text;
+            document.getElementById('q-visual-wrap').innerHTML = q.visual ? q.visual : '';
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            (q.options || []).forEach((optText, i) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = `option ${userAnswers[index] === i ? 'selected' : ''}`;
+                optDiv.onclick = () => selectOption(i);
+                optDiv.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${optText}</div>`;
+                optsContainer.appendChild(optDiv);
+            });
+
+            document.getElementById('next-btn').innerText = (index === TOTAL_Q - 1) ? 'सबमिट करें' : 'अगला ▶';
+            document.getElementById('answered-counter').innerText = `उत्तर दिए: ${userAnswers.filter(ans => ans !== null).length}`;
+            updatePaletteUI();
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQIndex] = optIndex;
+            loadQuestion(currentQIndex);
+        }
+
+        function markSkipped() { nextQuestion(); }
+        function nextQuestion() { if (currentQIndex < TOTAL_Q - 1) loadQuestion(currentQIndex + 1); else submitTest(); }
+        function prevQuestion() { if (currentQIndex > 0) loadQuestion(currentQIndex - 1); }
+
+        function initPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < TOTAL_Q; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'q-grid-btn';
+                btn.id = `pal-btn-${i}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => { loadQuestion(i); togglePalette(); };
+                grid.appendChild(btn);
+            }
+        }
+
+        function updatePaletteUI() {
+            for (let i = 0; i < TOTAL_Q; i++) {
+                const btn = document.getElementById(`pal-btn-${i}`);
+                if (!btn) continue;
+                btn.className = 'q-grid-btn';
+                if (i === currentQIndex) btn.classList.add('status-current');
+                else if (userAnswers[i] !== null) btn.classList.add('status-answered');
+            }
+        }
+
+        function togglePalette() {
+            const modal = document.getElementById('palette-modal');
+            const overlay = document.getElementById('overlay');
+            if (modal.classList.contains('open')) {
+                modal.classList.remove('open');
+                overlay.style.display = 'none';
+            } else {
+                updatePaletteUI();
+                modal.classList.add('open');
+                overlay.style.display = 'block';
+            }
+        }
+
+        function retakeTest() {
+            userAnswers = new Array(TOTAL_Q).fill(null);
+            totalSeconds = TIME_MINUTES * 60;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('home-screen').classList.remove('hidden');
+        }
+
+        function submitTest() {
+            if (totalSeconds > 0 && !confirm("क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?")) return;
+
+            clearInterval(timerInterval);
+            document.title = "SACHIN SHARMA - UPSC CSAT 2013 - SACHIN SHARMA";
+
+            document.getElementById('test-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('palette-modal').classList.remove('open');
+            document.getElementById('overlay').style.display = 'none';
+
+            let correct = 0, wrong = 0, penalizedWrong = 0, skipped = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let printHTML = `
+                <div class="print-header-box">
+                    <h2>UPSC CIVIL SERVICES (PRELIMINARY) EXAMINATION 2013</h2>
+                    <h3>GENERAL STUDIES PAPER - II (CSAT · BOOKLET SERIES A)</h3>
+                    <p>अभ्यर्थी का नाम: ${studentName} | अंकन: +2.50, Q.1–74: -0.83, Q.75–80: 0 Negative</p>
+                    <div class="print-score-row">
+                        <div>कुल अंक: <span style="color: #000;" id="p-score"></span> / ${(TOTAL_Q * MARKS_PER_CORRECT).toFixed(2)}</div>
+                        <div>सही: <span style="color: #10b981;" id="p-correct"></span></div>
+                        <div>गलत: <span style="color: #ef4444;" id="p-wrong"></span></div>
+                        <div>छूटे: <span style="color: #64748b;" id="p-skipped"></span></div>
+                    </div>
+                </div>
+            `;
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isNoNeg = idx >= 74; // Q.75 to Q.80 have no penalty
+                let statusColor = '', statusText = '', printStatusColor = '';
+
+                if (uAns === null) {
+                    skipped++; statusColor = 'var(--skipped)'; statusText = 'अनुत्तरित (SKIPPED)'; printStatusColor = '#64748b';
+                } else if (uAns === q.correctAnswer) {
+                    correct++; statusColor = 'var(--correct)'; statusText = 'सही (CORRECT)'; printStatusColor = '#10b981';
+                } else {
+                    wrong++;
+                    if (!isNoNeg) penalizedWrong++;
+                    statusColor = 'var(--wrong)';
+                    statusText = isNoNeg ? 'गलत (INCORRECT · 0 दंड)' : 'गलत (INCORRECT)';
+                    printStatusColor = '#ef4444';
+                }
+
+                const uAnsText = uAns !== null ? `(${letters[uAns]}) ${q.options[uAns]}` : "कोई नहीं (Unattempted)";
+                const cAnsText = `(${letters[q.correctAnswer]}) ${q.options[q.correctAnswer]}`;
+                const visBlock = q.visual ? q.visual : '';
+
+                reviewContainer.innerHTML += `
+                    <div class="review-box">
+                        <div class="q-header-row" style="margin-bottom:6px;">
+                           <span style="font-size:13px; color:var(--primary); font-weight:bold;">Q${idx + 1}.</span>
+                           <span class="q-topic-tag">${q.topic}</span>
+                        </div>
+                        <div class="review-q">${q.text}</div>
+                        ${visBlock}
+                        <div class="ans-row"><div class="ans-lbl">आपका उत्तर:</div> <div class="ans-val" style="color:${statusColor}">${uAnsText}</div></div>
+                        <div class="ans-row"><div class="ans-lbl">सही उत्तर:</div> <div class="ans-val" style="color:var(--correct)">${cAnsText}</div></div>
+                        <div style="color:${statusColor}; font-size:11px; font-weight:bold; margin-top:2px;">${statusText}</div>
+                        <div class="solution-box"><div class="solution-title">💡 विस्तृत समाधान:</div>${q.solution}</div>
+                    </div>
+                `;
+
+                let optionsHTML = '';
+                (q.options || []).forEach((opt, i) => { optionsHTML += `<div>(${letters[i]}) ${opt}</div>`; });
+                printHTML += `
+                    <div class="print-q-box">
+                        <div class="print-q-head"><span>Q${idx + 1}.</span><span class="print-q-topic">${q.topic}</span></div>
+                        <div class="print-q-text">${q.text}</div>
+                        ${visBlock}
+                        <div class="print-options-grid">${optionsHTML}</div>
+                        <div class="print-ans-row"><strong>आपका उत्तर:</strong> <span style="color:${printStatusColor}">${uAnsText}</span></div>
+                        <div class="print-ans-row"><strong>आधिकारिक उत्तर:</strong> <span style="color:#10b981">${cAnsText}</span></div>
+                        <div class="print-sol-box"><div><strong>व्याख्या:</strong></div>${q.solution}</div>
+
+                        <div class="page-footer-credit">
+                            <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+                            <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            printHTML += `
+                <div class="final-telegram-banner">
+                    <h1>TELEGRAM ID @Avigat1210</h1>
+                    <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Official Test Solutions & Study Materials</p>
+                    <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+                </div>
+            `;
+
+            document.getElementById('print-content').innerHTML = printHTML;
+
+            let marks = (correct * MARKS_PER_CORRECT) - (penalizedWrong * NEGATIVE_MARK);
+            if (marks < 0) marks = 0;
+
+            let timeTakenSec = (TIME_MINUTES * 60) - totalSeconds;
+            let m = Math.floor(timeTakenSec / 60);
+            let s = timeTakenSec % 60;
+            let avgTime = Math.round(timeTakenSec / TOTAL_Q);
+            let accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+            document.getElementById('final-score').innerHTML = marks.toFixed(2) + '<span style="font-size: 16px; color: var(--text-muted);"> / ' + (TOTAL_Q * MARKS_PER_CORRECT).toFixed(2) + '</span>';
+
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-skipped').innerText = skipped;
+            document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('stat-time').innerText = `${m}m ${s}s`;
+            document.getElementById('stat-avg-time').innerText = `${avgTime}s`;
+
+            document.getElementById('p-score').innerText = marks.toFixed(2);
+            document.getElementById('p-correct').innerText = correct;
+            document.getElementById('p-wrong').innerText = wrong;
+            document.getElementById('p-skipped').innerText = skipped;
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
