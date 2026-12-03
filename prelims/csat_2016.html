@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UPSC CSE Prelims 2016 - CSAT Paper 2 (Series A) | SACHIN SHARMA</title>
+    <style>
+        :root {
+            --home-bg-top: #0f172a;
+            --home-bg-bot: #020617;
+            --home-card: #1e293b;
+            --home-box: #334155;
+            --home-text-accent: #f59e0b;
+            --home-btn: #f59e0b;
+            --bg-dark: #0b0f19;
+            --card-dark: #151b2b;
+            --primary: #f59e0b;
+            --secondary: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --option-bg: #0b0f19;
+            --correct: #10b981;
+            --wrong: #ef4444;
+            --skipped: #3b82f6;
+            --current: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-dark); color: var(--text-main); display: flex; justify-content: center; height: 100vh; height: 100dvh; overflow: hidden; }
+
+        .app-container { width: 100%; max-width: 540px; background-color: var(--bg-dark); display: flex; flex-direction: column; position: relative; height: 100%; border: none; }
+        .hidden { display: none !important; }
+        #print-container { display: none; }
+
+        #home-screen { background: linear-gradient(180deg, var(--home-bg-top) 0%, var(--home-bg-bot) 100%); padding: 18px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 100%; overflow-y: auto; }
+
+        .portal-back-row { width: 100%; display: flex; justify-content: flex-start; margin-bottom: 10px; }
+        .portal-back-btn { background: rgba(255,255,255,0.08); color: #fef3c7; border: 1px solid rgba(245,158,11,0.55); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+
+        .brand-header { text-align: center; margin-bottom: 12px; width: 100%; }
+        .brand-header h1 { color: var(--home-text-accent); font-size: 21px; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(245, 158, 11, 0.4); }
+        .brand-header p { color: #e2e8f0; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; }
+
+        .test-info-card { background: var(--home-card); padding: 16px; border-radius: 16px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(245, 158, 11, 0.25); }
+        .test-title { font-size: 15.5px; font-weight: bold; text-align: center; margin-bottom: 4px; color: white; }
+        .test-subtitle { font-size: 11.5px; color: #cbd5e1; text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.25); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .info-box { background: var(--home-box); padding: 8px 6px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        .info-val { font-size: 16px; font-weight: 800; color: var(--home-text-accent); margin-bottom: 2px; }
+        .info-lbl { font-size: 9.5px; color: white; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+        .quick-rules { background: #0b0f19; border: 1px dashed rgba(245, 158, 11, 0.55); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+        .quick-rules b { color: var(--home-text-accent); }
+
+        .name-input-container { margin-bottom: 12px; }
+        .name-input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--home-text-accent); background: #0b0f19; color: white; font-size: 14px; font-weight: bold; text-align: center; outline: none; }
+        .name-input::placeholder { color: #94a3b8; font-weight: normal; }
+
+        .start-btn { width: 100%; padding: 13px; border-radius: 10px; background: var(--home-btn); color: #0f172a; font-size: 15px; font-weight: bold; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .start-btn:active { transform: scale(0.97); }
+
+        .topic-btn { width: 100%; padding: 10px; border-radius: 8px; background: transparent; color: var(--home-text-accent); font-size: 12.5px; font-weight: 800; border: 1.5px solid var(--home-text-accent); cursor: pointer; margin-top: 9px; }
+
+        .channel-links-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; width: 100%; }
+        .social-link-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: bold; text-decoration: none; text-transform: uppercase; }
+        .telegram-btn { background: #0088cc; color: white; }
+
+        .topic-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 200; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .topic-modal-overlay.show { opacity: 1; pointer-events: auto; }
+        .topic-modal-content { background: var(--card-dark); padding: 18px; border-radius: 14px; width: 90%; max-width: 400px; text-align: center; border: 1px solid var(--primary); }
+        .topic-modal-title { color: var(--primary); font-size: 16px; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .topic-list { text-align: left; background: var(--bg-dark); padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px dashed var(--primary); font-size: 12px; line-height: 1.55; color: #cbd5e1; }
+        .close-topic-btn { background: var(--primary); color: #0f172a; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%; }
+
+        #test-screen { display: flex; flex-direction: column; height: 100%; background: var(--bg-dark); }
+        .test-header { flex-shrink: 0; background: var(--card-dark); border-bottom: 1px solid var(--border-color); padding: 10px 14px; }
+        .header-row { display: flex; justify-content: space-between; align-items: flex-start; }
+        .head-left h2 { font-size: 12.5px; color: var(--primary); font-weight: 800; margin-bottom: 2px; text-transform: uppercase; }
+        .head-left p { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .head-right { text-align: right; }
+        .head-right p { font-size: 11px; color: var(--text-main); font-weight: bold; margin-bottom: 2px; }
+        .timer-box { font-size: 12.5px; font-weight: bold; color: #0b0f19; background: var(--primary); padding: 2px 7px; border-radius: 4px; display: inline-block; }
+
+        .progress-bar-container { height: 3px; background: var(--border-color); width: 100%; }
+        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+        .sub-header { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11.5px; font-weight: 600; background: var(--bg-dark); color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
+
+        .question-area { flex: 1; padding: 12px 14px; overflow-y: auto; background: var(--bg-dark); }
+        .q-card { background: var(--card-dark); padding: 14px 12px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 10px; }
+        .q-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap; }
+        .q-tag { background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .q-topic-tag { background: var(--primary); color: #000; padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 800; }
+
+        .q-text { font-size: 13.8px; line-height: 1.6; font-weight: 600; margin-bottom: 14px; color: #fff; white-space: pre-line; }
+        .options-list { display: flex; flex-direction: column; gap: 8px; }
+        .option { display: flex; align-items: center; padding: 10px 12px; background: var(--option-bg); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .option.selected { border-color: var(--primary); background: rgba(245, 158, 11, 0.12); }
+        .opt-letter { width: 22px; height: 22px; border-radius: 4px; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: bold; margin-right: 10px; color: var(--text-muted); flex-shrink: 0; }
+        .option.selected .opt-letter { background: var(--primary); color: #000; border: none; }
+        .opt-text { font-size: 13px; line-height: 1.4; color: #f1f5f9; font-weight: 600; }
+
+        .bottom-actions-container { flex-shrink: 0; background: var(--card-dark); padding: 8px 12px; border-top: 1px solid var(--border-color); }
+        .nav-buttons-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+        .nav-btn { flex: 1; height: 36px; border-radius: 6px; font-size: 12px; font-weight: 700; border: none; background: var(--bg-dark); color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .nav-btn.icon-btn { flex: 0.35; font-size: 15px; }
+
+        .big-green-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 100%; height: 38px; background: #10b981; color: white;
+            border-radius: 6px; font-weight: bold; font-size: 13.5px; border: none;
+            cursor: pointer; text-transform: uppercase;
+        }
+
+        .palette-modal { position: absolute; bottom: 0; left: 0; width: 100%; max-height: 75vh; background: var(--card-dark); border-top-left-radius: 18px; border-top-right-radius: 18px; padding: 16px; transform: translateY(100%); transition: transform 0.3s ease; z-index: 100; display: flex; flex-direction: column; border-top: 1px solid var(--primary); }
+        .palette-modal.open { transform: translateY(0); }
+        .palette-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .palette-header h3 { font-size: 15px; color: #fff; }
+        .close-palette { background: transparent; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+        .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow-y: auto; padding-bottom: 10px; flex: 1; }
+        .q-grid-btn { width: 100%; aspect-ratio: 1; border-radius: 6px; border: none; background: var(--bg-dark); color: var(--text-main); font-weight: bold; font-size: 12px; cursor: pointer; }
+        .status-answered { background: var(--correct) !important; color: white !important; }
+        .status-current { background: var(--current) !important; color: #000 !important; }
+
+        #result-screen { background: var(--bg-dark); color: var(--text-main); height: 100%; overflow-y: auto; padding: 16px 14px; flex: 1; }
+        .res-header { text-align: center; margin-bottom: 12px; }
+        .res-header h2 { font-size: 18px; color: var(--primary); margin-bottom: 2px; }
+        .res-header p { font-size: 11.5px; color: var(--text-muted); }
+
+        .score-card-compact { background: var(--card-dark); border: 1px solid var(--primary); padding: 14px; border-radius: 10px; text-align: center; margin-bottom: 12px; }
+        .score-card-compact h1 { font-size: 34px; color: #fff; margin-bottom: 2px; }
+        .score-card-compact p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+        .res-grid-compact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+        .res-box-compact { background: var(--card-dark); padding: 8px 4px; border-radius: 6px; text-align: center; border: 1px solid var(--border-color); }
+        .res-box-compact .val { font-size: 15px; font-weight: 900; margin-bottom: 1px; color: #fff; }
+        .res-box-compact .lbl { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+        .btn-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+        .r-btn-small { flex: 1; min-width: 120px; padding: 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; border: none; text-align: center; }
+        .r-btn-small.primary { background: var(--card-dark); color: #fff; border: 1px solid var(--border-color); }
+        .r-btn-small.print-btn { background: var(--secondary); color: #fff; }
+        .r-btn-small.retake-btn { background: #d97706; color: white; }
+
+        .review-box { background: var(--card-dark); padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .review-q { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #fff; line-height: 1.5; white-space: pre-line; }
+        .ans-row { display: flex; gap: 6px; font-size: 12px; margin-bottom: 3px; }
+        .ans-lbl { color: var(--text-muted); width: 80px; flex-shrink: 0; font-weight: bold; }
+        .ans-val { font-weight: 600; }
+        .solution-box { background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--primary); border-radius: 4px; padding: 8px; margin-top: 10px; font-size: 12px; color: #e2e8f0; line-height: 1.5; }
+        .solution-title { font-weight: bold; margin-bottom: 3px; color: var(--primary); font-size: 10.5px; text-transform: uppercase; }
+
+        .copyright-tag { text-align: center; font-size: 10.5px; color: var(--text-muted); padding: 14px 0; border-top: 1px solid var(--border-color); margin-top: 16px; font-weight: 600; }
+
+        /* PRINT STYLING & CLEAN WATERMARKS */
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 12mm 18mm 12mm; }
+            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; font-family: Arial, sans-serif !important; height: auto !important; overflow: visible !important; display: block !important; }
+            .app-container { display: none !important; }
+            #print-container { display: block !important; width: 100%; max-width: 950px; margin: 0 auto; position: relative; }
+
+            .watermark-print {
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+                font-size: 72px; font-weight: 900; color: #dc2626 !important; opacity: 0.16 !important;
+                z-index: 9999 !important; white-space: nowrap; pointer-events: none;
+            }
+
+            .print-header-box { border: 2px solid #000; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; text-align: center; background: #f8fafc !important; }
+            .print-header-box h2 { font-size: 19px; color: #000; margin-bottom: 3px; text-transform: uppercase; font-weight: 900; }
+            .print-header-box h3 { font-size: 14px; color: #333; margin-bottom: 6px; }
+            .print-header-box p { font-size: 11px; color: #555; margin-bottom: 8px; font-weight: bold; }
+            .print-score-row { display: flex; justify-content: space-around; border-top: 1px dashed #000; padding-top: 6px; font-size: 12px; font-weight: bold; }
+
+            .print-q-box { margin-bottom: 14px !important; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; page-break-inside: avoid !important; }
+            .print-q-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: bold; }
+            .print-q-topic { background: #f59e0b !important; color: #000 !important; padding: 2px 6px; font-size: 9.5px; border: 1px solid #000 !important; border-radius: 10px; font-weight: 800 !important; }
+            .print-q-text { font-size: 12px; margin-bottom: 5px; font-weight: 700; color: #000 !important; white-space: pre-line; }
+            .print-options-grid { display: grid; grid-template-columns: 1fr; gap: 2px; margin-bottom: 5px; font-size: 11.5px; padding-left: 6px; }
+            .print-ans-row { font-size: 11px; margin-bottom: 2px; }
+            .print-sol-box { background: #f8fafc !important; border-left: 3px solid #f59e0b !important; padding: 6px !important; margin-top: 5px; font-size: 11px; color: #1e293b !important; }
+
+            .page-footer-credit {
+                display: flex; justify-content: space-between; align-items: center;
+                border-top: 1px solid #ef4444; padding-top: 4px; margin-top: 10px;
+                font-size: 10px; font-weight: bold;
+            }
+            .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+            .page-footer-credit .pink-tag { color: #db2777; }
+            .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+            .final-telegram-banner {
+                margin-top: 25px; padding: 18px; border: 3px solid #dc2626;
+                border-radius: 8px; text-align: center; background: #fff5f5 !important;
+                page-break-inside: avoid !important;
+            }
+            .final-telegram-banner h1 { font-size: 26px; font-weight: 900; color: #dc2626; margin-bottom: 6px; text-transform: uppercase; }
+            .final-telegram-banner a {
+                display: inline-block; font-size: 20px; font-weight: 900; color: #ffffff !important;
+                background: #dc2626 !important; padding: 8px 18px; border-radius: 6px;
+                text-decoration: none; margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="print-container">
+        <div class="watermark-print">SACHIN SHARMA</div>
+        <div id="print-content"></div>
+    </div>
+
+    <div class="app-container" id="main-app">
+
+        <div id="home-screen">
+            <div class="portal-back-row">
+                <a href="../index.html" class="portal-back-btn">← वापस पोर्टल पर जाएं</a>
+            </div>
+
+            <div class="brand-header">
+                <h1>UPSC CSE PRELIMS 2016</h1>
+                <p>GENERAL STUDIES PAPER - II (CSAT)</p>
+            </div>
+
+            <div class="test-info-card">
+                <div class="test-title">Booklet Series A (T.B.C.: C-AMC-O-ICK)</div>
+                <div class="test-subtitle">आधिकारिक उत्तर कुंजी एवं विस्तृत समाधान (Official Answer Key Matched)</div>
+
+                <div class="grid-2">
+                    <div class="info-box"><div class="info-val" id="home-q-count">80</div><div class="info-lbl">Questions</div></div>
+                    <div class="info-box"><div class="info-val" id="home-time-count">120 Min</div><div class="info-lbl">Duration</div></div>
+                    <div class="info-box"><div class="info-val" style="color: var(--correct);">+2.50</div><div class="info-lbl">Marks/Qn</div></div>
+                    <div class="info-box"><div class="info-val" style="color: var(--wrong);">-0.83</div><div class="info-lbl">Negative</div></div>
+                </div>
+
+                <div class="quick-rules">
+                    <b>📌 मुख्य अनुदेश:</b> कुल 80 प्रश्न (पूर्णांक 200) | समय 2 घंटे | प्रत्येक सही उत्तर पर <b>+2.50</b> अंक, प्रत्येक गलत उत्तर पर <b>-0.83</b> (एक-तिहाई दंड) | क्वालीफाइंग: <b>33% (66.67 अंक)</b> | अनुत्तरित प्रश्न पर कोई दंड नहीं।
+                </div>
+
+                <div class="name-input-container">
+                    <input type="text" id="candidate-name" class="name-input" placeholder="यहाँ अपना नाम लिखें..." autocomplete="off">
+                </div>
+
+                <button class="start-btn" id="start-btn" onclick="startTest()">▶|| परीक्षा शुरू करें (Start Test)</button>
+                <button class="topic-btn" onclick="toggleTopicModal()">📋 विस्तृत परीक्षा निर्देश एवं नियम देखें</button>
+
+                <div class="channel-links-box">
+                    <a href="https://t.me/Avigat1210" target="_blank" class="social-link-btn telegram-btn">
+                        ✈️ Telegram: @Avigat1210
+                    </a>
+                </div>
+            </div>
+            <div class="copyright-tag">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+        </div>
+
+        <div class="topic-modal-overlay" id="topic-modal-overlay" onclick="closeTopicModal(event)">
+            <div class="topic-modal-content" onclick="event.stopPropagation()">
+                <div class="topic-modal-title">📖 CSAT परीक्षा निर्देश एवं अंकन योजना</div>
+                <div class="topic-list">
+                    <div>1. इस प्रश्न-पत्र (सामान्य अध्ययन प्रश्न-पत्र II — CSAT) में कुल 80 वस्तुनिष्ठ प्रश्न हैं।</div>
+                    <div>2. कुल समय अवधि 2 घंटे (120 मिनट) तथा पूर्णांक 200 है।</div>
+                    <div>3. प्रत्येक सही उत्तर के लिए +2.50 अंक मिलेंगे।</div>
+                    <div>4. प्रत्येक गलत उत्तर के लिए एक-तिहाई (-0.833) अंक दंड के रूप में काटा जाएगा।</div>
+                    <div>5. परिच्छेद आधारित प्रश्नों के उत्तर केवल दिए गए परिच्छेद पर ही आधारित होने चाहिए।</div>
+                    <div>6. परीक्षा क्वालीफाई करने के लिए न्यूनतम 33% (66.67 अंक) आवश्यक हैं।</div>
+                </div>
+                <button class="close-topic-btn" onclick="toggleTopicModal()">✕ बंद करें</button>
+            </div>
+        </div>
+
+        <div id="test-screen" class="hidden">
+            <div class="test-header">
+                <div class="header-row">
+                    <div class="head-left">
+                        <h2>UPSC CSAT 2016 (SERIES A)</h2>
+                        <p>+2.50 / -0.83 Neg</p>
+                    </div>
+                    <div class="head-right">
+                        <p id="display-name-header">NAME</p>
+                        <div class="timer-box" id="timer-display">120:00</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="sub-header">
+                <span id="q-counter">प्रश्न 1 / 80</span>
+                <span id="answered-counter">उत्तर दिए: 0</span>
+            </div>
+
+            <div class="question-area">
+                <div class="q-card">
+                    <div class="q-header-row">
+                        <div class="q-tag" id="q-num-display">Q. 1 / 80</div>
+                        <div class="q-topic-tag" id="q-topic-display">UPSC CSAT Paper 2</div>
+                    </div>
+                    <div class="q-text" id="q-text">लोड हो रहा है...</div>
+                    <div class="options-list" id="options-container"></div>
+                </div>
+            </div>
+
+            <div class="bottom-actions-container">
+                <div class="nav-buttons-row">
+                    <button class="nav-btn" onclick="prevQuestion()">◀ पिछला</button>
+                    <button class="nav-btn" onclick="markSkipped()">छोड़ें</button>
+                    <button class="nav-btn icon-btn" onclick="togglePalette()">▦</button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()" style="background: var(--primary); color: #000;">अगला ▶</button>
+                </div>
+                <button class="big-green-btn" onclick="submitTest()">✅ परीक्षा सबमिट करें</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay" onclick="togglePalette()" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:none; z-index:50;"></div>
+        <div class="palette-modal" id="palette-modal">
+            <div class="palette-header">
+                <h3>Question Palette</h3>
+                <button class="close-palette" onclick="togglePalette()">✕</button>
+            </div>
+            <div class="q-grid" id="palette-grid"></div>
+            <div class="palette-footer" style="margin-top:10px;">
+                <button class="big-green-btn" onclick="submitTest()">✅ परिणाम देखें</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <div class="res-header">
+                <h2>EXAM RESULT SUMMARY</h2>
+                <p><span id="res-display-name"></span> | UPSC CSAT 2016 (SERIES A)</p>
+            </div>
+
+            <div class="score-card-compact">
+                <h1 id="final-score">0.00</h1>
+                <p>कुल प्राप्तांक (Total Marks — Qualifying: 66.67)</p>
+            </div>
+
+            <div class="res-grid-compact">
+                <div class="res-box-compact"><div class="val" id="stat-correct" style="color: var(--correct);">0</div><div class="lbl">सही</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-wrong" style="color: var(--wrong);">0</div><div class="lbl">गलत</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-skipped" style="color: var(--skipped);">0</div><div class="lbl">छूटे</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-accuracy" style="color: var(--primary);">0%</div><div class="lbl">सटीकता</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-time" style="color: var(--primary);">0m 0s</div><div class="lbl">समय</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-avg-time" style="color: var(--primary);">0s</div><div class="lbl">औसत/प्रश्न</div></div>
+            </div>
+
+            <div class="btn-row">
+                <button class="r-btn-small print-btn" onclick="window.print()">🖨️ Print PDF Result</button>
+                <button class="r-btn-small retake-btn" onclick="retakeTest()">🔄 पुनः टेस्ट दें</button>
+                <button class="r-btn-small primary" onclick="document.getElementById('result-screen').scrollTo({top: document.getElementById('review-container').offsetTop - 20, behavior: 'smooth'})">🔍 समीक्षा देखें</button>
+            </div>
+
+            <div class="channel-links-box" style="margin-bottom: 16px;">
+                <a href="https://t.me/Avigat1210" target="_blank" class="social-link-btn telegram-btn">
+                    ✈️ Telegram @Avigat1210 से जुड़ें
+                </a>
+            </div>
+
+            <h3 style="font-size: 13.5px; margin-top: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; color: var(--primary);">📝 आधिकारिक उत्तर कुंजी एवं समाधान</h3>
+            <div id="review-container"></div>
+
+            <div class="copyright-tag">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+        </div>
+
+    </div>
+
+    <script>
+        // UPSC PRELIMS CSAT 2016 (SERIES A) QUESTIONS DATA (PART 1: Q.1 TO Q.40)
+        const questions = [
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (प्रश्न 1 से 4):\nशासन और लोक प्रशासन में कमियों के मूल में स्थित एक प्रमुख कारक, आमतौर से शासन में, और मुख्य रूप से सिविल सेवाओं में, जवाबदेही का होना या न होना है। जवाबदेही का एक प्रभावी ढांचा रूपांकित करना सुधार कार्यसूची का एक मुख्य तत्व रहा है। मूलभूत मुद्दा यह है कि क्या सिविल सेवाओं को तत्कालीन राजनीतिक कार्यपालिका के प्रति जवाबदेह होना चाहिए, अथवा व्यापक रूप में समाज के प्रति। दूसरे शब्दों में, आंतरिक और बाह्य जवाबदेही के बीच सामंजस्य कैसे स्थापित किया जाए ? आंतरिक जवाबदेही को आंतरिक निष्पादन के परिवीक्षण, केन्द्रीय सतर्कता आयोग एवं नियंत्रक-महालेखापरीक्षक जैसे निकायों के अधिकारिक निरीक्षण तथा अधिशासी निर्णयों के न्यायिक पुनर्विलोकन के द्वारा प्राप्त करने का प्रयास किया जाता है। भारत के संविधान के अनुच्छेद 311 और 312 सिविल सेवाओं, खास कर अखिल भारतीय सेवाओं, में नौकरी की सुरक्षा एवं रक्षोपाय का उपबंध करते हैं। संविधान निर्माताओं ने यह ध्यान में रखा था कि इन संरक्षण उपबंधों के परिणामस्वरूप ऐसी सिविल सेवा बनेगी जो राजनीतिक कार्यपालिका की पूर्णतः अनुसेवी नहीं होगी वरन् उसमें वृहत्तर लोकहित में कार्य करने की शक्ति होगी। इस प्रकार संविधान में आंतरिक और बाह्य जवाबदेही के बीच संतुलन रखने की आवश्यकता सन्निहित है। प्रश्न यह है कि दोनों के बीच रेखा कहां खींची जाए। वर्षों बाद, सिविल सेवाओं की अधिकतर आंतरिक जवाबदेही का ज़ोर तत्कालीन राजनीतिक नेताओं के पक्ष में अधिक झुका दिखाई देता है, जिनसे, बदले में, निर्वाचन प्रक्रिया के माध्यम से व्यापक समाज के प्रति बाह्य रूप से जवाबदेह होने की अपेक्षा की जाती है। समाज के प्रति जवाबदेही लाने के प्रयास करने की इस प्रणाली से कोई समाधान प्राप्त नहीं हुआ है, और इससे शासन के लिए अनेक प्रतिकूल परिणाम सामने आए हैं।\n\nसिविल सेवाओं में जवाबदेही के सुधार के लिए कुछ विशेष उपायों पर विचार किया जा सकता है। अनुच्छेद 311 और 312 के उपबंधों का पुनरीक्षण किया जाना चाहिए और सिविल सेवाओं की बाह्य जवाबदेही के लिए विधि एवं विनियम बनाए जाने चाहिए। प्रस्तावित सिविल सेवा विधेयक इनमें से कुछ आवश्यकताओं को पूरा करने का प्रयास करता है। वृत्तिक (प्रोफेशनल) सिविल सेवाओं और राजनीतिक कार्यपालिका की अपनी-अपनी भूमिकाएं परिभाषित की जानी चाहिए ताकि वृत्तिक प्रबंधकीय कार्य और सिविल सेवाओं के प्रबंधन का अराजनीतिकरण हो सके। इस प्रयोजन के लिए, केंद्र और राज्यों में प्रभावी सांविधिक सिविल सेवा बोर्ड बनाए जाने चाहिए। शासन और निर्णयन को लोगों के अधिक समीप लाने हेतु सत्ता का विकेंद्रीकरण और अवक्रमण (डीवोल्यूशन) भी जवाबदेही के संवर्धन में सहायक होता है।\n\n1. परिच्छेद के अनुसार, निम्नलिखित में कौन-से कारक/कारकों के कारण शासन/लोक प्रशासन के लिए प्रतिकूल परिणाम सामने आए हैं ?\n1. आंतरिक एवं बाह्य जवाबदेहियों के बीच संतुलन बनाने में सिविल सेवाओं की अक्षमता\n2. अखिल भारतीय सेवाओं के अधिकारियों के लिए पर्याप्त वृत्तिक प्रशिक्षण का अभाव\n3. सिविल सेवाओं में उपयुक्त सेवा हितलाभों की कमी\n4. इस संदर्भ में राजनीतिक कार्यपालिका के, और उसकी तुलना में, वृत्तिक सिविल सेवाओं की अपनी-अपनी भूमिकाओं को परिभाषित करने वाले सांविधानिक उपबंधों का अभाव\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 2 और 3",
+                    "केवल 1 और 4",
+                    "2, 3 और 4"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। परिच्छेद स्पष्ट करता है कि आंतरिक और बाह्य जवाबदेही के बीच संतुलन बिगड़कर राजनीतिक नेताओं की ओर झुक जाने से शासन के लिए अनेक प्रतिकूल परिणाम सामने आए हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त सिविल सेवा जवाबदेही परिच्छेद के आधार पर):\n\n2. परिच्छेद का सन्दर्भ लेते हुए, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. समाज के प्रति सिविल सेवाओं की जवाबदेही में राजनीतिक कार्यपालिका एक अवरोध है\n2. भारतीय राजनीति-व्यवस्था के वर्तमान ढांचे में, राजनीतिक कार्यपालिका समाज के प्रति जवाबदेह नहीं रह गई है\nइन पूर्वधारणाओं में कौन-सी वैध है/हैं ?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1, न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1, न ही 2</b>। परिच्छेद यह नहीं कहता कि राजनीतिक कार्यपालिका कोई अवरोध है या निर्वाचन प्रक्रिया के माध्यम से समाज के प्रति उसकी जवाबदेही समाप्त हो गई है; वह केवल अप्रत्यक्ष जवाबदेही प्रणाली की विफलता की बात करता है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त सिविल सेवा जवाबदेही परिच्छेद के आधार पर):\n\n3. निम्नलिखित में कौन-सा एक, इस परिच्छेद में अन्तर्निहित अनिवार्य संदेश है ?",
+                options: [
+                    "सिविल सेवाएं उस समाज के प्रति जवाबदेह नहीं हैं जिसकी सेवा वे कर रही हैं",
+                    "शिक्षित तथा प्रबुद्ध व्यक्ति राजनीतिक नेतृत्व नहीं ले रहे हैं",
+                    "संविधान निर्माताओं ने सिविल सेवाओं के समक्ष आने वाली समस्याओं का विचार नहीं किया",
+                    "सिविल सेवाओं की जवाबदेही में संवर्धन हेतु सुधारों की आवश्यकता और गुंजाइश है"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> परिच्छेद के दूसरे भाग में अनुच्छेद 311–312 के पुनरीक्षण, सिविल सेवा विधेयक, सिविल सेवा बोर्ड और विकेंद्रीकरण जैसे ठोस सुधारों की आवश्यकता व गुंजाइश पर बल दिया गया है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त सिविल सेवा जवाबदेही परिच्छेद के आधार पर):\n\n4. परिच्छेद के अनुसार, निम्नलिखित में कौन-सा एक, सिविल सेवाओं की आंतरिक जवाबदेही के संवर्धन का साधन नहीं है ?",
+                options: [
+                    "बेहतर कार्य-सुरक्षा और रक्षोपाय",
+                    "केन्द्रीय सतर्कता आयोग द्वारा निरीक्षण",
+                    "अधिशासी निर्णयों का न्यायिक पुनर्विलोकन",
+                    "निर्णयन प्रक्रिया में लोगों की बढ़ी हुई सहभागिता द्वारा जवाबदेही खोजना"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> निर्णयन प्रक्रिया में लोगों की बढ़ी हुई सहभागिता (विकेंद्रीकरण) <b>बाह्य जवाबदेही</b> बढ़ाने का साधन है, न कि आंतरिक जवाबदेही का।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (प्रश्न 5 और 6):\nसामान्य रूप में, धार्मिक परम्पराएँ ईश्वर के या किसी सार्वभौम नैतिक सिद्धांत के प्रति हमारे कर्तव्य पर बल देती हैं। एक दूसरे के प्रति हमारे कर्त्तव्य इन्हीं से व्युत्पन्न होते हैं। अधिकारों की धार्मिक संकल्पना मुख्यतः इस देवत्व या सिद्धान्त के साथ हमारे संबंध से, और हमारे अन्य संबंधों पर पड़ने वाले इसके निहितार्थ से ही व्युत्पन्न हुई है। अधिकारों और कर्त्तव्यों के बीच यह संगतता न्याय के किसी उच्चतर बोध के लिए महत्वपूर्ण है। किन्तु, न्याय को आचरण में लाने के लिए, सद्‌गुण, अधिकार और कर्त्तव्य औपचारिक अमूर्त तत्व नहीं रह सकते। उन्हें सामान्य मिलन (कम्युनियन) के संवेदन से बंधे हुए समुदाय (सामान्य एकता) में उतारना परमावश्यक है। वैयक्तिक सद्‌गुण के रूप में भी यह एकात्मता, न्याय की साधना और बोध के लिए आवश्यक है।\n\n5. परिच्छेद का सन्दर्भ लेते हुए, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. मानव संबंध उनकी धार्मिक परंपराओं से व्युत्पन्न होते हैं\n2. मनुष्य कर्तव्य से तभी बंधे हो सकते हैं जब वे ईश्वर में विश्वास करें\n3. न्याय की साधना और बोध के लिए धार्मिक परम्पराएँ आवश्यक हैं\nइनमें से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं ?",
+                options: [
+                    "केवल 1",
+                    "केवल 2 और 3",
+                    "केवल 1 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। कथन 2 गलत है क्योंकि परिच्छेद 'ईश्वर या किसी सार्वभौम नैतिक सिद्धांत' की बात करता है। कथन 3 गलत है क्योंकि परिच्छेद के अनुसार न्याय की साधना व बोध के लिए 'यह एकात्मता (solidarity)' आवश्यक है, धार्मिक परम्पराएँ नहीं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (उपर्युक्त के आधार पर):\n\n6. निम्नलिखित में कौन-सा एक, इस परिच्छेद का मर्म है ?",
+                options: [
+                    "एक-दूसरे के प्रति हमारे कर्त्तव्य हमारी धार्मिक परम्पराओं से व्युत्पन्न होते हैं",
+                    "दिव्य सिद्धांत से संबंध रखना महान सद्गुण है",
+                    "अधिकारों और कर्त्तव्यों के बीच सन्तुलन समाज में न्याय दिलाने के लिए निर्णायक है",
+                    "अधिकारों की धार्मिक संकल्पना मुख्यतः ईश्वर के साथ हमारे संबंध से व्युत्पन्न हुई है"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> परिच्छेद का मुख्य मर्म यही है कि अधिकारों और कर्त्तव्यों के बीच संगतता/सन्तुलन और समुदाय में उनका व्यावहारिक एकीकरण ही समाज में न्याय की स्थापना के लिए निर्णायक है।"
+            },
+            {
+                topic: "तार्किक विश्लेषण (Logical Reasoning)",
+                text: "7. A ने अंगूर और अनन्नास खाए; B ने अंगूर और नारंगियाँ खाईं; C ने नारंगियाँ, अनन्नास और सेब खाए; D ने अंगूर, सेब और अनन्नास खाए। फल खाने के बाद B और C बीमार पड़ गए।\nउपर्युक्त तथ्यों के प्रकाश में, बीमारी का कारण किसे कहा जा सकता है ?",
+                options: ["सेब", "अनन्नास", "अंगूर", "नारंगियाँ"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) नारंगियाँ</b>। बीमार पड़ने वाले B और C दोनों ने <b>नारंगियाँ</b> खाई थीं, जबकि स्वस्थ रहने वाले A और D में से किसी ने भी नारंगियाँ नहीं खाई थीं।"
+            },
+            {
+                topic: "तार्किक निष्कर्ष (Logical Conclusion)",
+                text: "8. निम्नलिखित कथनों पर विचार कीजिए :\n1. देश में जनसंख्या वृद्धि दर बढ़ रही है\n2. देश में मृत्यु दर, जन्म दर की तुलना में तेजी से घट रही है\n3. देश में जन्म दर, मृत्यु दर की तुलना में तेजी से घट रही है\n4. देश में नियमित रूप से ग्राम-नगर प्रवसन हो रहा है\nउपर्युक्त तथ्यों के प्रकाश में, निम्नलिखित निष्कर्षों में से कौन-सा एक, सही हो सकता है ?",
+                options: [
+                    "ग्राम-नगर प्रवसन के कारण जनसंख्या वृद्धि दर बढ़ रही है",
+                    "केवल मृत्यु दर घटने के कारण जनसंख्या वृद्धि दर बढ़ रही है",
+                    "केवल जन्म दर वृद्धि होने के कारण जनसंख्या वृद्धि दर बढ़ रही है",
+                    "मृत्यु दर में, जन्म दर की अपेक्षा तेजी से गिरावट होने के कारण जनसंख्या वृद्धि दर बढ़ रही है"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> जब मृत्यु दर में जन्म दर की अपेक्षा अधिक तेजी से गिरावट आती है, तब दोनों का अंतर (जन्म दर − मृत्यु दर) बढ़ जाता है, जिससे जनसंख्या वृद्धि दर बढ़ने लगती है।"
+            },
+            {
+                topic: "दिशा और दूरी (Direction & Distance)",
+                text: "9. कोई व्यक्ति X ऐसे स्थान पर गाड़ी चला रहा था जहाँ सभी सड़कें या तो उत्तर-दक्षिण की ओर या पूर्व-पश्चिम की ओर जाते हुए ग्रिड बनाती हैं। सड़कें एक दूसरे से समांतर 1 km की दूरी पर हैं। वह दो सड़कों के प्रतिच्छेदन स्थल से गाड़ी चलाना आरम्भ कर, 3 km उत्तर में, 3 km पश्चिम में और 4 km दक्षिण में चला। आगे कौन-सा मार्ग उसे उसके आरंभिक स्थान पर वापस ला सकेगा, यदि वह उसी मार्ग पर दुबारा न चले ?",
+                options: [
+                    "3 km पूर्व, तब 2 km दक्षिण",
+                    "3 km पूर्व, तब 1 km उत्तर",
+                    "1 km उत्तर, तब 2 km पश्चिम",
+                    "3 km दक्षिण, तब 1 km उत्तर"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 3 km पूर्व, तब 1 km उत्तर</b>। प्रारंभिक बिन्दु (0, 0) से: 3 km उत्तर → (0, 3), 3 km पश्चिम → (−3, 3), 4 km दक्षिण → (−3, −1)। अब बिना मार्ग दोहराए (0, 0) पहुँचने हेतु पहले <b>3 km पूर्व</b> (0, −1) और फिर <b>1 km उत्तर</b> (0, 0) चलना होगा।"
+            },
+            {
+                topic: "तार्किक कथन (Logical Negation)",
+                text: "10. निम्नलिखित कथन पर विचार कीजिए :\n\"हम या तो पिकनिक पर जायेंगे या दुर्गम यात्रा पर जायेंगे\"\nनिम्नलिखित में से कौन-सा, यदि सत्य है, तो इस दावे को झुठलाता है ?",
+                options: [
+                    "हम पिकनिक पर जाते हैं किन्तु दुर्गम यात्रा पर नहीं जाते",
+                    "पिकनिक और दुर्गम यात्रा जैसी गतिविधियों का स्वास्थ्य प्राधिकारियों द्वारा उत्साह-वर्धन किया जाता है",
+                    "हम दुर्गम यात्रा पर जाते हैं और पिकनिक पर नहीं जाते",
+                    "हम न तो पिकनिक पर जाते हैं, न ही दुर्गम यात्रा पर जाते हैं"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> 'या तो P या Q' कथन तभी असत्य (झूठा) होता है जब P और Q दोनों ही न हों—अर्थात् हम न तो पिकनिक पर जाएँ और न ही दुर्गम यात्रा पर।"
+            },
+            {
+                topic: "तार्किक विश्लेषण (Logical Reasoning)",
+                text: "11. 50 संकाय सदस्य थे, जिनमें 30 पुरुष तथा शेष स्त्रियाँ थीं। कोई भी पुरुष संकाय सदस्य संगीत नहीं जानता था, लेकिन अनेक स्त्री संकाय सदस्यों को संगीत की जानकारी थी। उस संस्था के अध्यक्ष ने लॉटरी द्वारा छः संकाय सदस्यों को चाय-पार्टी पर निमंत्रित किया। पार्टी के समय यह पता चला कि कोई भी सदस्य संगीत नहीं जानता है। निष्कर्ष निकलता है कि :",
+                options: [
+                    "पार्टी में मात्र पुरुष संकाय सदस्य ही थे",
+                    "पार्टी में केवल वही स्त्री संकाय सदस्याएँ सम्मिलित थीं जो संगीत प्रस्तुत नहीं कर सकती थीं",
+                    "पार्टी में सम्मिलित संकाय सदस्य पुरुष तथा स्त्री दोनों थे",
+                    "पार्टी के लिंग-संयोजन के बारे में कुछ नहीं कहा जा सकता"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> केवल 'अनेक' (सभी नहीं) स्त्रियाँ संगीत जानती थीं, अर्थात् कुछ स्त्रियाँ संगीत नहीं भी जानती थीं। अतः वे 6 सदस्य केवल पुरुष, केवल गैर-संगीतज्ञ स्त्रियाँ या दोनों का मिश्रण हो सकते हैं—लिंग-संयोजन निश्चित नहीं है।"
+            },
+            {
+                topic: "वृत्तीय बैठक व्यवस्था (Circular Arrangement)",
+                text: "12. पांच लोग A, B, C, D और E, एक गोल मेज के चारों ओर बैठे हुए हैं। प्रत्येक कुर्सी निकटवर्ती कुर्सियों से सम-दूरस्थ है।\n(i) C, A के बगल में बैठा है\n(ii) A, D से दो सीट के अंतर पर बैठा है\n(iii) B, A के बगल में नहीं बैठा है\nउपर्युक्त सूचना के आधार पर, निम्नलिखित में से कौन-सा सही होना ही चाहिए ?\n1. D, B के बगल में बैठा है\n2. E, A के बगल में बैठा है\n3. D और C के बीच दो सीटों का अन्तराल है\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "न तो 1, न ही 2, न ही 3"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 1 और 2</b>। मेज पर 5 सीटें (1, 2, 3, 4, 5) मानें व A=1 रखें। C, A के बगल में है (मान लें 2)। B, A के बगल में नहीं है ⇒ B सीट 3 या 4 पर होगा। D, A से दो स्थान दूर (सीट 3 या 4) है। अतः B व D दोनों {3, 4} पर साथ-साथ हैं (कथन 1 सत्य) तथा शेष सीट 5 पर E, A के बगल में है (कथन 2 सत्य)।"
+            },
+            {
+                topic: "ल.स.प. (LCM)",
+                text: "13. एक कॉलेज में पांच हॉबी क्लब हैं — फोटोग्राफी, नौकाविहार, शतरंज, इलेक्ट्रोनिकी और बागबानी। बागबानी दल हर दूसरे दिन एकत्र होता है, इलेक्ट्रोनिकी दल हर तीसरे दिन एकत्र होता है, शतरंज दल हर चौथे दिन एकत्र होता है, नौकाविहार दल हर पांचवें दिन एकत्र होता है और फोटोग्राफी दल हर छठवें दिन एकत्र होता है। 180 दिनों में सभी पांचों दल एक ही दिन में कितनी बार एकत्र हुए ?",
+                options: ["5", "18", "10", "3"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 3</b>। 2, 3, 4, 5 और 6 का ल.स.प. (LCM) = 60 दिन। अतः 180 दिनों में वे 180 / 60 = <b>3 बार</b> (60वें, 120वें और 180वें दिन) एक साथ एकत्र होंगे।"
+            },
+            {
+                topic: "रैखिक समीकरण (Linear Equations)",
+                text: "14. एक पेड़ पर मधुरस से परिपूर्ण कुछ फूल हैं और कुछ मधुमक्खियाँ उन फूलों पर मंडरा रही हैं। यदि एक मधुमक्खी प्रत्येक फूल पर बैठ जाए तो एक मधुमक्खी छूट जाती है। यदि दो मधुमक्खियाँ प्रत्येक फूल पर बैठ जाएँ तो एक फूल छूट जाता है। फूलों एवं मधुमक्खियों की संख्या क्रमशः कितनी है ?",
+                options: ["2 और 4", "3 और 2", "3 और 4", "4 और 3"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 3 और 4</b>। माना फूल = F, मधुमक्खियाँ = B। पहली शर्त: B = F + 1। दूसरी शर्त: B/2 = F − 1 ⇒ B = 2F − 2। हल करने पर F + 1 = 2F − 2 ⇒ F = <b>3</b> और B = <b>4</b>।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (प्रश्न 15 से 19): एक दल में पांच व्यक्ति हैं — P, Q, R, S और T। दल में एक चिकित्सक, एक वकील और एक कलाकार है। P और S अविवाहित विद्यार्थी हैं। T एक पुरुष है जिसका विवाह दल के एक सदस्य से हुआ है। Q, P का भाई है और वह न तो चिकित्सक है, न ही कलाकार। R चिकित्सक नहीं है।\n\n15. चिकित्सक कौन है ?",
+                options: ["T", "P", "Q", "R"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) T</b>। P व S विद्यार्थी हैं ⇒ शेष तीन (Q, R, T) चिकित्सक, वकील व कलाकार हैं। Q न चिकित्सक है न कलाकार ⇒ Q वकील है। R चिकित्सक नहीं है ⇒ R कलाकार है और <b>T चिकित्सक</b> है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त पाँच व्यक्तियों P, Q, R, S और T के दल की सूचना के आधार पर):\n\n16. कलाकार कौन है ?",
+                options: ["P", "Q", "R", "T"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) R</b>। चूँकि P, S विद्यार्थी, Q वकील और T चिकित्सक हैं, अतः <b>R कलाकार</b> है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त पाँच व्यक्तियों P, Q, R, S और T के दल की सूचना के आधार पर):\n\n17. R का पति/पत्नी कौन है ?",
+                options: ["P", "T", "Q", "S"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) T</b>। P और S अविवाहित हैं और Q पुरुष (P का भाई) है। चूँकि T विवाहित पुरुष है, अतः T का विवाह <b>R</b> से हुआ है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त पाँच व्यक्तियों P, Q, R, S और T के दल की सूचना के आधार पर):\n\n18. वकील कौन है ?",
+                options: ["P", "Q", "R", "S"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) Q</b>। Q न तो विद्यार्थी है, न चिकित्सक और न कलाकार—अतः <b>Q वकील</b> है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त पाँच व्यक्तियों P, Q, R, S और T के दल की सूचना के आधार पर):\n\n19. निम्नलिखित में से कौन निश्चित रूप से पुरुष है ?",
+                options: ["P", "S", "Q", "उपर्युक्त में से कोई नहीं"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) Q</b>। स्पष्ट दिया गया है कि 'Q, P का भाई है', अतः <b>Q निश्चित रूप से पुरुष</b> है। (P और S का लिंग ज्ञात नहीं है)।"
+            },
+            {
+                topic: "प्रतिशत एवं ऐकिक नियम (Percentage)",
+                text: "20. एक ग्राहक द्वारा किसी खास उत्पाद की 19000 मात्रा का एक क्रय-आदेश दिया गया है। कम्पनी प्रतिदिन उस उत्पाद की 1000 मात्रा उत्पादित करती है जिसमें से 5% बिक्री के अनुपयुक्त होती है। क्रय-आदेश कितने दिनों में पूरा होगा ?",
+                options: ["18", "19", "20", "22"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 20</b>। प्रतिदिन बिक्री योग्य उत्पादन = 1000 का 95% = 950 इकाई। कुल आवश्यक दिन = 19000 / 950 = <b>20 दिन</b>।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (प्रश्न 21 से 24):\nशक्ति, ऊष्मा और परिवहन के ईंधन के रूप में जैवमात्रा (बायोमास) की न्यूनीकरण समर्थता सभी नवीकरणीय स्रोतों से अधिक है। यह कृषि और वन अवशिष्टों, साथ ही ऊर्जा फसलों से प्राप्त होती है। जैवमात्रा अवशिष्टों का उपयोग करने में सबसे बड़ी चुनौती शक्ति-संयंत्रों में उचित लागत पर की जानेवाली उनकी विश्वसनीय दीर्घावधि पूर्ति ही है, मुख्य समस्याएं सुप्रचालनिक (लॉजिस्टिकल) अवरोध और ईंधन-संग्रहण की लागत हैं। यदि ऊर्जा-फसलों का उचित रीति से प्रबंधन न हो तो, वे अन्न उत्पादन के साथ प्रतिस्पर्धा करती हैं और अन्न की कीमतों पर उनका अवांछित असर पड़ सकता है। जैवमात्रा का उत्पादन परिवर्तनशील जलवायु के भौतिक प्रभावों के प्रति भी संवेदनशील होता है।\n\nजब तक नव-प्रौद्योगिकियाँ उत्पादकता को सारभूत रूप में न बढ़ाएं, तब तक धारणीय जैवमात्रा पूर्ति की सीमाओं को देखते हुए, जैवमात्रा की भावी भूमिका का संभवतः वास्तविकता से अधिक अनुमान लगाया गया है। जलवायु ऊर्जा प्रतिरूप यह प्रकल्पित करते हैं कि 2050 में बायोमास का उपयोग लगभग चारगुना बढ़ कर 150–200 एक्साजूल हो सकता है जो कि विश्व की प्राथमिक ऊर्जा का लगभग एक-चौथाई है। परन्तु खाद्य एवं वन्य संसाधनों का कोई विनाश किए बिना, 2050 तक प्रतिवर्ष बायोमास संसाधनों की अधिकतम धारणीय तकनीकी क्षमता (अवशिष्ट और ऊर्जा फसल दोनों) 80–170 एक्साजूल के परिसर में होगी और इसका सिर्फ एक अंश वास्तविक और आर्थिक रूप से साध्य होगा। इसके अतिरिक्त, कुछ जलवायु प्रतिरूप ऋणात्मक उत्सर्जन प्राप्त करने और शताब्दी के पूर्वार्ध में कुछ मुहलत जुटाने के लिए बायोमास आधारित कार्बन प्रग्रहण एवं संचयन पर, जो कि एक अप्रमाणित प्रौद्योगिकी है, आश्रित हैं। कुछ द्रव्य जैवईंधन जैसे मकई आधारित इथेनोल, प्रमुख रूप से परिवहन हेतु, जीवन चक्र आधार पर कार्बन उत्सर्जनों में सुधार लाने की जगह उन्हें और बदतर कर सकते हैं। लिग्नो-सेलुलोसिक चारा आधारित दूसरी पीढ़ी के कुछ जैवईंधन जैसे कि पुआल, खोई, घास और काष्ठ ऐसे धारणीय उत्पादन की सम्भाव्यता रखते हैं जो उच्च उत्पादकता वाले हों तथा ग्रीनहाउस गैस के निम्न स्तर का उत्सर्जन करें, किन्तु वे अभी तक अनुसंधान और विश्लेषण के चरण में हैं।\n\n21. शक्ति-जनन के लिए जैवमात्रा को ईंधन के रूप में इस्तेमाल करने में मौजूदा बाधा/बाधाएं क्या है/हैं ?\n1. जैवमात्रा की धारणीय पूर्ति का अभाव\n2. जैवमात्रा उत्पादन अन्न-उत्पादन के साथ प्रतिस्पर्धी हो जाता है\n3. जैव-ऊर्जा, जीवन चक्र आधार पर, सदैव निम्न-कार्बन नहीं हो सकती\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "केवल 2 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 1, 2 और 3</b>। परिच्छेद में दीर्घावधि धारणीय पूर्ति की चुनौती (1), ऊर्जा फसलों की अन्न उत्पादन से प्रतिस्पर्धा (2) और जीवन-चक्र आधार पर कार्बन उत्सर्जन बढ़ने की संभावना (3)—तीनों बाधाओं का स्पष्ट उल्लेख है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त जैवमात्रा परिच्छेद के आधार पर):\n\n22. निम्नलिखित में से किसके/किनके कारण खाद्य-सुरक्षा की समस्या हो सकती है ?\n1. शक्ति-जनन हेतु कृषि एवं वन अवशिष्टों का भरण-सामग्री (फीडस्टॉक) के रूप में उपयोग करना\n2. जैवमात्रा का कार्बन प्रग्रहण एवं संचयन के लिए उपयोग करना\n3. ऊर्जा-फसलों की कृषि को बढ़ावा देना\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "केवल 2 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 3</b>। परिच्छेद स्पष्ट कहता है कि उचित प्रबंधन के बिना 'ऊर्जा-फसलें' अन्न उत्पादन के साथ प्रतिस्पर्धा करती हैं और अन्न की कीमतों पर अवांछित असर डालती हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त जैवमात्रा परिच्छेद के आधार पर):\n\n23. जैवमात्रा के उपयोग के सन्दर्भ में, निम्नलिखित में कौन-सी, जैव-ईंधन के धारणीय उत्पादन की विशेषता/विशेषताएं है/हैं ?\n1. 2050 तक, शक्ति-जनन के ईंधन के रूप में जैवमात्रा से विश्व की सभी प्राथमिक ऊर्जा-आवश्यकताओं की पूर्ति हो सकती है\n2. शक्ति-जनन के ईंधन के रूप में जैवमात्रा से, खाद्य एवं वन संसाधनों का आवश्यक रूप से विनाश नहीं होता है\n3. कुछ उदीयमान प्रौद्योगिकियों की मान लें तो शक्ति-जनन के ईंधन के रूप में जैवमात्रा, ऋणात्मक उत्सर्जन प्राप्त करने में सहायक हो सकती है\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "केवल 2 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) केवल 2 और 3</b>। 2050 तक बायोमास विश्व की प्राथमिक ऊर्जा का केवल 'लगभग एक-चौथाई' पूरा कर सकता है, सभी नहीं (1 गलत)। कथन 2 व 3 परिच्छेद से प्रत्यक्ष समर्थित हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त जैवमात्रा परिच्छेद के आधार पर):\n\n24. इस परिच्छेद के सन्दर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. कुछ जलवायु ऊर्जा प्रतिरूप यह सुझाते हैं कि शक्ति-जनन के ईंधन के रूप में बायोमास का उपयोग ग्रीनहाउस गैस उत्सर्जनों को कम करने में सहायक होता है\n2. शक्ति-जनन के ईंधन के रूप में बायोमास का उपयोग करना, खाद्य एवं वन संसाधनों को बाधित किए बिना संभव नहीं है\nइन पूर्वधारणाओं में कौन-सी वैध है/हैं ?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1, न ही 2"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। परिच्छेद में बायोमास की उच्चतम न्यूनीकरण समर्थता और ऋणात्मक उत्सर्जन वाले जलवायु प्रतिरूपों का उल्लेख है (1 वैध), जबकि खाद्य व वन संसाधनों को बाधित किए बिना 80–170 एक्साजूल की क्षमता बताई गई है (2 अमान्य)।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2:\nहम अपनी खाद्य-पूर्ति में जैव-विविधता की खतरनाक कमी देख रहे हैं। हरित क्रांति एक मिला-जुला वरदान है। समय के साथ-साथ, किसानों की निर्भरता व्यापक रूप से अपनाई गई उच्च उपज वाली फसलों पर बहुत अधिक बढ़ती गई है और वे स्थानीय दशाओं से अनुकूलता रखने वाली किस्मों को छोड़ते गए हैं। विशाल खेतों में आनुवंशिकतः एकसमान (जेनेटिकली यूनिफॉर्म) बीजों की एक फसली खेती से बढ़ी हुई उपज प्राप्त करने और भूख की तात्कालिक जरूरतों को पूरा करने में मदद मिलती है। तथापि, उच्च उपज वाली किस्में आनुवंशिकतः दुर्बल फसलें भी होती हैं जिनके लिए मँहगे रासायनिक उर्वरकों और विषाक्त कीटनाशकों की जरूरत होती है। उगाए जा रहे खाद्य-पदार्थों की मात्रा बढ़ाने पर ही आज अपना ध्यान केंद्रित कर, हम अनजाने में स्वयम् को भावी खाद्य-अभाव होने के जोखिम में डाल चुके हैं।\n\n25. उपर्युक्त परिच्छेद से निम्नलिखित में से कौन-सा, सबसे तर्कसंगत और निर्णायक निष्कर्ष (इनफेरेंस) निकाला जा सकता है ?",
+                options: [
+                    "अपनी कृषि पद्धतियों में हम केवल हरित क्रांति के कारण मँहगे रासायनिक उर्वरकों और विषाक्त कीटनाशकों पर अत्यधिक निर्भर हो गये हैं",
+                    "विशाल खेतों में उच्च उपज वाली किस्मों की एक फसली खेती हरित क्रांति के कारण संभव है",
+                    "उच्च उपज वाली किस्मों की एक फसली खेती करोड़ों लोगों के लिए खाद्य सुरक्षा सुनिश्चित करने का एकमात्र तरीका है",
+                    "हरित क्रांति, दीर्घ काल में खाद्य-पूर्ति और खाद्य सुरक्षा में जैव-विविधता के लिए खतरा प्रस्तुत कर सकती है"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> हरित क्रांति से स्थानीय किस्मों की उपेक्षा व आनुवंशिक एकरूपता बढ़ने के कारण दीर्घकाल में खाद्य-पूर्ति की जैव-विविधता और भावी खाद्य सुरक्षा दोनों के लिए खतरा उत्पन्न हो गया है।"
+            },
+            {
+                topic: "समय एवं घड़ी (Time Calculation)",
+                text: "26. एक कक्षा पूर्वाह्न 11:00 बजे प्रारंभ होती है और अपराह्न 2:27 बजे समाप्त होती है। इस अंतराल में चार समान अवधि के पीरियड होते हैं। प्रत्येक पीरियड के बाद छात्रों को 5 मिनट का विश्राम दिया जाता है। प्रत्येक पीरियड की ठीक-ठीक अवधि कितनी है ?",
+                options: ["48 मिनट", "50 मिनट", "51 मिनट", "53 मिनट"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 48 मिनट</b>। 11:00 AM से 2:27 PM = 3 घंटे 27 मिनट = 207 मिनट। 4 पीरियडों के बीच 3 विश्राम अंतराल होंगे = 3 × 5 = 15 मिनट। शेष समय = 207 − 15 = 192 मिनट। प्रत्येक पीरियड = 192 / 4 = <b>48 मिनट</b>।"
+            },
+            {
+                topic: "तार्किक पहेली (Bridge Crossing Puzzle)",
+                text: "27. चार मित्रों A, B, C और D को एक पुल को पार करना है। पुल को एक समय में अधिक से अधिक दो व्यक्ति पार कर सकते हैं। रात का समय है तथा उनके पास केवल एक लालटेन है। पुल पार करने वालों को रास्ता ढूंढने के लिए लालटेन ले जानी चाहिए। एक साथ चलने वाले दो व्यक्तियों को धीमे चलने वाले व्यक्ति की चाल से चलना होगा। पुल पार करने के बाद, दो व्यक्तियों में से ज्यादा तेज चलने वाला व्यक्ति, प्रत्येक बार अपने साथी को पुल पार करवा कर, लालटेन सहित वापस लौट आएगा। अन्त में लालटेन को अपने मूल स्थान पर रखना है तथा लालटेन वापस रखने वाले व्यक्ति को लालटेन के बगैर पुल पार करना है। पुल पार करने के लिए उनके द्वारा लिया गया समय इस प्रकार है : A: 1 मिनट, B: 2 मिनट, C: 7 मिनट, D: 10 मिनट। चारों मित्रों द्वारा पुल पार करने के लिए, कुल कितना न्यूनतम समय आवश्यक है ?",
+                options: ["23 मिनट", "22 मिनट", "21 मिनट", "20 मिनट"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 23 मिनट</b>। शर्त के अनुसार जोड़ी में से तेज चलने वाला ही हर बार लालटेन वापस लाता है, अतः सबसे तेज A (1 मि.) सबको पार कराएगा: (A+B: 2) + (A वापसी: 1) + (A+C: 7) + (A वापसी: 1) + (A+D: 10) + (A लालटेन रखने वापस: 1) + (A बिना लालटेन पार: 1) = <b>23 मिनट</b>।"
+            },
+            {
+                topic: "मिश्रण एवं अनुपात (Concentration)",
+                text: "28. पात्र A में 30 ग्राम शर्करा को 180 मि.ली. जल में मिलाया गया, पात्र B में 40 ग्राम शर्करा को 280 मि.ली. जल में मिलाया गया और पात्र C में 20 ग्राम शर्करा को 100 मि.ली. जल में मिलाया गया। पात्र B का विलयन कैसा है ?",
+                options: [
+                    "C के विलयन से अधिक मीठा",
+                    "A के विलयन से अधिक मीठा",
+                    "C के विलयन के समान मीठा",
+                    "C के विलयन से कम मीठा"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) C के विलयन से कम मीठा</b>। शर्करा-जल अनुपात: A = 30/180 = 1/6; B = 40/280 = 1/7; C = 20/100 = 1/5। चूँकि 1/7 < 1/6 < 1/5, अतः B का विलयन सबसे कम (C से कम) मीठा है।"
+            },
+            {
+                topic: "वर्ग एवं वर्गमूल (Squares)",
+                text: "29. धर्मार्थ दान में, किसी कक्षा में प्रत्येक विद्यार्थी उतने रुपये देता है जितनी उस कक्षा में विद्यार्थियों की संख्या है। केवल एक विद्यार्थी के 2 रुपये अतिरिक्त देने पर कुल रुपये 443 एकत्र हुए हैं। तो कक्षा में कितने विद्यार्थी हैं ?",
+                options: ["12", "21", "43", "45"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 21</b>। माना विद्यार्थियों की संख्या = n। तब n² + 2 = 443 ⇒ n² = 441 ⇒ n = √441 = <b>21</b>।"
+            },
+            {
+                topic: "प्रतिशतता (Percentage)",
+                text: "30. अनिता की गणित परीक्षा में 70 प्रश्न समान अंकों के थे जिनमें 10 अंकगणित के, 30 बीजगणित के और 30 ज्यामिति के थे। यद्यपि उसने अंकगणित के 70%, बीजगणित के 40% और ज्यामिति के 60% प्रश्नों का सही उत्तर दिया, वह परीक्षा में सफल नहीं हुई क्योंकि उसके अंक 60% से कम थे। उसने कितने और प्रश्नों के सही उत्तर दिए होते, जिससे कि उसे 60% का पास प्राप्तांक मिल गया होता ?",
+                options: ["1", "5", "7", "9"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 5</b>। पास होने के लिए आवश्यक प्रश्न = 70 का 60% = 42। अनिता के सही उत्तर = (10 का 70% = 7) + (30 का 40% = 12) + (30 का 60% = 18) = 37। आवश्यक अतिरिक्त सही उत्तर = 42 − 37 = <b>5</b>।"
+            },
+            {
+                topic: "भिन्न एवं अनुपात (Fractions)",
+                text: "31. एक कक्षा में 18 लड़के बहुत लम्बे हैं। यदि ये लड़के, लड़कों की कुल संख्या के तीन-चौथाई हैं और लड़कों की संख्या कक्षा के छात्रों की कुल संख्या की दो-तिहाई है, तो कक्षा में लड़कियों की संख्या क्या है ?",
+                options: ["6", "12", "18", "21"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 12</b>। कुल लड़कों का 3/4 = 18 ⇒ कुल लड़के = 24। कुल छात्रों का 2/3 = 24 ⇒ कुल छात्र = 36। अतः लड़कियों की संख्या = 36 − 24 = <b>12</b>।"
+            },
+            {
+                topic: "तार्किक तुलना (Inequalities)",
+                text: "32. निम्नलिखित कथनों पर विचार कीजिए :\n1. या तो A और B की एक-बराबर आयु है या A, B से बड़ा है\n2. या तो C और D की एक-बराबर आयु है या D, C से बड़ा है\n3. B, C से बड़ा है\nउपर्युक्त कथनों से निम्नलिखित में से कौन-सा निष्कर्ष निकाला जा सकता है ?",
+                options: [
+                    "A, B से बड़ा है",
+                    "B और D एक-बराबर आयु के हैं",
+                    "D, C से बड़ा है",
+                    "A, C से बड़ा है"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) A, C से बड़ा है</b>। कथन 1 से A ≥ B और कथन 3 से B > C। दोनों को जोड़ने पर A ≥ B > C ⇒ निश्चित रूप से <b>A, C से बड़ा है</b>।"
+            },
+            {
+                topic: "औसत एवं मिश्रण (Average / Alligation)",
+                text: "33. किसी कम्पनी के सभी कर्मचारियों का मासिक औसत वेतन रु. 5,000 था। पुरुष एवं महिला कर्मचारियों को प्रदत्त मासिक औसत वेतन क्रमशः रु. 5,200 तथा रु. 4,200 था। कम्पनी में कार्यरत पुरुष कर्मचारियों की प्रतिशतता क्या है ?",
+                options: ["75%", "80%", "85%", "90%"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 80%</b>। मिश्रण नियम से पुरुष : महिला = (5000 − 4200) : (5200 − 5000) = 800 : 200 = 4 : 1। अतः पुरुषों का प्रतिशत = (4 / 5) × 100 = <b>80%</b>।"
+            },
+            {
+                topic: "तार्किक पहेली (Box Arrangement Puzzle)",
+                text: "निर्देश (प्रश्न 34 से 36): छः बक्सों A, B, C, D, E और F को छः विभिन्न रंगों — बैंगनी, आसमानी, नीला, हरा, पीला और नारंगी से रंगा गया है और उन्हें बायें से दायें की ओर क्रम में रखा गया है। प्रत्येक बक्स में छः खेलों — क्रिकेट, हॉकी, टेनिस, गोल्फ, फुटबॉल और वॉलीबॉल की गेंदों में से कोई एक गेंद रखी गयी है।\n• गोल्फ की गेंद बैंगनी बक्स में है और वह D बक्स में नहीं है।\n• बक्स A का, जिसमें टेनिस बॉल है, रंग नारंगी है और वह दायीं ओर के अन्त में रखा है।\n• हॉकी की गेंद न तो बक्स D में है, न ही बक्स E में।\n• बक्स C का, जिसमें क्रिकेट की गेंद है, रंग हरा है।\n• हॉकी की गेंद वाला बक्स न तो नीले रंग से रंगा है, न ही पीले रंग से।\n• बक्स C, दायीं ओर से पांचवें स्थान पर है और बक्स B के बगल में है। बक्स B में वॉलीबॉल है।\n• हॉकी की गेंद वाला बक्स, गोल्फ की गेंद वाले और वॉलीबॉल वाले बक्सों के बीच में है।\n\n34. निम्नलिखित में से कौन-से बक्स में गोल्फ की गेंद है ?",
+                options: ["F", "E", "D", "उपर्युक्त में से कोई नहीं"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) E</b>। बायें से दायें क्रम: D (फुटबॉल, नीला/पीला) — C (क्रिकेट, हरा) — B (वॉलीबॉल, पीला/नीला) — F (हॉकी, आसमानी) — <b>E (गोल्फ, बैंगनी)</b> — A (टेनिस, नारंगी)।"
+            },
+            {
+                topic: "तार्किक पहेली (Box Arrangement Puzzle)",
+                text: "निर्देश (उपर्युक्त छह बक्सों A–F की पहेली के आधार पर):\n\n35. निम्नलिखित में से कौन-सा/से कथन सही है/हैं ?",
+                options: [
+                    "D पीले रंग से रंगा है",
+                    "F आसमानी रंग से रंगा है",
+                    "B नीले रंग से रंगा है",
+                    "उपर्युक्त सभी"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) F आसमानी रंग से रंगा है</b>। F में हॉकी की गेंद है जो न नीला है न पीला; चूँकि नारंगी (A), हरा (C) व बैंगनी (E) तय हैं, अतः F निश्चित रूप से <b>आसमानी (Indigo)</b> है। B व D के रंग (नीला/पीला) तय नहीं हैं।"
+            },
+            {
+                topic: "तार्किक पहेली (Box Arrangement Puzzle)",
+                text: "निर्देश (उपर्युक्त छह बक्सों A–F की पहेली के आधार पर):\n\n36. फुटबॉल किस रंग के बक्से में है ?",
+                options: [
+                    "पीला",
+                    "आसमानी",
+                    "आंकड़े अपर्याप्त होने के कारण निर्धारित नहीं किया जा सकता",
+                    "नीला"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) आंकड़े अपर्याप्त होने के कारण निर्धारित नहीं किया जा सकता</b>। फुटबॉल बक्स D में है, जिसका रंग पीला या नीला में से कोई भी हो सकता है।"
+            },
+            {
+                topic: "प्रतिशतता (Percentage)",
+                text: "37. दो संख्याएँ X और Y, किसी तीसरी संख्या Z से क्रमशः 20% तथा 28% कम हैं। संख्या Y, संख्या X से कितने प्रतिशत कम है ?",
+                options: ["12%", "10%", "9%", "8%"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 10%</b>। माना Z = 100 ⇒ X = 80 और Y = 72। Y, X से कम है = (80 − 72)/80 × 100 = (8/80) × 100 = <b>10%</b>।"
+            },
+            {
+                topic: "समय एवं चाल (Shuttle Trains)",
+                text: "38. स्टेशन A और स्टेशन B के बीच, प्रत्येक स्टेशन से 6 बजे सुबह चलने वाली, दैनिक रेलगाड़ी आरम्भ की जानी है, और यह यात्रा 42 घंटों में पूरी की जानी है। कितनी संख्या में रेलगाड़ियाँ चलानी होंगी जिससे कि शटल सेवा जारी रहे ?",
+                options: ["2", "3", "4", "7"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 4</b>। दिन 1 प्रातः 6:00 बजे A से चलने वाली ट्रेन (T1) 42 घंटे बाद दिन 3 की मध्यरात्रि (00:00) को B पहुँचेगी और दिन 3 प्रातः 6:00 बजे B से वापस चल सकती है। इसी तरह B से दिन 1 चलने वाली ट्रेन (T2) दिन 3 प्रातः 6:00 बजे A से चल सकती है। अतः दिन 1 और दिन 2 के लिए दोनों ओर से 2 + 2 = <b>4 रेलगाड़ियाँ</b> पर्याप्त हैं।"
+            },
+            {
+                topic: "क्षेत्रमिति (Mensuration)",
+                text: "39. टिन का एक टुकड़ा आयत की आकृति में है, जिसकी लम्बाई 12 सेमी तथा चौड़ाई 8 सेमी है। इसका उपयोग कर एक बन्द घन निर्मित किया जाता है। घन की भुजा की लम्बाई क्या है ?",
+                options: ["2 सेमी", "3 सेमी", "4 सेमी", "6 सेमी"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 4 सेमी</b>। आयत का क्षेत्रफल = घन का सम्पूर्ण पृष्ठीय क्षेत्रफल ⇒ 12 × 8 = 6a² ⇒ 96 = 6a² ⇒ a² = 16 ⇒ a = <b>4 सेमी</b>।"
+            },
+            {
+                topic: "क्रमचय एवं संचय (Combinatorics)",
+                text: "40. एक प्रश्न-पत्र में पांच प्रश्नों पर प्रयास किए जाने हैं और प्रत्येक प्रश्न के उत्तर के दो विकल्प हैं — सही (T) अथवा गलत (F)। यह दिया गया है कि किन्हीं भी दो परीक्षार्थियों ने पाँचों प्रश्नों के उत्तर एकसमान अनुक्रम में नहीं दिए हैं। ऐसा होने के लिए परीक्षार्थियों की अधिकतम संख्या कितनी है ?",
+                options: ["10", "18", "26", "32"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 32</b>। प्रत्येक प्रश्न के 2 विकल्प होने पर 5 प्रश्नों के कुल विभिन्न उत्तर-अनुक्रम = 2 × 2 × 2 × 2 × 2 = 2⁵ = <b>32</b>।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1:\nपारदर्शिता और प्रतियोगिता को समाप्त करने से, क्रोनी-पूँजीवाद (क्रोनी-कैपिटलिज़्म) मुक्त उद्यम, अवसर और आर्थिक प्रगति के लिए हानिकारक है। क्रोनी-पूँजीवाद, जिसमें धनाढ्य और प्रभावशाली व्यक्तियों पर यह आरोप लगता है कि उन्होंने भ्रष्टाचारी राजनीतिज्ञों को घूस देकर जमीन और प्राकृतिक संसाधन तथा विभिन्न लाइसेंस प्राप्त किए हैं, अब एक प्रमुख मुद्दा बन गया है जिससे निपटने की जरूरत है। भारत जैसी विकासशील अर्थव्यवस्थाओं की संवृद्धि के लिए एक बहुत बड़ा खतरा मध्य-आय-जाल (मिडिल इन्कम ट्रैप) है जहाँ क्रोनी-पूँजीवाद अल्पतंत्रों (ऑलिगार्कीज़) को निर्मित करता है जो संवृद्धि को धीमा कर देते हैं।\n\n41. उपर्युक्त परिच्छेद का सर्वाधिक तार्किक उपनिगमन (कोरोलरी) निम्नलिखित में से कौन-सा है ?",
+                options: [
+                    "अपेक्षाकृत अधिक कल्याणकारी स्कीमों को आरंभ करने और चालू स्कीमों के लिए अपेक्षाकृत अधिक वित्त आबंटित करने की तत्काल आवश्यकता है",
+                    "आर्थिक विकास को अन्य माध्यमों से प्रोत्साहित करने एवं निर्धनों को लाइसेंस जारी करने का प्रयास किया जाना चाहिए",
+                    "वर्तमान में सरकार की कार्य प्रणाली को और पारदर्शी तथा वित्तीय समावेशन को प्रोत्साहित करने की आवश्यकता है",
+                    "हमें सेवा क्षेत्रक की जगह निर्माण क्षेत्रक का विकास करने पर अधिक ध्यान केंद्रित करना चाहिए"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> क्रोनी-पूँजीवाद पारदर्शिता व स्वस्थ प्रतिस्पर्धा को समाप्त कर अल्पतंत्र (oligarchies) बनाता है—अतः इससे निपटने के लिए सरकार की कार्यप्रणाली में पारदर्शिता और व्यापक अवसर/वित्तीय समावेशन बढ़ाना आवश्यक है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2:\nजलवायु अनुकूलन अप्रभावी हो सकता है यदि दूसरे विकास संबंधी सरोकारों के सन्दर्भ में नीतियों को अभिकल्पित नहीं किया जाता। उदाहरण के तौर पर, एक व्यापक रणनीति, जो जलवायु परिवर्तन के सन्दर्भ में खाद्य सुरक्षा की अभिवृद्धि करने का प्रयास करती है, कृषि प्रसार, फसल विविधता, एकीकृत जल एवं पीड़क प्रबंधन और कृषि सूचना सेवाओं से सम्बन्धित समन्वित उपायों के एक समुच्चय को सम्मिलित कर सकती है। इनमें से कुछ उपाय जलवायु परिवर्तन से और अन्य उपाय आर्थिक विकास से सम्बन्धित हो सकते हैं।\n\n42. उपर्युक्त परिच्छेद से कौन-सा सर्वाधिक तर्कसंगत और निर्णायक निष्कर्ष (इनफेरेंस) निकाला जा सकता है ?",
+                options: [
+                    "विकासशील देशों में जलवायु अनुकूलन जारी रखना कठिन है",
+                    "खाद्य सुरक्षा की अभिवृद्धि करना, जलवायु अनुकूलन की अपेक्षा कहीं अधिक जटिल विषय है",
+                    "प्रत्येक विकासात्मक क्रियाकलाप प्रत्यक्षतः या अप्रत्यक्षतः जलवायु अनुकूलन से जुड़ा है",
+                    "जलवायु अनुकूलन की दूसरे आर्थिक विकास विकल्पों के संबंध में परीक्षा की जानी चाहिए"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> परिच्छेद स्पष्ट करता है कि यदि जलवायु अनुकूलन नीतियाँ अन्य आर्थिक विकास संबंधी सरोकारों के साथ समन्वित न हों तो वे अप्रभावी हो सकती हैं—अतः दोनों को साथ रखकर परखा जाना चाहिए।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3:\nजलीय चक्र में जैव-विविधता की भूमिका की समझ बेहतर नीति-निर्माण में सहायक होती है। जैव-विविधता शब्द अनेक किस्मों के पादपों, प्राणियों, सूक्ष्मजीवों को और उन पारितंत्रों को, जिसमें वे पाए जाते हैं, निर्दिष्ट करता है। जल और जैव-विविधता एक दूसरे पर निर्भर हैं। वास्तव में, जलीय चक्र से यह निश्चित होता है कि जैव-विविधता कैसे कार्य करती है। क्रम से, वनस्पति और मृदा जल के प्रवाह को निर्धारित करते हैं। हर एक गिलास जल जो हम पीते हैं, कम से कम उसका कोई अंश, मछलियों, वृक्षों, जीवाणुओं, मिट्टी और अन्य जीवों (ऑर्गेनिज़्म्स) से होकर गुज़रा होता है। इन पारितंत्रों से गुज़रते हुए वह शुद्ध होता है और उपभोग के लिए उपयुक्त होता है। जल की पूर्ति एक महत्वपूर्ण सेवा है जो पर्यावरण प्रदान करता है।\n\n43. उपर्युक्त परिच्छेद से निम्नलिखित में से कौन-सा सर्वाधिक निर्णायक निष्कर्ष (इनफेरेंस) निकाला जा सकता है ?",
+                options: [
+                    "जैव-विविधता, प्रकृति की जल के पुनर्चक्रण की सामर्थ्य बनाए रखती है",
+                    "जीवित जीवों (ऑर्गेनिज़्म्स) के अस्तित्व के बिना हम पेय जल प्राप्त नहीं कर सकते",
+                    "पादप, प्राणी और सूक्ष्मजीव आपस में सतत अन्योन्यक्रिया करते रहते हैं",
+                    "जलीय चक्र के बिना, जीवित जीव (ऑर्गेनिज़्म्स) अस्तित्व में नहीं आये होते"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A)</b> वनस्पति, मृदा और विविध जीव पारितंत्रों से गुजरते हुए जल के प्रवाह व शोधन (पुनर्चक्रण) को संभव बनाते हैं—अतः जैव-विविधता प्रकृति की जल पुनर्चक्रण सामर्थ्य बनाए रखती है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4:\nपिछले दशक में, बैंकिंग क्षेत्र को, मुख्यतः मध्यवर्ग और उच्च मध्यवर्ग समाज को सेवा प्रदान करने वाले उच्च कोटि के स्वचालन और उत्पादों से पुनः संरचित किया गया है। आज बैंकिंग और गैर-बैंकिंग वित्तीय सेवाओं के लिए ऐसे नए कार्यक्रम की आवश्यकता है जो आम आदमी की पहुंच से बाहर न हो।\n\n44. उपर्युक्त परिच्छेद में निम्नलिखित में से कौन-सा सन्देश अनिवार्यतः अंतर्निहित है ?",
+                options: [
+                    "बैंकों के और अधिक स्वचालन और उत्पादों की आवश्यकता",
+                    "हमारी सम्पूर्ण लोक वित्त व्यवस्था की आमूल पुनर्संरचना की आवश्यकता",
+                    "बैंकिंग और गैर-बैंकिंग संस्थाओं का एकीकरण करने की आवश्यकता",
+                    "वित्तीय समावेशन को संवर्धित करने की आवश्यकता"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) वित्तीय समावेशन को संवर्धित करने की आवश्यकता</b>। बैंकिंग व गैर-बैंकिंग सेवाओं को मध्यवर्ग तक सीमित रखने के बजाय आम आदमी की पहुँच में लाना ही वित्तीय समावेशन है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 5:\nमलिन बस्तियों में सुरक्षित तथा संधारणीय सफाई से महिलाओं और लड़कियों को उनके स्वास्थ्य, सुरक्षा, निजता तथा सम्मान के रूप में असीमित लाभ मिलता है। तथापि शहरी सफाई पर बनने वाली अधिकतर योजनाओं और नीतियों में महिलाएं प्रतिलक्षित नहीं होतीं। यह तथ्य कि मैला ढोने की प्रथा आज भी अस्तित्व में है यह दिखाता है कि प्रवाही फ्लश शौचालयों को बढ़ावा देने तथा शुष्क शौचालयों को बंद करने को लेकर अभी तक बहुत कुछ नहीं किया गया है। स्वच्छता के अधिकार की दिशा में बहुत बड़े पैमाने पर अधिक स्थायी और मजबूत अभियान शुरू किया जाना चाहिए। यह मुख्य रूप से मैला ढोने के उन्मूलन पर ध्यान केन्द्रित करने वाला होना चाहिए।\n\n45. उपर्युक्त परिच्छेद के सन्दर्भ में, निम्नलिखित कथनों पर विचार कीजिए :\n1. शहरी सफाई समस्या का पूर्ण निराकरण केवल मैला ढोने के उन्मूलन से ही किया जा सकता है।\n2. शहरी क्षेत्रों में सुरक्षित सफाई व्यवहार की जागरूकता को अधिक प्रोत्साहित करने की आवश्यकता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं ?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1, न ही 2"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 2</b>। कथन 1 में 'केवल' अतिवादी है क्योंकि योजनाओं में महिलाओं की भागीदारी व प्रवाही फ्लश शौचालयों जैसे अन्य पहलू भी हैं। बड़े पैमाने पर स्थायी व मजबूत अभियान की आवश्यकता से कथन 2 सही है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 6:\nमानव के लिए उपयुक्त, सरकार की प्रकृति और परिमाण को समझने के लिए यह आवश्यक है कि मानव के स्वभाव को समझा जाए। चूंकि प्रकृति ने उसे सामाजिक जीवन के लिए बनाया है, उसे उस स्थान के लिए भी युक्त किया है जिसे उसने नियत किया है। सभी परिस्थितियों में उसने उसकी नैसर्गिक आवश्यकताओं को उसकी व्यक्तिगत शक्तियों से बड़ा बनाया है। कोई भी एक व्यक्ति समाज की सहायता के बिना अपनी इच्छाओं की पूर्ति करने में सक्षम नहीं है; और वही आवश्यकताएं प्रत्येक व्यक्ति पर क्रियाशील होकर समग्र रूप से उनको एक समाज के रूप में रहने के लिए प्रेरित करती हैं।\n\n46. निम्नलिखित में से कौन-सा, उपर्युक्त परिच्छेद का सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष (इनफेरेंस) निकाला जा सकता है ?",
+                options: [
+                    "प्रकृति ने मानव समाज में भारी विविधता का निर्माण किया है",
+                    "किसी भी मानव समाज को सदा उसकी आवश्यकताओं से कम मिलता है",
+                    "सामाजिक जीवन मानव का विशिष्ट लक्षण है",
+                    "विविध प्राकृतिक आवश्यकताओं ने मानव को सामाजिक प्रणाली की ओर बाध्य किया है"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> प्रकृति ने मनुष्य की आवश्यकताओं को उसकी व्यक्तिगत शक्तियों से बड़ा बनाया है, और यही आवश्यकताएँ प्रत्येक व्यक्ति को समाज के रूप में संगठित होने के लिए प्रेरित/बाध्य करती हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 7:\nकिसी राज्य में कानूनी आदेशकों (इम्परेटिव्स) की प्रकृति उन प्रभावकारी मांगों के अनुरूप होती है जिनका राज्य को सामना करना पड़ता है, और यह, कि अपने क्रम में ये सामान्य रूप से उस रीति पर आश्रित होती हैं जिसमें समाज में वह आर्थिक शक्ति वितरित होती है जिस पर राज्य नियंत्रण करता है।\n\n47. यह कथन किसको निर्दिष्ट करता है ?",
+                options: [
+                    "राजनीति और अर्थतंत्र के प्रतिवाद (एन्टिथीसिस) को",
+                    "राजनीति और अर्थतंत्र के पारस्परिक सम्बन्ध को",
+                    "राजनीति पर अर्थतंत्र की प्रधानता को",
+                    "अर्थतंत्र पर राजनीति की प्रधानता को"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) राजनीति और अर्थतंत्र के पारस्परिक सम्बन्ध को</b>। एक ओर राज्य के कानूनी आदेशक समाज की आर्थिक शक्ति के वितरण पर निर्भर करते हैं, वहीं दूसरी ओर उस समाज पर राज्य का नियंत्रण होता है—जो दोनों के पारस्परिक संबंध को दर्शाता है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 8:\nभूमंडलीय ग्रीनहाउस गैस उत्सर्जन का लगभग 15 प्रतिशत कृषि प्रक्रियाओं से आता है। इसमें उर्वरकों से निकले नाइट्रस ऑक्साइड; पशुधन, चावल उत्पादन तथा खाद भण्डारण से निकली मेथेन तथा जैवमात्रा (बायोमास) को जलाने से निकली कार्बन डाईऑक्साइड (CO₂) सम्मिलित हैं, किन्तु मृदा प्रबंधन प्रक्रियाओं से, घास के मैदानों (सवाना) को जलाने से तथा वनोन्मूलन से उत्सर्जित CO₂ इसमें सम्मिलित नहीं है। वानिकी, भू-उपयोग तथा भू-उपयोग में परिवर्तन, प्रति वर्ष और अधिक 17 प्रतिशत ग्रीनहाउस गैस उत्सर्जन के लिए जिम्मेदार हैं जिसका तीन-चौथाई भाग उष्णकटिबंधीय वनोन्मूलन से आता है। बचा हुआ उत्सर्जन अधिकांशतः उष्णकटिबंधीय पीट-भूमि (पीटलैंड) के अपवहन तथा जलाने से निकलता है। अमेजन (Amazon) के वर्षा-वन में जमा कार्बन की मात्रा के लगभग बराबर मात्रा विश्व की पीट-भूमियों में जमा है।\n\n48. निम्नलिखित में कौन-सा, उपर्युक्त परिच्छेद से सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष (इनफेरेंस) निकाला जा सकता है ?",
+                options: [
+                    "संपूर्ण विश्व में यंत्र और रसायनों पर आधारित कृषि प्रथाओं के स्थान पर तत्काल जैव कृषि (ऑर्गेनिक फार्मिंग) अपनायी जानी चाहिए",
+                    "जलवायु परिवर्तन के प्रभाव को कम करने के लिए हमारी भू-उपयोग प्रक्रियाओं में बदलाव लाना अनिवार्य है",
+                    "ग्रीनहाउस गैस उत्सर्जन की समस्या के कोई प्रौद्योगिकीय समाधान नहीं हैं",
+                    "उष्णकटिबन्धीय क्षेत्र, कार्बन प्रच्छादन के मुख्य स्थान हैं"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> कृषि प्रक्रियाओं (15%) तथा वानिकी व भू-उपयोग परिवर्तन (17%) से कुल लगभग एक-तिहाई वैश्विक ग्रीनहाउस गैस उत्सर्जन होता है, अतः जलवायु परिवर्तन के प्रशमन हेतु भू-उपयोग प्रक्रियाओं में बदलाव अनिवार्य है।"
+            },
+            {
+                topic: "दिशा और दूरी (Direction & Distance)",
+                text: "49. कोई व्यक्ति जमीन पर किसी बिंदु 'O' से सीधे रास्ते से उत्तर-पूर्व की दिशा में एक पहाड़ी पर चढ़ता है और 5 किमी. की दूरी तय करके बिंदु 'A' पर पहुंचता है। उसके बाद, वह बिंदु 'A' से उत्तर-पश्चिम की दिशा में बिंदु 'B' तक जाता है। AB की दूरी 12 किमी. है। अब वह व्यक्ति प्रारम्भिक बिंदु 'O' से कितनी दूर है ?",
+                options: ["7 किमी.", "13 किमी.", "17 किमी.", "11 किमी."],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 13 किमी.</b>। उत्तर-पूर्व और उत्तर-पश्चिम दिशाओं के बीच 90° का कोण बनता है। समकोण त्रिभुज OAB में, OB = √(5² + 12²) = √(25 + 144) = √169 = <b>13 किमी.</b>।"
+            },
+            {
+                topic: "क्षेत्रमिति (Mensuration)",
+                text: "50. एक खेत आयताकार आकृति में है जिसकी लम्बाई X₁ मीटर और चौड़ाई X₂ मीटर है (X₁ और X₂ चर हैं)। यदि X₁ + X₂ = 40 मीटर है तो उस खेत का क्षेत्रफल निम्नलिखित किस एक मान से अधिक नहीं होगा ?",
+                options: ["400 वर्ग मीटर", "300 वर्ग मीटर", "200 वर्ग मीटर", "80 वर्ग मीटर"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 400 वर्ग मीटर</b>। निश्चित परिमाप (X₁ + X₂ = 40) के लिए आयत का क्षेत्रफल (X₁ × X₂) अधिकतम तब होता है जब वह वर्ग हो (X₁ = X₂ = 20)। अतः अधिकतम क्षेत्रफल = 20 × 20 = <b>400 वर्ग मीटर</b>।"
+            },
+            {
+                topic: "औसत एवं आयु (Average & Ages)",
+                text: "51. 5 सदस्यों वाले परिवार में 3 वर्ष पूर्व सभी सदस्यों की आयु का योग 80 वर्ष था। इस परिवार की 3 वर्ष पूर्व जो औसत आयु थी, आज भी वही है क्योंकि अन्तःस्थ अवधि में परिवार में एक शिशु की वृद्धि हुई। शिशु की आयु क्या है ?",
+                options: ["6 माह", "1 वर्ष", "2 वर्ष", "2 वर्ष तथा 6 माह"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 1 वर्ष</b>। 3 वर्ष पूर्व औसत = 80 / 5 = 16 वर्ष। आज उन 5 सदस्यों का कुल योग = 80 + (5 × 3) = 95 वर्ष। शिशु सहित 6 सदस्यों का कुल योग = 6 × 16 = 96 वर्ष। अतः शिशु की आयु = 96 − 95 = <b>1 वर्ष</b>।"
+            },
+            {
+                topic: "प्रतिशत एवं अनुपात (Percentage & Ratio)",
+                text: "52. दो व्यक्तियों की सम्पूर्ण वेतन-लब्धियां बराबर हैं, पर उनमें से एक को अपने मूल वेतन का 65% भत्तों के रूप में मिलता है जबकि दूसरे को मूल वेतन का 80% भत्तों के रूप में मिलता है। पहले व्यक्ति के मूल वेतन का, दूसरे व्यक्ति के मूल वेतन से क्या अनुपात है ?",
+                options: ["16 : 13", "5 : 4", "7 : 5", "12 : 11"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 12 : 11</b>। माना मूल वेतन क्रमशः B₁ और B₂ हैं। कुल वेतन बराबर है ⇒ 165% B₁ = 180% B₂ ⇒ B₁ / B₂ = 180 / 165 = <b>12 : 11</b>।"
+            },
+            {
+                topic: "क्रम व्यवस्था (Logical Math)",
+                text: "53. एक व्यक्ति सीढ़ी के तल से पहले पायदान पर खड़ा है। ठीक बीच वाले पायदान तक पहुंचने के लिए अगर उसे 4 पायदान और चढ़ने पड़ें, तो सीढ़ी में कितने पायदान हैं ?",
+                options: ["8", "9", "10", "11"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 9</b>। पहले पायदान से 4 पायदान और चढ़ने पर वह 1 + 4 = 5वें पायदान पर पहुँचेगा। चूँकि 5वाँ पायदान ठीक मध्य में है (4 नीचे, 4 ऊपर), अतः कुल पायदान = 4 + 1 + 4 = <b>9</b>।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (प्रश्न 54 से 56): जब तीन मित्र A, B और C मिले, तो पाया गया कि उनमें से प्रत्येक ने एक भिन्न रंग की ऊपरी पोशाक पहन रखी थी। यादृच्छिक क्रम में वे पोशाकें जैकेट, स्वेटर और टाई हैं; और रंग नीला, सफेद और काला हैं। उनके कुलनाम (सरनेम) यादृच्छिक क्रम में रिबीरो, कुमार और सिंह हैं। आगे, यह ज्ञात है कि:\n1. न तो B ने, न ही रिबीरो ने सफेद स्वेटर पहना था\n2. C ने टाई पहनी थी\n3. सिंह की पोशाक सफेद नहीं थी\n4. कुमार जैकेट नहीं पहनता\n5. रिबीरो को काला रंग पहनना पसंद नहीं है\n6. हर एक मित्र ने केवल एक ही रंग की एक ही ऊपरी पोशाक पहनी थी\n\n54. C का कुलनाम क्या है ?",
+                options: ["रिबीरो", "कुमार", "सिंह", "निर्धारित नहीं किया जा सकता"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) निर्धारित नहीं किया जा सकता</b>। शर्त 1 व 3 से A = कुमार (सफेद स्वेटर) निश्चित होता है, जबकि B (जैकेट) और C (टाई) में से कौन रिबीरो (नीला) और कौन सिंह (काला) है, यह दी गई सूचना से तय नहीं होता।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त तीन मित्रों A, B और C की पहेली के आधार पर):\n\n55. टाई का रंग क्या है ?",
+                options: ["काला", "नीला", "सफेद", "निर्धारित नहीं किया जा सकता"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) निर्धारित नहीं किया जा सकता</b>। C (जिसने टाई पहनी है) या तो रिबीरो (नीला) हो सकता है या सिंह (काला), अतः टाई का रंग निश्चित नहीं किया जा सकता।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त तीन मित्रों A, B और C की पहेली के आधार पर):\n\n56. स्वेटर किसने पहना था ?",
+                options: ["A", "B", "C", "निर्धारित नहीं किया जा सकता"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) A</b> (आधिकारिक UPSC उत्तर कुंजी)। C ने टाई पहनी थी और B ने सफेद स्वेटर नहीं पहना था, अतः सफेद स्वेटर <b>A</b> (कुमार) ने पहना था।"
+            },
+            {
+                topic: "ज्यामिति (Pythagoras Theorem)",
+                text: "57. AB किसी विशाल वृक्ष का ऊर्ध्वाधर तना है और A वह बिंदु है जहाँ पर तने का आधार जमीन को छूता है। किसी तूफान के कारण तना उस बिंदु C पर टूट गया है जो 12 मीटर की ऊंचाई पर है। टूटा हुआ भाग आंशिक रूप से तने के ऊर्ध्वाधर हिस्से से C पर जुड़ा है। यदि टूटे हुए भाग का सिरा B, जमीन को D पर छूता है जो बिंदु A से 5 मीटर की दूरी पर है, तो तने की मूल ऊंचाई क्या है ?",
+                options: ["20 मीटर", "25 मीटर", "30 मीटर", "35 मीटर"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 25 मीटर</b>। समकोण त्रिभुज CAD में AC = 12 m, AD = 5 m ⇒ टूटे भाग की लंबाई CD = √(12² + 5²) = 13 m। तने की मूल ऊँचाई = 12 + 13 = <b>25 मीटर</b>।"
+            },
+            {
+                topic: "दिशा और दूरी (Direction & Distance)",
+                text: "58. कोई व्यक्ति 12 किमी. उत्तर की ओर, फिर 15 किमी. पूर्व की ओर, फिर 19 किमी. पश्चिम की ओर, और तब 15 किमी. दक्षिण की ओर चलता है। वह प्रारम्भिक बिंदु से कितनी दूर है ?",
+                options: ["5 किमी.", "9 किमी.", "37 किमी.", "61 किमी."],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 5 किमी.</b>। शुद्ध उत्तर-दक्षिण विस्थापन = 15 − 12 = 3 किमी. दक्षिण। शुद्ध पूर्व-पश्चिम विस्थापन = 19 − 15 = 4 किमी. पश्चिम। न्यूनतम दूरी = √(3² + 4²) = <b>5 किमी.</b>।"
+            },
+            {
+                topic: "घन एवं घनाभ (Cube)",
+                text: "59. किसी घन (क्यूब) के सभी फलक विभिन्न रंगों से रंगे गए हैं। उसे समान आमाप के छोटे-छोटे घनों में इस प्रकार काटा गया कि छोटे घन की भुजा बड़े घन की एक-चौथाई हो। केवल एक ही रंगे हुए फलक वाले छोटे घनों की संख्या कितनी होगी ?",
+                options: ["32", "24", "16", "8"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 24</b>। यहाँ n = 4। केवल एक फलक रंगे हुए छोटे घनों की संख्या = 6(n − 2)² = 6 × (4 − 2)² = 6 × 4 = <b>24</b>।"
+            },
+            {
+                topic: "समय और कार्य (Time & Work)",
+                text: "60. राम और श्याम किसी कार्य को करने के लिए चार दिन एक साथ काम करते हैं और 60% कार्य पूरा करते हैं। तब राम छुट्टी पर चला जाता है और श्याम काम को पूरा करने में आठ दिन और लगाता है। राम को अकेले कार्य पूरा करने में कितने दिन लगते ?",
+                options: ["6 दिन", "8 दिन", "10 दिन", "11 दिन"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 10 दिन</b>। राम + श्याम का 1 दिन का कार्य = 60% / 4 = 15%। शेष 40% कार्य श्याम 8 दिन में करता है ⇒ श्याम का 1 दिन का कार्य = 40% / 8 = 5%। अतः राम का 1 दिन का कार्य = 15% − 5% = 10% ⇒ अकेले राम को 100 / 10 = <b>10 दिन</b> लगेंगे।"
+            },
+            {
+                topic: "कूटलेखन (Coding-Decoding)",
+                text: "61. किसी मिलिट्री कोड में SYSTEM को SYSMET और NEARER को AENRER लिखा जाता है। उसी कोड का प्रयोग करते हुए, FRACTION को किस रूप में लिखा जा सकता है ?",
+                options: ["CARFTION", "FRACNOIT", "NOITCARF", "CARFNOIT"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) CARFNOIT</b>। शब्द को दो बराबर भागों में बाँटकर प्रत्येक भाग के अक्षरों को उलट दिया जाता है। FRACTION = FRAC | TION → उलटने पर <b>CARFNOIT</b>।"
+            },
+            {
+                topic: "संख्या पद्धति (Number System)",
+                text: "62. यदि R और S दोनों अलग-अलग पूर्ण संख्याएँ हों और दोनों 5 से विभाज्य हों तो इनमें से कौन-सा अनिवार्यतः सही नहीं है ?",
+                options: [
+                    "R − S, 5 से विभाज्य है",
+                    "R + S, 10 से विभाज्य है",
+                    "R × S, 25 से विभाज्य है",
+                    "R² + S², 5 से विभाज्य है"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) R + S, 10 से विभाज्य है</b>। यदि R = 5 और S = 10 लें, तो R + S = 15 प्राप्त होता है, जो 10 से विभाज्य नहीं है। अन्य तीनों विकल्प सदैव सत्य हैं।"
+            },
+            {
+                topic: "संख्या पद्धति (Number System)",
+                text: "63. 100 और 300 के बीच, 2 से शुरू होने वाली या 2 पर समाप्त होने वाली कितनी संख्याएँ हैं ?",
+                options: ["110", "111", "112", "उपर्युक्त में से कोई नहीं"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 110</b>। 101 से 199 तक 2 पर समाप्त होने वाली संख्याएँ = 10 (102, 112, ..., 192)। 200 से 299 तक सभी 100 संख्याएँ 2 से शुरू होती हैं। कुल संख्याएँ = 10 + 100 = <b>110</b>।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1:\nयदि हम 2050 की ओर देखें जब हमें दो अरब अधिक लोगों को आहार खिलाने की आवश्यकता होगी, तो यह प्रश्न कि कौन-सा आहार सर्वोत्तम है, एक नई अत्यावश्यकता बन गया है। आने वाले दशकों में हम जिन खाद्य पदार्थों को खाने के लिए चुनेंगे, उनके इस ग्रह के लिए गम्भीर रूप से बहुशाखन होंगे। सामान्य रूप से कहें तो समूचे विकासशील देशों में खानपान की जो मांस और डेरी उत्पाद के आहार के गिर्द ही घूमते रहने वाली प्रवृत्ति बढ़ रही है, वह भूमंडलीय संसाधनों पर, अपरिष्कृत अनाज, गिरी, फलों और सब्जियों पर निर्भर करने वाली प्रवृत्ति की तुलना में अधिक दबाव डालेगी।\n\n64. उपर्युक्त परिच्छेद से क्या निर्णायक सन्देश निकलता है ?",
+                options: [
+                    "पशु आधारित खाद्य स्रोत की बढ़ती मांग हमारे प्राकृतिक संसाधनों पर अपेक्षाकृत अधिक बोझ डालती है",
+                    "अनाजों, गिरी, फलों और सब्जियों पर आधारित आहार विकासशील देशों में स्वास्थ्य के लिए सर्वाधिक सुयोग्य हैं",
+                    "मनुष्य स्वास्थ्य मामलों को बिना ध्यान में रखे, समय-समय पर अपनी खाने की आदतों को बदलते हैं",
+                    "भूमंडलीय परिप्रेक्ष्य में, हम अभी तक यह नहीं जानते कि कौन-सा आहार हमारे लिए सर्वोत्तम है"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A)</b> परिच्छेद स्पष्ट रूप से कहता है कि मांस और डेरी उत्पाद (पशु आधारित खाद्य) की बढ़ती प्रवृत्ति भूमंडलीय प्राकृतिक संसाधनों पर अनाज, फल व सब्जियों की तुलना में अधिक दबाव डालती है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2:\nसभी मनुष्य शैशवावस्था में माँ के दूध को पचाते हैं, परन्तु 10,000 वर्ष पहले मवेशियों की पालन प्रणाली के आरम्भ होने तक, शिशुओं को एक बार दूध छुड़ाने पर उनको दूध पचाने की आवश्यकता नहीं होती थी। इसके परिणामस्वरूप उनमें लैक्टेज एंजाइम का बनना बंद हो गया, जो लैक्टोज़ शर्करा को सरल शर्कराओं में तोड़ता है। मानव के मवेशी चराने की प्रणाली आरम्भ होने के बाद दूध को पचाना अत्याधिक लाभदायक हो गया और यूरोप, मध्यपूर्व (मिडिल ईस्ट) और अफ्रीका में मवेशी चराने वालों में स्वतन्त्र रूप से लैक्टोज़ सहन-शक्ति का विकास हुआ। चीनी और थाई लोग जो मवेशियों पर निर्भर नहीं थे, वे लैक्टोज़ असहनशील बने हुए हैं।\n\n65. उपर्युक्त परिच्छेद से निम्नलिखित में से कौन-सी सर्वाधिक तार्किक पूर्वधारणा प्राप्त की जा सकती है ?",
+                options: [
+                    "लगभग 10,000 वर्ष पहले विश्व के कुछ भागों में पशुपालन शुरू हुआ",
+                    "एक समुदाय में खाने की आदतों में स्थायी परिवर्तन, समुदाय के सदस्यों में आनुवंशिक परिवर्तन ला सकता है",
+                    "केवल लैक्टोज़ सहनशील लोगों में ही अपने शरीरों में सरल शर्कराओं को पाने की क्षमता होती है",
+                    "जो लोग लैक्टोज़ सहनशील नहीं होते, वे किसी भी डेरी उत्पाद को नहीं पचा सकते"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> मवेशी पालने वाले समुदायों में वयस्क अवस्था में दूध पीने की स्थायी आदत से स्वतंत्र रूप से लैक्टोज़ सहनशीलता (आनुवंशिक/क्रमविकासीय बदलाव) विकसित हो गई, जबकि अन्य समुदायों में नहीं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3:\n\"अल्पविकसित और औद्योगीकृत देशों की राष्ट्रीय आयों के बीच तुलना करते समय आने वाली संकल्पनात्मक कठिनाइयाँ विशेष रूप से गंभीर होती हैं क्योंकि विभिन्न अल्पविकसित देशों में राष्ट्रीय उत्पाद के एक भाग का उत्पादन वाणिज्यिक माध्यमों से गुजरे बिना होता है।\"\n\n66. इस कथन से लेखक का तात्पर्य है कि :",
+                options: [
+                    "औद्योगीकृत देशों में उत्पादित और उपभुक्त समस्त राष्ट्रीय उत्पाद वाणिज्यिक माध्यमों में से गुजरता है",
+                    "विभिन्न अल्पविकसित देशों में अ-वाणिज्यीकृत क्षेत्रक का अस्तित्व देशों की राष्ट्रीय आयों की परस्पर तुलना को कठिन बना देता है",
+                    "राष्ट्रीय उत्पाद के किसी भाग का उत्पादन और उपभोग वाणिज्यिक माध्यमों से गुजरे बिना नहीं होना चाहिए",
+                    "राष्ट्रीय उत्पाद के एक भाग का उत्पादन और उपभोग वाणिज्यिक माध्यमों से गुजरे बिना होना अल्पविकास का चिह्न है"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> अल्पविकसित देशों में उत्पादन का एक हिस्सा वाणिज्यिक माध्यमों (बाज़ार) से बाहर रहता है, जिसका सटीक मौद्रिक आकलन न हो पाने से विभिन्न देशों की राष्ट्रीय आयों की तुलना कठिन हो जाती है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4:\nवायुमंडल में मानव निर्मित कार्बन डाईऑक्साइड के बढ़ने से पादपों और सूक्ष्मजीवों के बीच एक श्रृंखला अभिक्रिया प्रारंभ हो सकती है जो कि इस ग्रह पर कार्बन के सबसे बड़े भंडार मृदा को अव्यवस्थित कर सकती है। एक अध्ययन में यह पाया गया कि वह मृदा जिसमें कार्बन की मात्रा, सभी पादपों और पृथ्वी के वायुमंडल में उपस्थित कुल कार्बन की दुगुनी है, लोगों के द्वारा वायुमंडल में और अधिक कार्बन छोड़ते जाने पर वर्धमान रूप से अस्थिर होती जाएगी। ऐसा अधिकांशतः पादपवृद्धि में बढ़ोत्तरी के कारण होता है। यद्यपि कार्बन डाईऑक्साइड एक ग्रीनहाउस गैस और एक प्रदूषक है, यह पादपवृद्धि को प्रोत्साहित भी करती है। चूंकि वृक्ष और दूसरी वनस्पतियाँ भविष्य में होने वाली कार्बन डाईऑक्साइड की प्रचुरता में फलती-फूलती हैं, उनकी जड़ें मृदा में सूक्ष्मजीवों की क्रियाशीलता को प्रेरित कर सकती हैं जो परिणामस्वरूप मृदा-कार्बन के अपघटन को और तेज कर वायुमण्डल में कार्बन डाईऑक्साइड के उत्सर्जन में वृद्धि कर सकती है।\n\n67. निम्नलिखित में से कौन-सा, उपर्युक्त परिच्छेद का सबसे अधिक तर्कसंगत उपनिगमन (कोरोलरी) है ?",
+                options: [
+                    "सूक्ष्मजीवों और पादपों के अस्तित्व के लिए कार्बन डाईऑक्साइड परमावश्यक है",
+                    "वायुमंडल में कार्बन डाईऑक्साइड विमुक्त करने के लिए मनुष्य पूरी तरह उत्तरदायी है",
+                    "पादपवृद्धि की बढ़ोत्तरी के लिए मुख्य रूप से सूक्ष्मजीव और मृदा कार्बन उत्तरदायी हैं",
+                    "वर्धमान हरित आवरण मृदा में युक्त कार्बन के मोचन को प्रेरित कर सकता है"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> CO₂ की अधिकता से वृक्षों व वनस्पतियों (हरित आवरण) की वृद्धि होने पर उनकी जड़ें मृदा सूक्ष्मजीवों को सक्रिय कर मृदा-कार्बन के अपघटन और वायुमंडल में उसके मोचन (उत्सर्जन) को तेज कर सकती हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 5 (प्रश्न 68 से 71):\nऐतिहासिक रूप से, विश्व-कृषि के सामने, खाद्य की मांग और पूर्ति के बीच संतुलन प्राप्त करना सबसे बड़ी चुनौती रही है। वैयक्तिक देशों के स्तर पर, मांग-पूर्ति संतुलन बंद अर्थव्यवस्था के लिए एक निर्णायक नीतिगत मुद्दा हो सकता है, विशेषकर, यदि वह एक जनसंख्याबहुल अर्थव्यवस्था है और उसकी घरेलू कृषि, स्थायी आधार पर पर्याप्त खाद्य पूर्ति नहीं कर पा रही है। यह उस मुक्त और बढ़ती हुई अर्थव्यवस्था के लिए, जिसके पास विदेशों से खाद्य क्रय करने हेतु पर्याप्त विनिमय अधिशेष है, उतनी बड़ी, और न ही सदैव होने वाली, बाध्यता है। विश्व के लिए समग्र रूप से, मांग-पूर्ति संतुलन, भूख तथा भुखमरी से बचाव हेतु, सदैव ही एक अपरिहार्य पूर्व-शर्त है। तथापि, पर्याप्त पूर्ति की विश्वव्यापी उपलब्धता का आवश्यक रूप से यह मतलब नहीं है कि खाद्य स्वतः अधिशेष वाले देशों से उन अभावग्रस्त देशों की ओर, जिनके पास क्रय-शक्ति का अभाव है, चला जाएगा। अतः विश्व स्तर पर भूख, भुखमरी, न्यून पोषण या कुपोषण आदि का असमान वितरण, खाली जेबों वाले भूखे लोगों की मौजूदगी की वजह से है, जो वृहद रूप में अविकसित अर्थव्यवस्थाओं तक सीमित हैं। जहाँ तक आधारभूत मानवीय अस्तित्व के लिए \"दो वक्त का भरपेट भोजन\" का प्राथमिक महत्व है, उसमें खाद्य की विश्वव्यापी पूर्ति के मुद्दे को, हाल के वर्षों में, महत्व मिलता रहा है, क्योंकि मांग की मात्रा और संरचना दोनों में बड़े परिवर्तन हो रहे हैं, और क्योंकि हाल के वर्षों में अलग-अलग देशों की खाद्य-पूर्तियों की अबाधित श्रृंखला निर्मित करने की क्षमताओं में कमी आई है। खाद्य-उत्पादन, विपणन और कीमतें, विशेषकर विकासशील विश्व में गरीबों द्वारा कीमत वहन करने की क्षमता, विश्वव्यापी मुद्दे बन गए हैं, जिनका विश्वव्यापी चिंतन और विश्वव्यापी समाधान आवश्यक है।\n\n68. उपर्युक्त परिच्छेद के अनुसार, विश्व खाद्य सुरक्षा के लिए निम्नलिखित में कौन-से मूलभूत हल हैं ?\n1. अपेक्षाकृत अधिक कृषि आधारित उद्योग स्थापित करना\n2. गरीबों द्वारा कीमत वहन करने की क्षमता को सुधारना\n3. विपणन की दशाओं का नियमन करना\n4. हर एक को खाद्य सहायिकी प्रदान करना\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिये :",
+                options: [
+                    "केवल 1 और 2",
+                    "केवल 2 और 3",
+                    "केवल 1, 3 और 4",
+                    "1, 2, 3 और 4"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 2 और 3</b>। परिच्छेद के अंतिम वाक्य में स्पष्ट रूप से 'विपणन' (3) और 'गरीबों द्वारा कीमत वहन करने की क्षमता' (2) को मूलभूत वैश्विक मुद्दों व समाधान के रूप में रेखांकित किया गया है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 5 (उपर्युक्त विश्व-कृषि एवं खाद्य सुरक्षा परिच्छेद के आधार पर):\n\n69. उपर्युक्त परिच्छेद के अनुसार, विश्व कृषि के समक्ष सबसे बड़ी चुनौती क्या है ?",
+                options: [
+                    "कृषि हेतु पर्याप्त भूमि प्राप्त करना और खाद्य प्रसंस्करण उद्योगों का विस्तार करना",
+                    "अल्पविकसित देशों में भुखमरी का उन्मूलन करना",
+                    "खाद्य एवं गैर-खाद्य (नॉन-फूड) वस्तुओं के उत्पादन के बीच संतुलन प्राप्त करना",
+                    "खाद्य की मांग और आपूर्ति के बीच संतुलन प्राप्त करना"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> परिच्छेद का पहला ही वाक्य स्पष्ट करता है कि विश्व-कृषि के सामने सबसे बड़ी चुनौती 'खाद्य की मांग और पूर्ति के बीच संतुलन प्राप्त करना' रही है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 5 (उपर्युक्त विश्व-कृषि एवं खाद्य सुरक्षा परिच्छेद के आधार पर):\n\n70. उपर्युक्त परिच्छेद के अनुसार, विकासशील अर्थव्यवस्थाओं में भूख और भुखमरी घटाने में, निम्नलिखित में से किससे/किनसे सहायता मिलती है ?\n1. खाद्य की मांग और आपूर्ति के बीच संतुलन करना\n2. खाद्य आयात में वृद्धि करना\n3. निर्धनों की क्रयशक्ति में वृद्धि करना\n4. खाद्य उपभोग प्रतिमानों और प्रयासों में बदलाव लाना\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिये :",
+                options: [
+                    "केवल 1",
+                    "केवल 2, 3 और 4",
+                    "केवल 1 और 3",
+                    "1, 2, 3 और 4"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) केवल 1 और 3</b>। परिच्छेद के अनुसार भूख व भुखमरी से बचाव हेतु मांग-पूर्ति संतुलन (1) अपरिहार्य पूर्व-शर्त है और गरीबों की क्रय-शक्ति में वृद्धि (3) आवश्यक है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 5 (उपर्युक्त विश्व-कृषि एवं खाद्य सुरक्षा परिच्छेद के आधार पर):\n\n71. विश्वव्यापी खाद्य-पूर्ति के मुद्दे को मुख्यतः किसके/किनके कारण महत्व प्राप्त हुआ है ?\n1. विश्वव्यापी रूप से जनसंख्या की अतिवृद्धि\n2. खाद्य-उत्पादन के क्षेत्र में तीव्र गिरावट\n3. सतत खाद्यपूर्ति हेतु क्षमताओं में परिसीमन\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिये :",
+                options: [
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "केवल 2 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 3</b>। परिच्छेद के अनुसार यह मुद्दा दो कारणों से महत्वपूर्ण हुआ है: मांग की मात्रा व संरचना में परिवर्तन, तथा अलग-अलग देशों की 'खाद्य-पूर्तियों की अबाधित श्रृंखला निर्मित करने की क्षमताओं में कमी' (कथन 3)।"
+            },
+            {
+                topic: "क्रमचय एवं संचय (Permutations)",
+                text: "72. अंक 1, 2, 3 और 4 को लेकर चार-अंकीय संख्याएँ बनानी हैं। इन चार अंकों में से किसी एक की भी किसी भी रीति से पुनरावृत्ति नहीं करनी है, तथा :\n1. 2 और 3 एक-दूसरे के एकदम आगे-पीछे नहीं हो सकते\n2. 3, 1 के एकदम पीछे नहीं हो सकता\n3. 4 अंतिम स्थान पर नहीं आ सकता\n4. 1 प्रथम स्थान पर नहीं आ सकता\nकितनी पृथक संख्याएँ बन सकती हैं ?",
+                options: ["6", "8", "9", "उपर्युक्त में से कोई भी नहीं"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 6</b>। सभी चारों शर्तों को संतुष्ट करने वाली 4-अंकीय संख्याएँ हैं: <b>2143, 2431, 3142, 3412, 3421, 4312</b> — कुल <b>6 संख्याएँ</b>।"
+            },
+            {
+                topic: "क्षेत्रमिति (Mensuration)",
+                text: "73. एक बेलनाकार ओवरहेड टंकी को, जिसकी त्रिज्या 2 मी और ऊंचाई 7 मी है, 5.5 मी × 4 मी × 6 मी माप वाली किसी भूमिगत टंकी के जल से भरा जाना है। ओवरहेड टंकी को पूरा भर देने के बाद, भूमिगत टंकी का कितना भाग पानी से भरा है ?",
+                options: ["1/3", "1/2", "1/4", "1/6"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 1/3</b>। ओवरहेड बेलनाकार टंकी का आयतन = πr²h = (22/7) × 2 × 2 × 7 = 88 m³। भूमिगत टंकी का आयतन = 5.5 × 4 × 6 = 132 m³। शेष पानी = 132 − 88 = 44 m³। शेष भाग = 44 / 132 = <b>1/3</b>।"
+            },
+            {
+                topic: "क्रम व्यवस्था (Ranking)",
+                text: "74. 60 विद्यार्थियों की एक कक्षा में जहाँ लड़कियां लड़कों से दुगुनी संख्या में हैं, कमल (एक लड़का) का रैंक ऊपर से सत्रहवां है। यदि कमल से पहले नौ लड़कियां हैं, तो कमल के बाद के रैंक में कितने लड़के हैं ?",
+                options: ["13", "12", "7", "3"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 12</b>। लड़कियां = 40, लड़के = 20। कमल 17वें स्थान पर है ⇒ उससे पहले 16 विद्यार्थी हैं जिनमें 9 लड़कियाँ और 16 − 9 = 7 लड़के हैं। कमल सहित ऊपर 8 लड़के हो गए। अतः कमल के बाद के रैंक में लड़के = 20 − 8 = <b>12</b>।"
+            },
+            {
+                topic: "वृत्तीय गति (Circular Motion)",
+                text: "75. A और B पैदल चलते हुए एक वृत्ताकार पार्क का चक्कर लगाते हैं। वे दोनों प्रातः 8 बजे एक ही बिंदु से विपरीत दिशाओं में चलना शुरू करते हैं। A और B की चाल क्रमशः 2 चक्कर प्रति घंटा व 3 चक्कर प्रति घंटा है। प्रातः 8 बजे के बाद तथा प्रातः 9:30 बजे से पूर्व वे कितनी बार एक-दूसरे के सामने से गुजरेंगे ?",
+                options: ["7", "6", "5", "8"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 7</b>। विपरीत दिशा में सापेक्ष चाल = 2 + 3 = 5 चक्कर/घंटा। 1.5 घंटे (8:00 से 9:30) में कुल सापेक्ष चक्कर = 5 × 1.5 = 7.5। प्रत्येक पूर्ण चक्कर पर वे एक बार मिलते हैं, अतः कुल <b>7 बार</b> गुजरेंगे।"
+            },
+            {
+                topic: "समय और कार्य (Time & Work)",
+                text: "76. W, किसी कार्य के 25% भाग को 30 दिनों में करता है; X उस कार्य के 1/4 भाग को 10 दिनों में करता है; Y उस कार्य के 40% भाग को 40 दिनों में करता है और Z उस कार्य के 1/3 भाग को 13 दिनों में करता है। कार्य को सबसे पहले कौन पूरा करेगा ?",
+                options: ["W", "X", "Y", "Z"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) Z</b>। पूरा कार्य करने में लगा समय: W = 30×4 = 120 दिन; X = 10×4 = 40 दिन; Y = (40/40)×100 = 100 दिन; <b>Z = 13×3 = 39 दिन</b>। अतः Z सबसे पहले पूरा करेगा।"
+            },
+            {
+                topic: "औसत (Average)",
+                text: "77. 5 व्यक्तियों के किसी एक परिवार में प्रति व्यक्ति औसत आय रु. 10,000 प्रति मास है। उसी परिवार में प्रति व्यक्ति औसत आय क्या होगी यदि किसी एक व्यक्ति की आय में रु. 1,20,000 प्रति वर्ष की वृद्धि हो जाती है ?",
+                options: ["रु. 12,000", "रु. 16,000", "रु. 20,000", "रु. 34,000"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) रु. 12,000</b>। एक व्यक्ति की मासिक आय में वृद्धि = 1,20,000 / 12 = ₹10,000। 5 व्यक्तियों के औसत में वृद्धि = 10,000 / 5 = ₹2,000। नया औसत = 10,000 + 2,000 = <b>₹12,000</b>।"
+            },
+            {
+                topic: "समांतर श्रेणी (Arithmetic Progression)",
+                text: "78. किसी दौड़ में एक प्रतियोगी को 6 सेब एकत्र करने हैं। ये सेब एक सरल रेखा में किसी ट्रैक पर रखे हुए हैं और ट्रैक के प्रारम्भ में बाल्टी रखी गई है जो कि दौड़ का प्रारम्भ बिंदु है। खेल के नियमानुसार, प्रतियोगी एक बार में केवल एक सेब उठा सकता है और उसे लेकर वापस दौड़ कर उसे बाल्टी में डाल सकता है। बाल्टी से पहले सेब की दूरी 5 मीटर है तथा बाकी सेब 3-3 मीटर की दूरी पर हैं। यदि प्रतियोगी को बाल्टी में सभी सेब डालने हों तो प्रतियोगी को कुल कितनी दूरी दौड़ कर तय करनी है ?",
+                options: ["40 मीटर", "50 मीटर", "75 मीटर", "150 मीटर"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 150 मीटर</b>। बाल्टी से 6 सेबों की एक-तरफा दूरियाँ: 5, 8, 11, 14, 17, 20 मीटर (योग = 75 m)। प्रत्येक सेब को लेने जाने और वापस रखने में दो-तरफा दूरी = 2 × 75 = <b>150 मीटर</b>।"
+            },
+            {
+                topic: "ज्यामितीय प्रायिकता (Probability)",
+                text: "79. तीरंदाजी की किसी वृत्ताकार प्लेट (टारगेट) को, जिसका व्यास 1 मीटर है, अन्दर से बाहर की ओर चार रंगों में — लाल, नीला, पीला और सफेद — रंगा गया है। लाल बैन्ड की त्रिज्या 0.20 मीटर है। बाकी बैन्डों की चौड़ाई एकसमान है। इस वृत्ताकार प्लेट (टारगेट) की ओर तीरंदाजों द्वारा तीर चलाए जाने पर, तीरों के टारगेट के लाल हिस्से (बैंड) में लगने की प्रायिकता क्या है ?",
+                options: ["0.40", "0.20", "0.16", "0.04"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 0.16</b>। कुल टारगेट की त्रिज्या R = 1/2 = 0.50 m। लाल बैंड की त्रिज्या r = 0.20 m। प्रायिकता = (πr²) / (πR²) = (0.20)² / (0.50)² = 0.04 / 0.25 = <b>0.16</b>।"
+            },
+            {
+                topic: "लाभ, हानि एवं छूट (Profit, Loss & Discount)",
+                text: "80. कोई व्यक्ति किसी खिलौने की अंकित कीमत पर, नगद भुगतान के लिए, 10% छूट देता है फिर भी उसे 10% का लाभ होता है। उस खिलौने की लागत कीमत क्या है, जिसकी अंकित कीमत रु. 770 है ?",
+                options: ["रु. 610", "रु. 620", "रु. 630", "रु. 640"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) रु. 630</b>। विक्रय मूल्य = 770 का 90% = ₹693। 10% लाभ होने पर लागत कीमत = (693 × 100) / 110 = <b>₹630</b>।"
+            }
+        ];
+
+        const TOTAL_Q = questions.length;
+        const MARKS_PER_CORRECT = 2.50;
+        const NEGATIVE_MARK = 2.50 / 3;
+        const TIME_MINUTES = 120;
+
+        document.getElementById('home-q-count').innerText = TOTAL_Q;
+
+        let totalSeconds = TIME_MINUTES * 60;
+        let timerInterval;
+        let currentQIndex = 0;
+        let userAnswers = new Array(TOTAL_Q).fill(null);
+        let studentName = "";
+
+        function toggleTopicModal() { document.getElementById('topic-modal-overlay').classList.toggle('show'); }
+        function closeTopicModal(e) { if (e.target.id === 'topic-modal-overlay') toggleTopicModal(); }
+
+        function startTest() {
+            studentName = document.getElementById('candidate-name').value.trim();
+            if (!studentName) {
+                alert("कृपया टेस्ट शुरू करने से पहले अपना नाम दर्ज करें!");
+                return;
+            }
+
+            document.getElementById('display-name-header').innerText = studentName;
+            document.getElementById('res-display-name').innerText = studentName;
+
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('test-screen').classList.remove('hidden');
+
+            initPalette();
+            loadQuestion(0);
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                let hrs = Math.floor(totalSeconds / 3600);
+                let mins = Math.floor((totalSeconds % 3600) / 60);
+                let secs = totalSeconds % 60;
+
+                let timeStr = "";
+                if (hrs > 0) {
+                    timeStr = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                } else {
+                    timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                }
+                document.getElementById('timer-display').innerText = timeStr;
+
+                if (totalSeconds <= 0) { clearInterval(timerInterval); submitTest(); }
+            }, 1000);
+        }
+
+        function loadQuestion(index) {
+            currentQIndex = index;
+            document.getElementById('q-counter').innerText = `प्रश्न ${index + 1} / ${TOTAL_Q}`;
+            document.getElementById('q-num-display').innerText = `Q. ${index + 1} / ${TOTAL_Q}`;
+
+            const q = questions[index];
+            document.getElementById('q-topic-display').innerText = q.topic;
+            document.getElementById('progress-bar').style.width = `${((index + 1) / TOTAL_Q) * 100}%`;
+            document.getElementById('q-text').innerText = q.text;
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            (q.options || []).forEach((optText, i) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = `option ${userAnswers[index] === i ? 'selected' : ''}`;
+                optDiv.onclick = () => selectOption(i);
+                optDiv.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${optText}</div>`;
+                optsContainer.appendChild(optDiv);
+            });
+
+            document.getElementById('next-btn').innerText = (index === TOTAL_Q - 1) ? 'सबमिट करें' : 'अगला ▶';
+            document.getElementById('answered-counter').innerText = `उत्तर दिए: ${userAnswers.filter(ans => ans !== null).length}`;
+            updatePaletteUI();
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQIndex] = optIndex;
+            loadQuestion(currentQIndex);
+        }
+
+        function markSkipped() { nextQuestion(); }
+        function nextQuestion() { if (currentQIndex < TOTAL_Q - 1) loadQuestion(currentQIndex + 1); else submitTest(); }
+        function prevQuestion() { if (currentQIndex > 0) loadQuestion(currentQIndex - 1); }
+
+        function initPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < TOTAL_Q; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'q-grid-btn';
+                btn.id = `pal-btn-${i}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => { loadQuestion(i); togglePalette(); };
+                grid.appendChild(btn);
+            }
+        }
+
+        function updatePaletteUI() {
+            for (let i = 0; i < TOTAL_Q; i++) {
+                const btn = document.getElementById(`pal-btn-${i}`);
+                if (!btn) continue;
+                btn.className = 'q-grid-btn';
+                if (i === currentQIndex) btn.classList.add('status-current');
+                else if (userAnswers[i] !== null) btn.classList.add('status-answered');
+            }
+        }
+
+        function togglePalette() {
+            const modal = document.getElementById('palette-modal');
+            const overlay = document.getElementById('overlay');
+            if (modal.classList.contains('open')) {
+                modal.classList.remove('open');
+                overlay.style.display = 'none';
+            } else {
+                updatePaletteUI();
+                modal.classList.add('open');
+                overlay.style.display = 'block';
+            }
+        }
+
+        function retakeTest() {
+            userAnswers = new Array(TOTAL_Q).fill(null);
+            totalSeconds = TIME_MINUTES * 60;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('home-screen').classList.remove('hidden');
+        }
+
+        function submitTest() {
+            if (totalSeconds > 0 && !confirm("क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?")) return;
+
+            clearInterval(timerInterval);
+            document.title = "SACHIN SHARMA - UPSC CSAT 2016 - SACHIN SHARMA";
+
+            document.getElementById('test-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('palette-modal').classList.remove('open');
+            document.getElementById('overlay').style.display = 'none';
+
+            let correct = 0, wrong = 0, skipped = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let printHTML = `
+                <div class="print-header-box">
+                    <h2>UPSC CIVIL SERVICES (PRELIMINARY) EXAMINATION 2016</h2>
+                    <h3>GENERAL STUDIES PAPER - II (CSAT · BOOKLET SERIES A)</h3>
+                    <p>अभ्यर्थी का नाम: ${studentName} | अंकन योजना: +2.50, -0.83 (1/3 Negative)</p>
+                    <div class="print-score-row">
+                        <div>कुल अंक: <span style="color: #000;" id="p-score"></span> / ${(TOTAL_Q * MARKS_PER_CORRECT).toFixed(2)}</div>
+                        <div>सही: <span style="color: #10b981;" id="p-correct"></span></div>
+                        <div>गलत: <span style="color: #ef4444;" id="p-wrong"></span></div>
+                        <div>छूटे: <span style="color: #64748b;" id="p-skipped"></span></div>
+                    </div>
+                </div>
+            `;
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                let statusColor = '', statusText = '', printStatusColor = '';
+
+                if (uAns === null) {
+                    skipped++; statusColor = 'var(--skipped)'; statusText = 'अनुत्तरित (SKIPPED)'; printStatusColor = '#64748b';
+                } else if (uAns === q.correctAnswer) {
+                    correct++; statusColor = 'var(--correct)'; statusText = 'सही (CORRECT)'; printStatusColor = '#10b981';
+                } else {
+                    wrong++; statusColor = 'var(--wrong)'; statusText = 'गलत (INCORRECT)'; printStatusColor = '#ef4444';
+                }
+
+                const uAnsText = uAns !== null ? `(${letters[uAns]}) ${q.options[uAns]}` : "कोई नहीं (Unattempted)";
+                const cAnsText = `(${letters[q.correctAnswer]}) ${q.options[q.correctAnswer]}`;
+
+                reviewContainer.innerHTML += `
+                    <div class="review-box">
+                        <div class="q-header-row" style="margin-bottom:6px;">
+                           <span style="font-size:13px; color:var(--primary); font-weight:bold;">Q${idx + 1}.</span>
+                           <span class="q-topic-tag">${q.topic}</span>
+                        </div>
+                        <div class="review-q">${q.text}</div>
+                        <div class="ans-row"><div class="ans-lbl">आपका उत्तर:</div> <div class="ans-val" style="color:${statusColor}">${uAnsText}</div></div>
+                        <div class="ans-row"><div class="ans-lbl">सही उत्तर:</div> <div class="ans-val" style="color:var(--correct)">${cAnsText}</div></div>
+                        <div style="color:${statusColor}; font-size:11px; font-weight:bold; margin-top:2px;">${statusText}</div>
+                        <div class="solution-box"><div class="solution-title">💡 विस्तृत समाधान:</div>${q.solution}</div>
+                    </div>
+                `;
+
+                let optionsHTML = '';
+                (q.options || []).forEach((opt, i) => { optionsHTML += `<div>(${letters[i]}) ${opt}</div>`; });
+                printHTML += `
+                    <div class="print-q-box">
+                        <div class="print-q-head"><span>Q${idx + 1}.</span><span class="print-q-topic">${q.topic}</span></div>
+                        <div class="print-q-text">${q.text}</div>
+                        <div class="print-options-grid">${optionsHTML}</div>
+                        <div class="print-ans-row"><strong>आपका उत्तर:</strong> <span style="color:${printStatusColor}">${uAnsText}</span></div>
+                        <div class="print-ans-row"><strong>आधिकारिक उत्तर:</strong> <span style="color:#10b981">${cAnsText}</span></div>
+                        <div class="print-sol-box"><div><strong>व्याख्या:</strong></div>${q.solution}</div>
+
+                        <div class="page-footer-credit">
+                            <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+                            <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            printHTML += `
+                <div class="final-telegram-banner">
+                    <h1>TELEGRAM ID @Avigat1210</h1>
+                    <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Official Test Solutions & Study Materials</p>
+                    <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+                </div>
+            `;
+
+            document.getElementById('print-content').innerHTML = printHTML;
+
+            let marks = (correct * MARKS_PER_CORRECT) - (wrong * NEGATIVE_MARK);
+            if (marks < 0) marks = 0;
+
+            let timeTakenSec = (TIME_MINUTES * 60) - totalSeconds;
+            let m = Math.floor(timeTakenSec / 60);
+            let s = timeTakenSec % 60;
+            let avgTime = Math.round(timeTakenSec / TOTAL_Q);
+            let accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+            document.getElementById('final-score').innerHTML = marks.toFixed(2) + '<span style="font-size: 16px; color: var(--text-muted);"> / ' + (TOTAL_Q * MARKS_PER_CORRECT).toFixed(2) + '</span>';
+
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-skipped').innerText = skipped;
+            document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('stat-time').innerText = `${m}m ${s}s`;
+            document.getElementById('stat-avg-time').innerText = `${avgTime}s`;
+
+            document.getElementById('p-score').innerText = marks.toFixed(2);
+            document.getElementById('p-correct').innerText = correct;
+            document.getElementById('p-wrong').innerText = wrong;
+            document.getElementById('p-skipped').innerText = skipped;
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
