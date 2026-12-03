@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UPSC CSE Prelims 2018 - CSAT Paper 2 (Series A) | SACHIN SHARMA</title>
+    <style>
+        :root {
+            --home-bg-top: #0f172a;
+            --home-bg-bot: #020617;
+            --home-card: #1e293b;
+            --home-box: #334155;
+            --home-text-accent: #f59e0b;
+            --home-btn: #f59e0b;
+            --bg-dark: #0b0f19;
+            --card-dark: #151b2b;
+            --primary: #f59e0b;
+            --secondary: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --option-bg: #0b0f19;
+            --correct: #10b981;
+            --wrong: #ef4444;
+            --skipped: #3b82f6;
+            --current: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-dark); color: var(--text-main); display: flex; justify-content: center; height: 100vh; height: 100dvh; overflow: hidden; }
+
+        .app-container { width: 100%; max-width: 540px; background-color: var(--bg-dark); display: flex; flex-direction: column; position: relative; height: 100%; border: none; }
+        .hidden { display: none !important; }
+        #print-container { display: none; }
+
+        #home-screen { background: linear-gradient(180deg, var(--home-bg-top) 0%, var(--home-bg-bot) 100%); padding: 18px; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; height: 100%; overflow-y: auto; }
+
+        .portal-back-row { width: 100%; display: flex; justify-content: flex-start; margin-bottom: 10px; }
+        .portal-back-btn { background: rgba(255,255,255,0.08); color: #fef3c7; border: 1px solid rgba(245,158,11,0.55); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+
+        .brand-header { text-align: center; margin-bottom: 12px; width: 100%; }
+        .brand-header h1 { color: var(--home-text-accent); font-size: 21px; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(245, 158, 11, 0.4); }
+        .brand-header p { color: #e2e8f0; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; }
+
+        .test-info-card { background: var(--home-card); padding: 16px; border-radius: 16px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(245, 158, 11, 0.25); }
+        .test-title { font-size: 15.5px; font-weight: bold; text-align: center; margin-bottom: 4px; color: white; }
+        .test-subtitle { font-size: 11.5px; color: #cbd5e1; text-align: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.25); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .info-box { background: var(--home-box); padding: 8px 6px; border-radius: 8px; text-align: center; border: 1px solid rgba(255,255,255,0.05); }
+        .info-val { font-size: 16px; font-weight: 800; color: var(--home-text-accent); margin-bottom: 2px; }
+        .info-lbl { font-size: 9.5px; color: white; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+
+        .quick-rules { background: #0b0f19; border: 1px dashed rgba(245, 158, 11, 0.55); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+        .quick-rules b { color: var(--home-text-accent); }
+
+        .name-input-container { margin-bottom: 12px; }
+        .name-input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--home-text-accent); background: #0b0f19; color: white; font-size: 14px; font-weight: bold; text-align: center; outline: none; }
+        .name-input::placeholder { color: #94a3b8; font-weight: normal; }
+
+        .start-btn { width: 100%; padding: 13px; border-radius: 10px; background: var(--home-btn); color: #0f172a; font-size: 15px; font-weight: bold; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        .start-btn:active { transform: scale(0.97); }
+
+        .topic-btn { width: 100%; padding: 10px; border-radius: 8px; background: transparent; color: var(--home-text-accent); font-size: 12.5px; font-weight: 800; border: 1.5px solid var(--home-text-accent); cursor: pointer; margin-top: 9px; }
+
+        .channel-links-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; width: 100%; }
+        .social-link-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 8px; font-size: 12px; font-weight: bold; text-decoration: none; text-transform: uppercase; }
+        .telegram-btn { background: #0088cc; color: white; }
+
+        .topic-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 200; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .topic-modal-overlay.show { opacity: 1; pointer-events: auto; }
+        .topic-modal-content { background: var(--card-dark); padding: 18px; border-radius: 14px; width: 90%; max-width: 400px; text-align: center; border: 1px solid var(--primary); }
+        .topic-modal-title { color: var(--primary); font-size: 16px; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .topic-list { text-align: left; background: var(--bg-dark); padding: 12px; border-radius: 8px; margin-bottom: 12px; border: 1px dashed var(--primary); font-size: 12px; line-height: 1.55; color: #cbd5e1; }
+        .close-topic-btn { background: var(--primary); color: #0f172a; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%; }
+
+        #test-screen { display: flex; flex-direction: column; height: 100%; background: var(--bg-dark); }
+        .test-header { flex-shrink: 0; background: var(--card-dark); border-bottom: 1px solid var(--border-color); padding: 10px 14px; }
+        .header-row { display: flex; justify-content: space-between; align-items: flex-start; }
+        .head-left h2 { font-size: 12.5px; color: var(--primary); font-weight: 800; margin-bottom: 2px; text-transform: uppercase; }
+        .head-left p { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+        .head-right { text-align: right; }
+        .head-right p { font-size: 11px; color: var(--text-main); font-weight: bold; margin-bottom: 2px; }
+        .timer-box { font-size: 12.5px; font-weight: bold; color: #0b0f19; background: var(--primary); padding: 2px 7px; border-radius: 4px; display: inline-block; }
+
+        .progress-bar-container { height: 3px; background: var(--border-color); width: 100%; }
+        .progress-bar { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s ease; }
+        .sub-header { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11.5px; font-weight: 600; background: var(--bg-dark); color: var(--text-muted); border-bottom: 1px solid var(--border-color); }
+
+        .question-area { flex: 1; padding: 12px 14px; overflow-y: auto; background: var(--bg-dark); }
+        .q-card { background: var(--card-dark); padding: 14px 12px; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 10px; }
+        .q-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap; }
+        .q-tag { background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+        .q-topic-tag { background: var(--primary); color: #000; padding: 3px 8px; border-radius: 12px; font-size: 10.5px; font-weight: 800; }
+
+        .q-text { font-size: 13.8px; line-height: 1.6; font-weight: 600; margin-bottom: 12px; color: #fff; white-space: pre-line; }
+        .q-visual-box {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+            overflow-x: auto;
+        }
+        .q-visual-box img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 4px auto;
+            border-radius: 4px;
+            filter: contrast(1.08);
+        }
+        .q-visual-box svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 2px auto;
+        }
+        .vis-cap {
+            font-size: 11px;
+            font-weight: 800;
+            color: #b45309;
+            margin: 6px 0 3px;
+            text-align: center;
+        }
+        .q-tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            color: #0f172a;
+            font-weight: 700;
+            margin: 2px auto;
+        }
+        .q-tbl th, .q-tbl td {
+            border: 1px solid #334155;
+            padding: 4px 6px;
+            text-align: center;
+        }
+        .q-tbl th {
+            background: #fef3c7;
+            color: #0f172a;
+            font-weight: 900;
+        }
+
+        .options-list { display: flex; flex-direction: column; gap: 8px; }
+        .option { display: flex; align-items: center; padding: 10px 12px; background: var(--option-bg); border: 1px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+        .option.selected { border-color: var(--primary); background: rgba(245, 158, 11, 0.12); }
+        .opt-letter { width: 22px; height: 22px; border-radius: 4px; background: var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: bold; margin-right: 10px; color: var(--text-muted); flex-shrink: 0; }
+        .option.selected .opt-letter { background: var(--primary); color: #000; border: none; }
+        .opt-text { font-size: 13px; line-height: 1.4; color: #f1f5f9; font-weight: 600; }
+
+        .bottom-actions-container { flex-shrink: 0; background: var(--card-dark); padding: 8px 12px; border-top: 1px solid var(--border-color); }
+        .nav-buttons-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+        .nav-btn { flex: 1; height: 36px; border-radius: 6px; font-size: 12px; font-weight: 700; border: none; background: var(--bg-dark); color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .nav-btn.icon-btn { flex: 0.35; font-size: 15px; }
+
+        .big-green-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 100%; height: 38px; background: #10b981; color: white;
+            border-radius: 6px; font-weight: bold; font-size: 13.5px; border: none;
+            cursor: pointer; text-transform: uppercase;
+        }
+
+        .palette-modal { position: absolute; bottom: 0; left: 0; width: 100%; max-height: 75vh; background: var(--card-dark); border-top-left-radius: 18px; border-top-right-radius: 18px; padding: 16px; transform: translateY(100%); transition: transform 0.3s ease; z-index: 100; display: flex; flex-direction: column; border-top: 1px solid var(--primary); }
+        .palette-modal.open { transform: translateY(0); }
+        .palette-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .palette-header h3 { font-size: 15px; color: #fff; }
+        .close-palette { background: transparent; border: none; color: var(--text-muted); font-size: 18px; cursor: pointer; }
+        .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; overflow-y: auto; padding-bottom: 10px; flex: 1; }
+        .q-grid-btn { width: 100%; aspect-ratio: 1; border-radius: 6px; border: none; background: var(--bg-dark); color: var(--text-main); font-weight: bold; font-size: 12px; cursor: pointer; }
+        .status-answered { background: var(--correct) !important; color: white !important; }
+        .status-current { background: var(--current) !important; color: #000 !important; }
+
+        #result-screen { background: var(--bg-dark); color: var(--text-main); height: 100%; overflow-y: auto; padding: 16px 14px; flex: 1; }
+        .res-header { text-align: center; margin-bottom: 12px; }
+        .res-header h2 { font-size: 18px; color: var(--primary); margin-bottom: 2px; }
+        .res-header p { font-size: 11.5px; color: var(--text-muted); }
+
+        .score-card-compact { background: var(--card-dark); border: 1px solid var(--primary); padding: 14px; border-radius: 10px; text-align: center; margin-bottom: 12px; }
+        .score-card-compact h1 { font-size: 34px; color: #fff; margin-bottom: 2px; }
+        .score-card-compact p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+
+        .res-grid-compact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+        .res-box-compact { background: var(--card-dark); padding: 8px 4px; border-radius: 6px; text-align: center; border: 1px solid var(--border-color); }
+        .res-box-compact .val { font-size: 15px; font-weight: 900; margin-bottom: 1px; color: #fff; }
+        .res-box-compact .lbl { font-size: 9.5px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+
+        .btn-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+        .r-btn-small { flex: 1; min-width: 120px; padding: 10px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; border: none; text-align: center; }
+        .r-btn-small.primary { background: var(--card-dark); color: #fff; border: 1px solid var(--border-color); }
+        .r-btn-small.print-btn { background: var(--secondary); color: #fff; }
+        .r-btn-small.retake-btn { background: #d97706; color: white; }
+
+        .review-box { background: var(--card-dark); padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border-color); }
+        .review-q { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #fff; line-height: 1.5; white-space: pre-line; }
+        .ans-row { display: flex; gap: 6px; font-size: 12px; margin-bottom: 3px; }
+        .ans-lbl { color: var(--text-muted); width: 80px; flex-shrink: 0; font-weight: bold; }
+        .ans-val { font-weight: 600; }
+        .solution-box { background: rgba(245, 158, 11, 0.05); border-left: 3px solid var(--primary); border-radius: 4px; padding: 8px; margin-top: 10px; font-size: 12px; color: #e2e8f0; line-height: 1.5; }
+        .solution-title { font-weight: bold; margin-bottom: 3px; color: var(--primary); font-size: 10.5px; text-transform: uppercase; }
+
+        .copyright-tag { text-align: center; font-size: 10.5px; color: var(--text-muted); padding: 14px 0; border-top: 1px solid var(--border-color); margin-top: 16px; font-weight: 600; }
+
+        /* PRINT STYLING & CLEAN WATERMARKS */
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 12mm 18mm 12mm; }
+            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0; padding: 0; font-family: Arial, sans-serif !important; height: auto !important; overflow: visible !important; display: block !important; }
+            .app-container { display: none !important; }
+            #print-container { display: block !important; width: 100%; max-width: 950px; margin: 0 auto; position: relative; }
+
+            .watermark-print {
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+                font-size: 72px; font-weight: 900; color: #dc2626 !important; opacity: 0.16 !important;
+                z-index: 9999 !important; white-space: nowrap; pointer-events: none;
+            }
+
+            .print-header-box { border: 2px solid #000; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; text-align: center; background: #f8fafc !important; }
+            .print-header-box h2 { font-size: 19px; color: #000; margin-bottom: 3px; text-transform: uppercase; font-weight: 900; }
+            .print-header-box h3 { font-size: 14px; color: #333; margin-bottom: 6px; }
+            .print-header-box p { font-size: 11px; color: #555; margin-bottom: 8px; font-weight: bold; }
+            .print-score-row { display: flex; justify-content: space-around; border-top: 1px dashed #000; padding-top: 6px; font-size: 12px; font-weight: bold; }
+
+            .print-q-box { margin-bottom: 14px !important; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; page-break-inside: avoid !important; }
+            .print-q-head { display: flex; justify-content: space-between; margin-bottom: 4px; font-weight: bold; }
+            .print-q-topic { background: #f59e0b !important; color: #000 !important; padding: 2px 6px; font-size: 9.5px; border: 1px solid #000 !important; border-radius: 10px; font-weight: 800 !important; }
+            .print-q-text { font-size: 12px; margin-bottom: 5px; font-weight: 700; color: #000 !important; white-space: pre-line; }
+            .q-visual-box { border: 1px solid #64748b !important; padding: 6px !important; margin: 6px 0 !important; page-break-inside: avoid !important; }
+            .q-visual-box img { max-height: 260px !important; width: auto !important; max-width: 100% !important; }
+            .q-visual-box svg { max-height: 240px !important; }
+            .print-options-grid { display: grid; grid-template-columns: 1fr; gap: 2px; margin-bottom: 5px; font-size: 11.5px; padding-left: 6px; }
+            .print-ans-row { font-size: 11px; margin-bottom: 2px; }
+            .print-sol-box { background: #f8fafc !important; border-left: 3px solid #f59e0b !important; padding: 6px !important; margin-top: 5px; font-size: 11px; color: #1e293b !important; }
+
+            .page-footer-credit {
+                display: flex; justify-content: space-between; align-items: center;
+                border-top: 1px solid #ef4444; padding-top: 4px; margin-top: 10px;
+                font-size: 10px; font-weight: bold;
+            }
+            .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+            .page-footer-credit .pink-tag { color: #db2777; }
+            .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+            .final-telegram-banner {
+                margin-top: 25px; padding: 18px; border: 3px solid #dc2626;
+                border-radius: 8px; text-align: center; background: #fff5f5 !important;
+                page-break-inside: avoid !important;
+            }
+            .final-telegram-banner h1 { font-size: 26px; font-weight: 900; color: #dc2626; margin-bottom: 6px; text-transform: uppercase; }
+            .final-telegram-banner a {
+                display: inline-block; font-size: 20px; font-weight: 900; color: #ffffff !important;
+                background: #dc2626 !important; padding: 8px 18px; border-radius: 6px;
+                text-decoration: none; margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="print-container">
+        <div class="watermark-print">SACHIN SHARMA</div>
+        <div id="print-content"></div>
+    </div>
+
+    <div class="app-container" id="main-app">
+
+        <div id="home-screen">
+            <div class="portal-back-row">
+                <a href="../index.html" class="portal-back-btn">← वापस पोर्टल पर जाएं</a>
+            </div>
+
+            <div class="brand-header">
+                <h1>UPSC CSE PRELIMS 2018</h1>
+                <p>GENERAL STUDIES PAPER - II (CSAT)</p>
+            </div>
+
+            <div class="test-info-card">
+                <div class="test-title">Booklet Series A (T.B.C.: CYRF-S-TXLD)</div>
+                <div class="test-subtitle">आधिकारिक उत्तर कुंजी, स्पष्ट चित्र/ग्राफ़ एवं विस्तृत समाधान</div>
+
+                <div class="grid-2">
+                    <div class="info-box"><div class="info-val" id="home-q-count">80</div><div class="info-lbl">Questions</div></div>
+                    <div class="info-box"><div class="info-val" id="home-time-count">120 Min</div><div class="info-lbl">Duration</div></div>
+                    <div class="info-box"><div class="info-val" style="color: var(--correct);">+2.50</div><div class="info-lbl">Marks/Qn</div></div>
+                    <div class="info-box"><div class="info-val" style="color: var(--wrong);">-0.83</div><div class="info-lbl">Negative</div></div>
+                </div>
+
+                <div class="quick-rules">
+                    <b>📌 मुख्य अनुदेश:</b> कुल 80 प्रश्न (पूर्णांक 200) | समय 2 घंटे | प्रत्येक सही उत्तर पर <b>+2.50</b> अंक, प्रत्येक गलत उत्तर पर <b>-0.83</b> (एक-तिहाई दंड) | क्वालीफाइंग: <b>33% (66.67 अंक)</b> | अनुत्तरित प्रश्न पर कोई दंड नहीं।
+                </div>
+
+                <div class="name-input-container">
+                    <input type="text" id="candidate-name" class="name-input" placeholder="यहाँ अपना नाम लिखें..." autocomplete="off">
+                </div>
+
+                <button class="start-btn" id="start-btn" onclick="startTest()">▶|| परीक्षा शुरू करें (Start Test)</button>
+                <button class="topic-btn" onclick="toggleTopicModal()">📋 विस्तृत परीक्षा निर्देश एवं नियम देखें</button>
+
+                <div class="channel-links-box">
+                    <a href="https://t.me/Avigat1210" target="_blank" class="social-link-btn telegram-btn">
+                        ✈️ Telegram: @Avigat1210
+                    </a>
+                </div>
+            </div>
+            <div class="copyright-tag">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+        </div>
+
+        <div class="topic-modal-overlay" id="topic-modal-overlay" onclick="closeTopicModal(event)">
+            <div class="topic-modal-content" onclick="event.stopPropagation()">
+                <div class="topic-modal-title">📖 CSAT परीक्षा निर्देश एवं अंकन योजना</div>
+                <div class="topic-list">
+                    <div>1. इस प्रश्न-पत्र (सामान्य अध्ययन प्रश्न-पत्र II — CSAT) में कुल 80 वस्तुनिष्ठ प्रश्न हैं।</div>
+                    <div>2. कुल समय अवधि 2 घंटे (120 मिनट) तथा पूर्णांक 200 है।</div>
+                    <div>3. प्रत्येक सही उत्तर के लिए +2.50 अंक मिलेंगे।</div>
+                    <div>4. प्रत्येक गलत उत्तर के लिए एक-तिहाई (-0.833) अंक दंड के रूप में काटा जाएगा।</div>
+                    <div>5. परिच्छेद आधारित प्रश्नों के उत्तर केवल दिए गए परिच्छेद पर ही आधारित होने चाहिए।</div>
+                    <div>6. परीक्षा क्वालीफाई करने के लिए न्यूनतम 33% (66.67 अंक) आवश्यक हैं।</div>
+                </div>
+                <button class="close-topic-btn" onclick="toggleTopicModal()">✕ बंद करें</button>
+            </div>
+        </div>
+
+        <div id="test-screen" class="hidden">
+            <div class="test-header">
+                <div class="header-row">
+                    <div class="head-left">
+                        <h2>UPSC CSAT 2018 (SERIES A)</h2>
+                        <p>+2.50 / -0.83 Neg</p>
+                    </div>
+                    <div class="head-right">
+                        <p id="display-name-header">NAME</p>
+                        <div class="timer-box" id="timer-display">120:00</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar-container"><div class="progress-bar" id="progress-bar"></div></div>
+            <div class="sub-header">
+                <span id="q-counter">प्रश्न 1 / 80</span>
+                <span id="answered-counter">उत्तर दिए: 0</span>
+            </div>
+
+            <div class="question-area">
+                <div class="q-card">
+                    <div class="q-header-row">
+                        <div class="q-tag" id="q-num-display">Q. 1 / 80</div>
+                        <div class="q-topic-tag" id="q-topic-display">UPSC CSAT Paper 2</div>
+                    </div>
+                    <div class="q-text" id="q-text">लोड हो रहा है...</div>
+                    <div id="q-visual-wrap"></div>
+                    <div class="options-list" id="options-container"></div>
+                </div>
+            </div>
+
+            <div class="bottom-actions-container">
+                <div class="nav-buttons-row">
+                    <button class="nav-btn" onclick="prevQuestion()">◀ पिछला</button>
+                    <button class="nav-btn" onclick="markSkipped()">छोड़ें</button>
+                    <button class="nav-btn icon-btn" onclick="togglePalette()">▦</button>
+                    <button class="nav-btn" id="next-btn" onclick="nextQuestion()" style="background: var(--primary); color: #000;">अगला ▶</button>
+                </div>
+                <button class="big-green-btn" onclick="submitTest()">✅ परीक्षा सबमिट करें</button>
+            </div>
+        </div>
+
+        <div class="overlay" id="overlay" onclick="togglePalette()" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:none; z-index:50;"></div>
+        <div class="palette-modal" id="palette-modal">
+            <div class="palette-header">
+                <h3>Question Palette</h3>
+                <button class="close-palette" onclick="togglePalette()">✕</button>
+            </div>
+            <div class="q-grid" id="palette-grid"></div>
+            <div class="palette-footer" style="margin-top:10px;">
+                <button class="big-green-btn" onclick="submitTest()">✅ परिणाम देखें</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden">
+            <div class="res-header">
+                <h2>EXAM RESULT SUMMARY</h2>
+                <p><span id="res-display-name"></span> | UPSC CSAT 2018 (SERIES A)</p>
+            </div>
+
+            <div class="score-card-compact">
+                <h1 id="final-score">0.00</h1>
+                <p>कुल प्राप्तांक (Total Marks — Qualifying: 66.67)</p>
+            </div>
+
+            <div class="res-grid-compact">
+                <div class="res-box-compact"><div class="val" id="stat-correct" style="color: var(--correct);">0</div><div class="lbl">सही</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-wrong" style="color: var(--wrong);">0</div><div class="lbl">गलत</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-skipped" style="color: var(--skipped);">0</div><div class="lbl">छूटे</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-accuracy" style="color: var(--primary);">0%</div><div class="lbl">सटीकता</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-time" style="color: var(--primary);">0m 0s</div><div class="lbl">समय</div></div>
+                <div class="res-box-compact"><div class="val" id="stat-avg-time" style="color: var(--primary);">0s</div><div class="lbl">औसत/प्रश्न</div></div>
+            </div>
+
+            <div class="btn-row">
+                <button class="r-btn-small print-btn" onclick="window.print()">🖨️ Print PDF Result</button>
+                <button class="r-btn-small retake-btn" onclick="retakeTest()">🔄 पुनः टेस्ट दें</button>
+                <button class="r-btn-small primary" onclick="document.getElementById('result-screen').scrollTo({top: document.getElementById('review-container').offsetTop - 20, behavior: 'smooth'})">🔍 समीक्षा देखें</button>
+            </div>
+
+            <div class="channel-links-box" style="margin-bottom: 16px;">
+                <a href="https://t.me/Avigat1210" target="_blank" class="social-link-btn telegram-btn">
+                    ✈️ Telegram @Avigat1210 से जुड़ें
+                </a>
+            </div>
+
+            <h3 style="font-size: 13.5px; margin-top: 14px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; color: var(--primary);">📝 आधिकारिक उत्तर कुंजी एवं समाधान</h3>
+            <div id="review-container"></div>
+
+            <div class="copyright-tag">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+        </div>
+
+    </div>
+
+    <script>
+        // साझा SVG ग्राफ़ व चित्र (Shared Visuals for Multi-Question Sets)
+        const SVG_STEEL_IMPORT = `
+            <div class="q-visual-box">
+                <div class="vis-cap">छः माह की अवधि में तीन प्रकार के स्टील का आयात (हज़ार टन में)</div>
+                <svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="48" y1="15" x2="48" y2="178" stroke="#0f172a" stroke-width="1.5"/>
+                    <line x1="48" y1="178" x2="445" y2="178" stroke="#0f172a" stroke-width="1.5"/>
+                    <text x="14" y="100" transform="rotate(-90 14 100)" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">हज़ार टन आयातित</text>
+                    <g font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="end">
+                        <text x="43" y="181">20</text><text x="43" y="168">22</text><text x="43" y="155">24</text><text x="43" y="142">26</text>
+                        <text x="43" y="129">28</text><text x="43" y="116">30</text><text x="43" y="103">32</text><text x="43" y="90">34</text>
+                        <text x="43" y="77">36</text><text x="43" y="64">38</text><text x="43" y="51">40</text><text x="43" y="38">42</text><text x="43" y="25">44</text>
+                    </g>
+                    <g stroke="#cbd5e1" stroke-width="0.7" stroke-dasharray="2,2">
+                        <line x1="48" y1="113" x2="445" y2="113"/><line x1="48" y1="100" x2="445" y2="100"/>
+                        <line x1="48" y1="87" x2="445" y2="87"/><line x1="48" y1="74" x2="445" y2="74"/>
+                        <line x1="48" y1="61" x2="445" y2="61"/><line x1="48" y1="48" x2="445" y2="48"/>
+                    </g>
+                    <!-- जनवरी: 30, 40, 32 -->
+                    <rect x="60" y="113" width="14" height="65" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="74" y="48" width="14" height="130" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="88" y="100" width="14" height="78" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="81" y="193" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">जनवरी</text>
+                    <!-- फरवरी: 31, 37, 34 -->
+                    <rect x="124" y="106.5" width="14" height="71.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="138" y="67.5" width="14" height="110.5" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="152" y="87" width="14" height="91" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="145" y="193" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">फरवरी</text>
+                    <!-- मार्च: 33, 36, 32 -->
+                    <rect x="188" y="93.5" width="14" height="84.5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="202" y="74" width="14" height="104" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="216" y="100" width="14" height="78" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="209" y="193" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">मार्च</text>
+                    <!-- अप्रैल: 34, 36, 31 -->
+                    <rect x="252" y="87" width="14" height="91" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="266" y="74" width="14" height="104" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="280" y="106.5" width="14" height="71.5" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="273" y="193" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">अप्रैल</text>
+                    <!-- मई: 36, 34, 32 -->
+                    <rect x="316" y="74" width="14" height="104" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="330" y="87" width="14" height="91" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="344" y="100" width="14" height="78" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="337" y="193" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">मई</text>
+                    <!-- जून: 38, 34, 32 -->
+                    <rect x="380" y="61" width="14" height="117" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="394" y="87" width="14" height="91" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <rect x="408" y="100" width="14" height="78" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="401" y="193" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">जून</text>
+                    <!-- Legend -->
+                    <rect x="58" y="205" width="12" height="10" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="75" y="214" font-size="10.5" font-weight="bold" fill="#0f172a">कुंडली / Coil ($320)</text>
+                    <rect x="195" y="205" width="12" height="10" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="212" y="214" font-size="10.5" font-weight="bold" fill="#0f172a">चादर / Sheet ($256)</text>
+                    <rect x="330" y="205" width="12" height="10" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                    <text x="347" y="214" font-size="10.5" font-weight="bold" fill="#0f172a">कतरन / Scrap ($175)</text>
+                </svg>
+            </div>
+        `;
+
+        const IMG_DICE_Q14 = `
+            <div class="q-visual-box">
+                <div class="vis-cap">ठोस (पासे) की चार घूर्णित स्थितियाँ (I), (II), (III) और (IV)</div>
+                <img src="https://files.catbox.moe/pi03jo.png" alt="UPSC CSAT 2018 Q14-16 Dice Positions">
+            </div>
+        `;
+
+        // UPSC PRELIMS CSAT 2018 (SERIES A) QUESTIONS DATA (PART 1: Q.1 TO Q.40)
+        const questions = [
+            {
+                topic: "आकृति गणना (Counting Figures)",
+                text: "1. नीचे दिए गए त्रिविमीय चित्र पर विचार कीजिए :\nउपर्युक्त चित्र में कितने त्रिभुज हैं?",
+                visual: `<div class="q-visual-box"><img src="https://files.catbox.moe/wa3vq9.png" alt="UPSC CSAT 2018 Q1 3D Figure"></div>`,
+                options: ["18", "20", "22", "24"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 20</b>। यह त्रिविमीय आकृति एक नियमित विंशफलक (Regular Icosahedron) है। इसके ऊपरी पिरामिड में 5 त्रिभुज, निचले पिरामिड में 5 त्रिभुज और मध्य पट्टी में 10 त्रिभुज होते हैं। कुल = 5 + 5 + 10 = <b>20 त्रिभुज</b>।"
+            },
+            {
+                topic: "अंक पहेली (Cryptarithmetic)",
+                text: "2. नीचे दिए गए योग पर विचार कीजिए :\n● + 1● + 2● + ●3 + ●1 = 21●\nउपर्युक्त योग में ● किसके लिए है?",
+                options: ["4", "5", "6", "8"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 8</b>। माना ● = x। समीकरण: x + (10 + x) + (20 + x) + (10x + 3) + (10x + 1) = 210 + x ⇒ 34 + 23x = 210 + x ⇒ 22x = 176 ⇒ x = <b>8</b>। (जाँच: 8 + 18 + 28 + 83 + 81 = 218)।"
+            },
+            {
+                topic: "संख्या प्रतिरूप (Number Pattern)",
+                text: "3. संख्याओं के निम्नलिखित प्रतिरूप पर विचार कीजिए :\nउपर्युक्त प्रतिरूप में ? के स्थान पर कौन-सी संख्या आएगी?",
+                visual: `
+                    <div class="q-visual-box">
+                        <table class="q-tbl">
+                            <tr><td>8</td><td>10</td><td>15</td><td>13</td></tr>
+                            <tr><td>6</td><td>5</td><td>7</td><td>4</td></tr>
+                            <tr><td>4</td><td>6</td><td>8</td><td>8</td></tr>
+                            <tr><td>6</td><td>11</td><td>16</td><td style="color:#dc2626;font-weight:900;">?</td></tr>
+                        </table>
+                    </div>
+                `,
+                options: ["17", "19", "21", "23"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 17</b>। प्रत्येक स्तंभ में नियम: (पहली संख्या − दूसरी संख्या) + तीसरी संख्या = चौथी संख्या। स्तंभ 1: (8−6)+4=6; स्तंभ 2: (10−5)+6=11; स्तंभ 3: (15−7)+8=16; स्तंभ 4: (13−4)+8 = <b>17</b>।"
+            },
+            {
+                topic: "ज्यामिति (Geometry)",
+                text: "4. एक अष्टभुज के शीर्षों को जोड़कर कितने विकर्ण खींचे जा सकते हैं?",
+                options: ["20", "24", "28", "64"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 20</b>। n भुजाओं वाले बहुभुज में विकर्णों की संख्या = n(n − 3)/2। अष्टभुज (n = 8) के लिए = 8 × (8 − 3)/2 = 8 × 5 / 2 = <b>20</b>।"
+            },
+            {
+                topic: "आलेख व गति (Velocity-Time Graph)",
+                text: "5. नीचे दिए गए चित्र में A और B दो वाहनों के वेग के आलेख (ग्राफ) दिए गए हैं। सरलरेखा OKP किसी भी क्षण में वाहन A के वेग को दर्शाती है, जबकि क्षैतिज सरलरेखा CKD किसी भी क्षण में वाहन B के वेग को दर्शाती है। चित्र में, D वह बिन्दु है जहाँ P से क्षैतिज रेखा CKD पर लम्ब इस प्रकार मिलता है कि PD = (1/2) LD।\n\nसमय अंतराल OL में वाहन A और वाहन B द्वारा तय की गई दूरियों के बीच क्या अनुपात है?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="45" y1="158" x2="355" y2="158" stroke="#0f172a" stroke-width="1.8"/>
+                            <polygon points="355,154 363,158 355,162" fill="#0f172a"/>
+                            <line x1="45" y1="158" x2="45" y2="18" stroke="#0f172a" stroke-width="1.8"/>
+                            <polygon points="41,18 45,10 49,18" fill="#0f172a"/>
+                            <text x="195" y="177" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">समय (Time)</text>
+                            <text x="18" y="90" transform="rotate(-90 18 90)" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">वेग (Velocity)</text>
+                            <!-- Vehicle B horizontal line CKD -->
+                            <line x1="45" y1="88" x2="345" y2="88" stroke="#2563eb" stroke-width="2"/>
+                            <!-- Vehicle A line OKP -->
+                            <line x1="45" y1="158" x2="340" y2="25" stroke="#dc2626" stroke-width="2"/>
+                            <!-- Vertical line P-D-L -->
+                            <line x1="300" y1="43" x2="300" y2="88" stroke="#0f172a" stroke-width="1.6"/>
+                            <line x1="300" y1="88" x2="300" y2="158" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4,4"/>
+                            <!-- Labels -->
+                            <text x="34" y="170" font-size="12" font-weight="bold" fill="#0f172a">O</text>
+                            <text x="52" y="82" font-size="12" font-weight="bold" fill="#0f172a">C</text>
+                            <text x="130" y="82" font-size="11.5" font-weight="bold" fill="#2563eb">वाहन B</text>
+                            <text x="198" y="82" font-size="12" font-weight="bold" fill="#0f172a">K</text>
+                            <text x="285" y="82" font-size="12" font-weight="bold" fill="#0f172a">D</text>
+                            <text x="295" y="34" font-size="12" font-weight="bold" fill="#0f172a">P</text>
+                            <text x="297" y="173" font-size="12" font-weight="bold" fill="#0f172a">L</text>
+                            <text x="138" y="132" transform="rotate(-24 138 132)" font-size="11.5" font-weight="bold" fill="#dc2626">वाहन A</text>
+                        </svg>
+                    </div>
+                `,
+                options: ["1 : 2", "2 : 3", "3 : 4", "1 : 1"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 3 : 4</b>। वेग-समय ग्राफ़ का क्षेत्रफल तय दूरी दर्शाता है। दिया है PD = (1/2) LD ⇒ PL = LD + (1/2)LD = (3/2)LD। वाहन A की दूरी = △OLP का क्षेत्रफल = (1/2) × OL × (3/2)LD = (3/4)(OL × LD)। वाहन B की दूरी = आयत OCLD का क्षेत्रफल = OL × LD। अतः अनुपात = <b>3 : 4</b>।"
+            },
+            {
+                topic: "समय, चाल और दूरी (Train)",
+                text: "6. 200 मीटर लम्बी एक ट्रेन 40 कि.मी. प्रति घंटा की दर से चल रही है। रेलवे लाइन के निकट खड़े किसी व्यक्ति को यह ट्रेन कितने सेकंड में पार करेगी?",
+                options: ["12", "15", "16", "18"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 18</b>। चाल = 40 × (5/18) = 100/9 मीटर/सेकंड। समय = दूरी / चाल = 200 ÷ (100/9) = 2 × 9 = <b>18 सेकंड</b>।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1:\nविश्व की जनसंख्या 1900/1990 के आंकड़ों से बढ़कर आज 7.2 अरब के लगभग है और बढ़ रही है। जनसंख्या वृद्धि पर किए गए हाल के आकलनों से यह पूर्वानुमान होता है कि विश्व की जनसंख्या 2050 में 9.6 अरब और 2100 में 10.9 अरब हो जाएगी। यूरोप और उत्तरी अमेरिका के असदृश जहाँ केवल तीन से चार प्रतिशत जनसंख्या ही कृषि में लगी है, भारत की लगभग 47 प्रतिशत जनसंख्या कृषि पर निर्भर है। यदि भारत सेवा क्षेत्र में लगातार प्रगति करता रहे और विनिर्माण क्षेत्र तेजी से बढ़ता रहे, तो भी यह संभावना की जाती है कि 2030 के आस-पास जब भारत चीन से आगे निकल कर विश्व का सबसे अधिक जनसंख्या वाला देश होगा, भारत की लगभग 42 प्रतिशत जनसंख्या प्रधान रूप से कृषि पर निर्भर होगी।\n\n7. उपर्युक्त परिच्छेद से निम्नलिखित में से कौन-सा सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष (इंफेरेंस) निकाला जा सकता है?",
+                options: [
+                    "कृषि क्षेत्र की समृद्धता भारत के लिए क्रांतिक महत्त्व की है।",
+                    "भारतीय अर्थव्यवस्था प्रमुख रूप से इसकी कृषि पर निर्भर करती है।",
+                    "भारत को अपनी तेजी से बढ़ती जनसंख्या को नियंत्रित करने के लिए कठोर उपाय अपनाने चाहिए।",
+                    "भारत के कृषि-समुदायों को अपनी आर्थिक दशाओं में सुधार लाने के लिए अन्य व्यवसायों को अपना लेना चाहिए।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A)</b> चूँकि सेवा व विनिर्माण क्षेत्र के तेज़ विकास के बावजूद 2030 में भी भारत की लगभग 42% जनसंख्या कृषि पर निर्भर रहेगी, अतः कृषि क्षेत्र की समृद्धता भारत के लिए क्रांतिक महत्त्व की है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2:\nखाद्य-जात बीमारियाँ उत्पन्न करने वाले बहुत-से रोगाणुओं के विषय में जानकारी नहीं है। खाद्य संक्रमण खेत से लेकर थाली तक किसी भी चरण में हो सकता है। चूँकि खाद्य विषाक्तीकरण की अनेकों घटनाएँ अप्रतिवेदित रह जाती हैं, वैश्विक खाद्य-जात बीमारियों का सही प्रसार अज्ञात है। अंतर्राष्ट्रीय परिवेक्षण में सुधार के कारण जन जागरूकता में बढ़ोतरी हुई है, तदपि खाद्य उत्पादन में तीव्र वैश्वीकरण से खाद्य को नियंत्रित करना तथा अनुरेखित करना कठिनतर होने के कारण उपभोक्ता की भेद्यता बढ़ गई है। डब्ल्यू.एच.ओ. के एक अधिकारी का कथन है, \"विश्व हमारी प्लेट पर है।\"\n\n8. निम्नलिखित में से कौन-सा उपर्युक्त परिच्छेद का सर्वाधिक तार्किक उपनिगमन (कोरोलरी) है?",
+                options: [
+                    "खाद्य के विकल्प अधिक होने के कारण जोखिम अधिक आते हैं।",
+                    "समस्त खाद्य-जात बीमारियों का उद्गम खाद्य प्रसंस्करण है।",
+                    "हमें केवल स्थानीय उत्पादित खाद्य पर निर्भर रहना चाहिए।",
+                    "खाद्य उत्पादन के वैश्वीकरण में कटौती लानी चाहिए।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A)</b> खाद्य उत्पादन के तीव्र वैश्वीकरण ('विश्व हमारी प्लेट पर है') से विकल्प बढ़ने के साथ ही नियंत्रण व अनुरेखण कठिन हुआ है, जिससे उपभोक्ता के लिए जोखिम व भेद्यता बढ़ गई है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3:\nमैं वैज्ञानिक हूँ, मेरा सौभाग्य है कि मैं इस प्रकार का व्यक्ति हूँ जो विज्ञान के साधनों का उपयोग करके प्रकृति को समझ सकता है। लेकिन यह भी स्पष्ट है कि कुछ महत्त्वपूर्ण प्रश्न सचमुच में ऐसे हैं, जिनका उत्तर वास्तव में विज्ञान नहीं दे सकता, जैसे कि कुछ भी न होने के स्थान पर कुछ क्यों है? हम यहाँ क्यों हैं? उन दायरों में मैंने पाया है कि आस्था इनके उत्तरों के लिए बेहतर मार्ग उपलब्ध कराती है। मैं इसको विषम रूप से कालदोषयुक्त पाता हूँ कि आज की संस्कृति में एक व्यापक धारणा प्रतीत होती है कि वैज्ञानिक और आध्यात्मिक विचार असंगत हैं।\n\n9. उपर्युक्त परिच्छेद से निम्नलिखित में से कौन-सा सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष (इंफेरेंस) निकाला जा सकता है?",
+                options: [
+                    "यह विज्ञान न होकर आस्था है जो अंततः मानव जाति की सभी समस्याओं को सुलझा सकती है।",
+                    "विज्ञान और आस्था आपस में संपूरक हो सकते हैं यदि उनके समुचित दायरों को समझ लिया जाए।",
+                    "कुछ ऐसे अत्यंत मूलभूत प्रश्न हैं जिनका उत्तर विज्ञान अथवा आस्था किसी से नहीं दे सकते हैं।",
+                    "आज की संस्कृति में वैज्ञानिक विचारों को, आध्यात्मिक विचारों की तुलना में अधिक महत्त्व दिया जा रहा है।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> लेखक स्वयं वैज्ञानिक होते हुए भी प्रकृति की समझ के लिए विज्ञान और अस्तित्व के गहरे प्रश्नों के लिए आस्था को उपयोगी मानता है—अर्थात् अपने-अपने दायरों में दोनों एक-दूसरे के संपूरक हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4:\nयद्यपि मैंने बहुत-सी पुरानी परम्पराओं एवं प्रथाओं को त्याग दिया है और मैं उत्सुक हूँ कि भारत स्वतः उन सभी बेड़ियों को उतार फेंके जो उसे बाँधती हैं, रोकती हैं और उसके लोगों को विभाजित करती हैं, और उनमें से अधिसंख्य लोगों का दमन करती हैं तथा शरीर एवं आत्मा के स्वतंत्र विकास को रोकती हैं। यद्यपि मैं ये सब चाहता हूँ फिर भी अपने-आप को अतीत से पूरी तरह काटना नहीं चाहता। मुझे अपनी महान विरासत पर गर्व है जो हमारी रही है और है भी और मैं सचेत हूँ कि मैं भी, हम सभी की तरह, उस अटूट श्रृंखला की कड़ी हूँ जो इतिहास के उषाकाल के भारत के अविस्मरणीय अतीत से संबद्ध है।\n\n10. लेखक चाहता है कि भारत अपने को अतीत के बंधनों से मुक्त करे, क्योंकि :",
+                options: [
+                    "वह भूतकाल के औचित्य को नहीं समझ पा रहा है",
+                    "ऐसा कुछ नहीं है जिस पर गर्व किया जा सके",
+                    "उसकी भारत के इतिहास में रुचि नहीं है",
+                    "वे उसके भौतिक और आध्यात्मिक विकास को रोकते हैं"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> परिच्छेद स्पष्ट कहता है कि वे पुरानी बेड़ियाँ लोगों को विभाजित करती हैं तथा 'शरीर एवं आत्मा के स्वतंत्र विकास (भौतिक और आध्यात्मिक विकास)' को रोकती हैं।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph)",
+                text: "निर्देश (प्रश्न 11 से 13): नीचे दिया गया आलेख किसी वर्ष में छः माह की अवधि के दौरान तीन अलग-अलग प्रकार के स्टील के आयातों को दर्शाता है। कोष्ठक में दिए गए आँकड़े प्रति टन औसत लागत दर्शाते हैं।\n\n11. वर्ष के प्रथम तीन माह में चादर (शीट) स्टील का आयात (हजार टन में मापते हुए), कुंडली (कॉइल) स्टील के आयात से कितना अधिक था?",
+                visual: SVG_STEEL_IMPORT,
+                options: ["11", "15", "19", "23"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 19</b>। प्रथम तीन माह (जनवरी + फरवरी + मार्च) में चादर (Sheet) = 40 + 37 + 36 = 113 हजार टन। कुंडली (Coil) = 30 + 31 + 33 = 94 हजार टन। अंतर = 113 − 94 = <b>19 हजार टन</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph)",
+                text: "निर्देश (उपर्युक्त स्टील आयात आलेख के आधार पर):\n\n12. छः माह की अवधि के दौरान आयात किए गए चादर (शीट) स्टील का सन्निकट कुल मूल्य ($ में, हज़ार के पैमाने पर) क्या था?",
+                visual: SVG_STEEL_IMPORT,
+                options: ["45,555", "50,555", "55,550", "65,750"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 55,550</b>। छह माह में कुल चादर (Sheet) आयात = 40 + 37 + 36 + 36 + 34 + 34 = 217 (हज़ार टन)। प्रति टन औसत लागत = $256। कुल मूल्य = 217 × 256 = 55,552 ≈ <b>55,550</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Bar Graph)",
+                text: "निर्देश (उपर्युक्त स्टील आयात आलेख के आधार पर):\n\n13. वर्ष के प्रथम तीन माह में आयातित चादर (शीट) स्टील और कतरन (स्क्रैप) स्टील का सन्निकट अनुपात क्या था?",
+                visual: SVG_STEEL_IMPORT,
+                options: ["1 : 1", "1.2 : 1", "1.4 : 1", "1.6 : 1"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 1.2 : 1</b>। प्रथम तीन माह में चादर (Sheet) = 40 + 37 + 36 = 113। कतरन (Scrap) = 32 + 34 + 32 = 98। अनुपात = 113 / 98 ≈ 1.15 ≈ <b>1.2 : 1</b>।"
+            },
+            {
+                topic: "पासा एवं घन (Dice Reasoning)",
+                text: "निर्देश (प्रश्न 14 से 16): किसी एक ही ठोस की घूर्णित (रोटेटेड) स्थितियाँ नीचे दर्शाई गई हैं। ठोस के विभिन्न फलक बिन्दुओं, क्रॉस तथा रेखा द्वारा चिह्नित हैं।\n\n14. एक ही बिन्दु वाले फलक के विपरीत फलक पर क्या प्रतीक है?",
+                visual: IMG_DICE_Q14,
+                options: ["चार बिन्दु", "तीन बिन्दु", "दो बिन्दु", "क्रॉस"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) तीन बिन्दु</b>। स्थितियों (I) और (II) से दो आसन्न फलक समान होने के नियम के अनुसार <b>एक बिन्दु के विपरीत तीन बिन्दु</b> वाला फलक है।"
+            },
+            {
+                topic: "पासा एवं घन (Dice Reasoning)",
+                text: "निर्देश (उपर्युक्त ठोस की चार घूर्णित स्थितियों के आधार पर):\n\n15. दो बिन्दुओं वाले फलक के विपरीत फलक पर क्या प्रतीक है?",
+                visual: IMG_DICE_Q14,
+                options: ["एक ही बिन्दु", "तीन बिन्दु", "चार बिन्दु", "रेखा"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) चार बिन्दु</b>। चित्रों के तुलनात्मक अवलोकन से दो बिन्दु के विपरीत <b>चार बिन्दु</b> वाला फलक स्थित है।"
+            },
+            {
+                topic: "पासा एवं घन (Dice Reasoning)",
+                text: "निर्देश (उपर्युक्त ठोस की चार घूर्णित स्थितियों के आधार पर):\n\n16. क्रॉस वाले फलक के विपरीत फलक पर क्या प्रतीक है?",
+                visual: IMG_DICE_Q14,
+                options: ["एक ही बिन्दु", "दो बिन्दु", "रेखा", "चार बिन्दु"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) रेखा</b>। एक बिन्दु ↔ तीन बिन्दु और दो बिन्दु ↔ चार बिन्दु स्थापित होने के बाद शेष दो विपरीत फलक <b>क्रॉस और रेखा</b> हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (प्रश्न 17 से 20):\nअब शिक्षा की सार्वभौम पहुँच प्रदान करने की मात्र बात करना हमारे लिए पर्याप्त नहीं है। विद्यालयी सुविधाएँ उपलब्ध कराना एक आवश्यक पूर्वापेक्षा तो है, किन्तु यह सुनिश्चित करने के लिए कि सभी बच्चे विद्यालय जाएँ और सीखने की प्रक्रिया में भाग लें, यह अपर्याप्त है। संभव है कि विद्यालय हो, किन्तु बच्चे न जाएँ या कुछ माह बाद विद्यालय छोड़ दें। विद्यालय और सामाजिक सुव्यवस्था (सोशल मैपिंग) द्वारा, हमें व्यापक सामाजिक, आर्थिक, सांस्कृतिक और अवश्य ही भाषाई और शैक्षिक मुद्दों को तथा उन कारकों को, जो कमजोर वर्गों और सुविधा-वंचित समूहों के बच्चों को, लड़कियों को भी, नियमित विद्यालय जाने और प्रारंभिक शिक्षा पूरी करने से रोकते हैं, सुलझाना चाहिए। हमारा ध्यान निर्धनतम और सबसे असुरक्षित वर्ग पर केन्द्रित होना चाहिए क्योंकि ये सर्वाधिक अशक्त हैं और इन्हीं को अपने शिक्षा के अधिकार का अतिक्रमण होने या उससे वंचित होने का सबसे अधिक जोखिम है।\n\nशिक्षा के अधिकार का दायरा निःशुल्क और अनिवार्य शिक्षा से कहीं आगे तक है और इसमें सभी के लिए गुणतापूर्ण शिक्षा शामिल है। गुणता शिक्षा के अधिकार का अभिन्न अंग है। यदि शिक्षा प्रक्रिया में गुणता का अभाव है, तो बच्चों को उनके अधिकार से वंचित किया जा रहा है। बच्चों का निःशुल्क एवं अनिवार्य शिक्षा का अधिकार अधिनियम यह अधिकथित करता है कि पाठ्यक्रम में कार्यकलाप, अन्वेषण और खोज के माध्यम से शिक्षा प्राप्ति का प्रावधान होना चाहिए। इससे हम पर यह बाध्यता आती है कि बच्चों को विद्या के निष्क्रिय प्राप्तकर्ता के रूप में देखने का नजरिया बदला जाए और परीक्षाओं के आधार के रूप में पाठ्यपुस्तकों के उपयोग की परिपाटी से आगे बढ़ा जाए। शिक्षण और शिक्षा-ग्रहण प्रणाली को तनावमुक्त होना ही चाहिए और शिक्षार्थी-अनुकूली अधिगम प्रणाली की व्यवस्था के लिए पाठ्यक्रम सुधार का एक व्यापक कार्यक्रम शुरू किया जाना चाहिए जो अधिकाधिक संगत और सशक्तीकारक हो। शिक्षक उत्तरदायित्व प्रणालियों और प्रक्रियाओं से यह अवश्य सुनिश्चित होना चाहिए कि बच्चे शिक्षा प्राप्त कर रहे हैं और शिक्षार्थी अनुकूली वातावरण में शिक्षा प्राप्त करने के उनके अधिकार का उल्लंघन नहीं हो रहा है। परीक्षण और मूल्यांकन प्रणालियों की पुनर्परीक्षा कर उन्हें इस रूप में पुनः अभिकल्पित किया जाना चाहिए ताकि यह सुनिश्चित हो कि बच्चे विद्यालय और अनुशिक्षण (ट्यूशन) केन्द्रों के बीच संघर्ष करते-करते अपने बचपन से वंचित रह जाने को बाध्य न हों।\n\n17. इस परिच्छेद के अनुसार, निम्नलिखित में से किसका/किनका शिक्षा के अधिकार के अधीन सर्वोपरि महत्त्व है?\n1. सभी माता-पिता द्वारा अपने बच्चों को विद्यालय भेजा जाना\n2. विद्यालयों में पर्याप्त भौतिक आधारभूत संरचना की व्यवस्था\n3. शिक्षार्थी-अनुकूली शिक्षा-प्राप्ति प्रणाली विकसित करने हेतु पाठ्यक्रम सुधार करना\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "उपर्युक्त में से कोई नहीं"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) केवल 3</b>। परिच्छेद स्पष्ट करता है कि केवल विद्यालयी सुविधाएँ अपर्याप्त हैं; शिक्षार्थी-अनुकूली अधिगम प्रणाली विकसित करने हेतु पाठ्यक्रम सुधार का व्यापक कार्यक्रम सर्वोपरि है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त शिक्षा के अधिकार परिच्छेद के आधार पर):\n\n18. उपर्युक्त परिच्छेद के संदर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. शिक्षा का अधिकार बच्चों की शिक्षा-प्राप्ति प्रक्रिया के लिए शिक्षक का उत्तरदायित्व होने की गारंटी देता है।\n2. शिक्षा का अधिकार विद्यालयों में बच्चों के 100% नामांकन होने की गारंटी देता है।\n3. शिक्षा का अधिकार का आशय जनांकिकीय लाभांश का पूरा लाभ उठाने का है।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                options: [
+                    "केवल 1",
+                    "केवल 2 और 3",
+                    "केवल 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। परिच्छेद में शिक्षक उत्तरदायित्व प्रणालियों के माध्यम से बच्चों के सीखने की प्रक्रिया सुनिश्चित करने की बात है (1 वैध)। 100% नामांकन की गारंटी या जनांकिकीय लाभांश का उल्लेख नहीं है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त शिक्षा के अधिकार परिच्छेद के आधार पर):\n\n19. इस परिच्छेद के अनुसार, शिक्षा में गुणता लाने हेतु निम्नलिखित में से कौन-सा एक निर्णायक है?",
+                options: [
+                    "विद्यालय में बच्चों की और शिक्षकों की भी नियमित उपस्थिति सुनिश्चित करना",
+                    "शिक्षकों को प्रोत्साहित करने के लिए उन्हें आर्थिक लाभ प्रदान करना",
+                    "बच्चों की सामाजिक-सांस्कृतिक पृष्ठभूमि को समझना",
+                    "कार्यकलाप और खोज के माध्यम से शिक्षा-प्राप्ति का अंतर्निवेशन (इन्कल्केटिंग लर्निंग)"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> परिच्छेद स्पष्ट रूप से कहता है कि अधिनियम के अनुसार पाठ्यक्रम में कार्यकलाप, अन्वेषण और खोज के माध्यम से शिक्षा प्राप्ति का प्रावधान गुणतापूर्ण शिक्षा के लिए निर्णायक है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद (उपर्युक्त शिक्षा के अधिकार परिच्छेद के आधार पर):\n\n20. इस परिच्छेद में सारभूत संदेश क्या है?",
+                options: [
+                    "शिक्षा का अधिकार अब मूल अधिकार है।",
+                    "शिक्षा का अधिकार समाज के निर्धन और दुर्बल वर्गों के बच्चों को विद्यालय जाने को समर्थ बनाता है।",
+                    "निःशुल्क एवं अनिवार्य शिक्षा के अधिकार में सभी के लिए गुणतापूर्ण शिक्षा शामिल होना चाहिए।",
+                    "सरकार को, और माता-पिता को भी, यह सुनिश्चित करना चाहिए कि सभी बच्चे विद्यालय जाएँ।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> परिच्छेद का केंद्रीय संदेश यही है कि शिक्षा का अधिकार केवल निःशुल्क व अनिवार्य पहुँच तक सीमित नहीं है, बल्कि इसमें सभी के लिए गुणतापूर्ण शिक्षा शामिल होनी चाहिए।"
+            },
+            {
+                topic: "कूटलेखन (Coding-Decoding)",
+                text: "21. यदि MUMBAI के लिए कूट है LSJXVC, तो DELHI के लिए कूट है :",
+                options: ["CCIDD", "CDKGH", "CCJFG", "CCIFE"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) CCIDD</b>। नियम क्रमशः −1, −2, −3, −4, −5, −6 है: M(−1)=L, U(−2)=S, M(−3)=J, B(−4)=X, A(−5)=V, I(−6)=C। DELHI पर लागू करने पर: D(−1)=C, E(−2)=C, L(−3)=I, H(−4)=D, I(−5)=D ⇒ <b>CCIDD</b>।"
+            },
+            {
+                topic: "कूटलेखन (Coding-Decoding)",
+                text: "22. यदि RAMON को 12345 के रूप में तथा DINESH को 675849 के रूप में लिखा जाता है, तो HAMAM को किस रूप में लिखा जाएगा?",
+                options: ["92233", "92323", "93322", "93232"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 92323</b>। अक्षरों के सीधे कूट: H = 9, A = 2, M = 3। अतः HAMAM = <b>92323</b>।"
+            },
+            {
+                topic: "बीजगणित एवं असमिकाएँ (Inequalities)",
+                text: "23. यदि X, −3 और −1 के बीच में है तथा Y, −1 और 1 के बीच में है, तो X² − Y² निम्नलिखित में से किनके बीच में होगा?",
+                options: ["−9 और 1", "−9 और −1", "0 और 8", "0 और 9"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 0 और 9</b>। −3 < X < −1 ⇒ 1 < X² < 9। −1 < Y < 1 ⇒ 0 ≤ Y² < 1। अतः X² − Y² का मान न्यूनतम (1 − 1 = 0) से अधिक और अधिकतम (9 − 0 = 9) से कम, अर्थात् <b>0 और 9</b> के बीच होगा।"
+            },
+            {
+                topic: "संख्या पद्धति (Number System)",
+                text: "24. X और Y, 1 के अलावा धनपूर्णांक हैं तथा Y, X से बड़ा है। निम्नलिखित में से कौन-सा सबसे बड़ी संख्या को निरूपित करता है?",
+                options: ["XY", "X/Y", "Y/X", "(X+Y)/XY"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) XY</b>। चूँकि X ≥ 2 और Y > X ≥ 3, अतः X/Y < 1, (X+Y)/XY = 1/Y + 1/X < 1, तथा Y/X < Y < XY। स्पष्टतः <b>XY</b> सबसे बड़ी संख्या है।"
+            },
+            {
+                topic: "बैठक व्यवस्था पहेली (Seating Puzzle)",
+                text: "निर्देश (प्रश्न 25 और 26): छः अधिकारियों A, B, C, D, E और F के लिए किसी कार्यालय खण्ड की योजना इस प्रकार है : B और C दोनों के कार्यालय, इस कार्यालय खण्ड में प्रवेश करते ही गलियारे की दायीं ओर हैं, और A का कार्यालय गलियारे की बायीं ओर है। E और F के कार्यालय गलियारे के विपरीत पार्श्वों पर हैं किन्तु उनके कार्यालय आमने-सामने नहीं हैं। C और D के कार्यालय आमने-सामने हैं। E का कार्यालय किनारे पर नहीं है। F का कार्यालय गलियारे में A के कार्यालय के और आगे किन्तु उसी पार्श्व में है।\n\n25. यदि E अपने कार्यालय में गलियारे की ओर मुँह करके बैठता है, तो उसकी बायीं ओर किसका कार्यालय है?",
+                options: ["A", "B", "C", "D"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) C</b>। प्रवेश से आगे क्रम: बायीं ओर = D (1), A (2), F (3); दायीं ओर = C (1), E (2), B (3)। दायीं ओर के मध्य (2) में बैठा E जब गलियारे की ओर मुँह करेगा, तो उसकी बायीं ओर प्रवेश की दिशा में स्थित <b>C</b> का कार्यालय होगा।"
+            },
+            {
+                topic: "बैठक व्यवस्था पहेली (Seating Puzzle)",
+                text: "निर्देश (उपर्युक्त छः अधिकारियों A, B, C, D, E, F के कार्यालय विन्यास के आधार पर):\n\n26. F का/के निकटतम पड़ोसी कौन है/हैं?",
+                options: ["केवल A", "A और D", "केवल C", "B और C"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल A</b>। गलियारे की बायीं ओर क्रम D — A — F है। F अंतिम छोर पर है, अतः उसका निकटतम पड़ोसी <b>केवल A</b> है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (प्रश्न 27 से 29):\n'मरुभवन (डेज़र्टिफिकेशन)' किसी पारितंत्र की जैव उत्पादकता के ह्रास की उस प्रक्रिया की व्याख्या करने वाला शब्द है, जिसके परिणामस्वरूप उत्पादकता की संपूर्ण हानि हो जाती है। यद्यपि यह घटना प्रायः शुष्क, अर्धशुष्क और अल्पार्द्र पारितंत्रों से जुड़ी हुई है, तथापि आर्द्र उष्णकटिबंधों में भी इसका प्रभाव अत्यंत नाटकीय हो सकता है। मानव-प्रभावित स्थलीय पारितंत्रों का दरिद्रण विविध रूपों में दिख सकता है : त्वरित अपरदन, जैसा कि देश के पर्वतीय क्षेत्रों में है; भूमि का लवणीभवन, जैसा कि देश के अर्धशुष्क और शुष्क 'हरितक्रांति' क्षेत्रों, उदाहरणार्थ हरियाणा और पश्चिमी उत्तर प्रदेश में है और स्थल गुणता ह्रास, जो कि भारत के सभी मैदानों पर वनस्पति-आच्छादन के व्यापक ह्रास और धान/गेहूँ की एकरस एकधान्य कृषि के कारण होने वाली एक आम घटना है। वनोन्मूलन का एक प्रमुख दुष्परिणाम जलविज्ञान में प्रतिकूल परिवर्तनों और संबंधित मृदा और पोषकों की हानियों से संबंधित है। वनोन्मूलन के दुष्परिणाम निरपवाद रूप से अपरदनकारी हानियों के माध्यम से होने वाले स्थल अवक्रमण के कारण उत्पन्न होते हैं। उष्णकटिबंधीय एशिया, अफ्रीका और दक्षिण अमेरिका में अपरदन उच्चतम स्तर पर हैं। उष्णकटिबंधों पर पहले से ही इसकी उच्च दरें वनोन्मूलन के, और वनों के नष्ट हो जाने के उपरांत किए जाने वाले बेमेल भूमि-प्रबंधन प्रणालियों के कारण चिंताजनक दर से बढ़ रही हैं। पर्वत के संदर्भ में, पर्वतीय मृदा का कम होता जा रहा आर्द्रता-धारण, हिमालयी क्षेत्र में अंतर्भौम झरनों और अपेक्षाकृत छोटी नदियों के सूखते जाने का श्रेय वन-आच्छादन में आए उग्र परिवर्तनों को दिया जा सकता है। एक अप्रत्यक्ष परिणाम, जल के माध्यम से होने वाले उच्चभूमि-निम्नभूमि की अन्योन्यक्रिया में आया उग्र बदलाव है। असम के चायरोपण करने वालों की तात्कालिक चिंता ब्रह्मपुत्र के कछारों के साथ आने वाले बारम्बार आप्लावन के कारण चाय बागानों को होने वाली क्षति के बारे में है, एवं चाय बागान की क्षति और परिणामस्वरूप होने वाली चाय उत्पादकता की हानि, नदीतंत्र के बदलते मार्ग और गाद-भराई (सिल्टेशन) के कारण नदी-तल के बढ़ते जाते स्तर के कारण हैं। स्थल मरुभवन के अंतिम परिणाम हैं : मृदा निम्नीकरण, उपलब्ध जल और उसकी गुणता में परिवर्तन, और इसके परिणामस्वरूप ग्रामीण समुदाय के आर्थिक कल्याण के लिए आवश्यक खाद्य, चारा और ईंधन-काष्ठ उत्पादन में होने वाला ह्रास।\n\n27. इस परिच्छेद के अनुसार, निम्नलिखित में से कौन-से वन-आच्छादन में आए ह्रास के परिणाम हैं?\n1. उपरिमृदा की हानि\n2. अपेक्षाकृत छोटी नदियों की हानि\n3. कृषि उत्पादन पर प्रतिकूल प्रभाव\n4. भौमजल की हानि\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1, 2 और 3",
+                    "केवल 2, 3 और 4",
+                    "केवल 1 और 4",
+                    "1, 2, 3 और 4"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 1, 2, 3 और 4</b>। परिच्छेद में मृदा अपरदन व पोषक हानि (1), छोटी नदियों के सूखने (2), चाय व खाद्य उत्पादन में ह्रास (3) तथा अंतर्भौम झरनों/आर्द्रता धारण में कमी (4)—सभी का स्पष्ट उल्लेख है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त मरुभवन परिच्छेद के आधार पर):\n\n28. इस परिच्छेद से, निम्नलिखित में से कौन-सा/से सही निष्कर्ष (इंफेरेंस) निकाला जा सकता है/निकाले जा सकते हैं?\n1. वनोन्मूलन के कारण नदियों के मार्ग में परिवर्तन हो सकता है।\n2. भूमि का लवणीभवन केवल मानवीय क्रियाकलाप के कारण होता है।\n3. मैदानों में गहन एकधान्य कृषि-प्रथा, उष्णकटिबंधीय एशिया, अफ्रीका और दक्षिण अमेरिका में मरुभवन का प्रमुख कारण है।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1",
+                    "केवल 1 और 2",
+                    "केवल 2 और 3",
+                    "उपर्युक्त में से कोई भी सही निष्कर्ष नहीं है"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। वनोन्मूलन से गाद-भराई और नदीतंत्र के बदलते मार्ग का स्पष्ट उल्लेख है (1 सही)। कथन 2 में 'केवल' अतिवादी है तथा कथन 3 में एकधान्य कृषि का उल्लेख भारतीय मैदानों के संदर्भ में है, न कि पूरे अफ्रीका-दक्षिण अमेरिका के।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1 (उपर्युक्त मरुभवन परिच्छेद के आधार पर):\n\n29. 'मरुभवन' के संदर्भ में, जैसा कि परिच्छेद में वर्णन किया गया है, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. मरुभवन, केवल उष्णकटिबंधीय क्षेत्रों की एक घटना है।\n2. बाढ़ और मरुभवन, वनोन्मूलन के अनिवार्य परिणाम हैं।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1 और न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 और न ही 2</b>। मरुभवन 'केवल' उष्णकटिबंधीय क्षेत्र तक सीमित नहीं है (1 अमान्य), और बाढ़ को वनोन्मूलन का 'अनिवार्य' नहीं बल्कि एक अप्रत्यक्ष परिणाम बताया गया है (2 अमान्य)।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (प्रश्न 30 और 31):\nजलवायु परिवर्तन का सामना करने और उत्पादक कृषि, वानिकी तथा मत्स्यपालन को सुनिश्चित करने के लिए प्राकृतिक परिसम्पत्तियों की विविधता की आवश्यकता होगी। उदाहरण के लिए, ऐसी फसल किस्मों की आवश्यकता है जो सूखा, गर्मी और बढ़ी हुई CO₂ के अंतर्गत अच्छा निष्पादन करें। लेकिन फसलों को चुनने के लिए निजी क्षेत्र और किसान-प्रेरित प्रक्रिया अतीत अथवा वर्तमान दशाओं में अपनाई गई एकरूप किस्मों का समर्थन करती है न कि उन किस्मों का जो अपेक्षाकृत गर्म, आर्द्र अथवा शुष्क दशाओं में सतत उच्च उत्पादन देने में समर्थ हैं। वर्तमान फसलों, नस्लों और उनके वन्य संबंधियों के आनुवंशिक संसाधनों की अपेक्षाकृत व्यापक निकायों (पूल) को संरक्षित रखने के लिए त्वरित प्रजनन कार्यक्रमों की आवश्यकता है। अपेक्षाकृत अक्षुण्ण पारितंत्रों, जैसे कि वनारोपित जलग्रहण क्षेत्र, मैंग्रोव, आर्द्रभूमियाँ जलवायु परिवर्तन के प्रभावों को रोक सकते हैं। बदलती हुई जलवायु के अंतर्गत ये पारितंत्र स्वयं संकट में हैं और प्रबंधन उपागमों को अपेक्षाकृत अधिक पूर्व-सक्रिय और अनुकूली बनाना होगा। प्राकृतिक क्षेत्रों के बीच के संयोजनों, जैसे कि प्रवासन गलियारों, की आवश्यकता जातियों की गतिशीलता सुकर बनाने के लिए होगी जिससे कि जलवायु परिवर्तन का सामना किया जा सके।\n\n30. उपर्युक्त परिच्छेद के संदर्भ में निम्नलिखित में से कौन-से, जलवायु परिवर्तन का सामना करने के लिए सहायक होंगे?\n1. प्राकृतिक जल स्रोतों का संरक्षण\n2. अपेक्षाकृत व्यापक जीन पूल का संरक्षण\n3. विद्यमान फसल प्रबंधन पद्धतियाँ\n4. प्रवासन गलियारे\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: [
+                    "केवल 1, 2 और 3",
+                    "केवल 1, 2 और 4",
+                    "केवल 3 और 4",
+                    "1, 2, 3 और 4"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 1, 2 और 4</b>। जलग्रहण क्षेत्र/आर्द्रभूमियाँ (1), व्यापक जीन पूल (2) और प्रवासन गलियारे (4) सहायक हैं; जबकि विद्यमान फसल पद्धतियाँ एकरूपता का समर्थन करती हैं और बदलने योग्य हैं (3 गलत)।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (उपर्युक्त के आधार पर):\n\n31. उपर्युक्त परिच्छेद के संदर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. जीविका का विविधीकरण, जलवायु परिवर्तन का सामना करने की एक योजना के रूप में कार्य करता है।\n2. एकधान्य फसल पद्धति को अपनाने से पादप किस्में और उनके वन्य संबंधी, समाप्ति की ओर अग्रसर होते हैं।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1 और न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 और न ही 2</b> (आधिकारिक UPSC उत्तर कुंजी)। परिच्छेद में जीविका के विविधीकरण (1) अथवा एकधान्य कृषि से वन्य संबंधियों के विलोपन (2) का उल्लेख नहीं है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3:\nआज शीर्ष पर्यावरणीय चुनौती जन तथा इनकी आकांक्षाओं का समुच्चय है। यदि आकांक्षाएँ द्वितीय विश्वयुद्ध के बाद की किफ़ायती प्रकार की हों, तब बहुत अधिक संभावनाएँ बनती हैं, उस दृष्टिकोण की तुलना में जो पृथ्वी को एक विशालकाय शॉपिंग मॉल की भाँति देखता है। हमें चमक-दमक के आकर्षण के परे जाना चाहिए तथा यह समझना चाहिए कि पृथ्वी एक जैविक तंत्र की भाँति कार्य करती है।\n\n32. उपर्युक्त परिच्छेद से, निम्नलिखित में से कौन-सा सर्वाधिक निर्णायक और तार्किक निष्कर्ष (इंफेरेंस) निकाला जा सकता है?",
+                options: [
+                    "पृथ्वी मानव की खाद्य, वस्त्र तथा आश्रय की केवल आधारभूत आवश्यकताओं की पूर्ति कर सकती है।",
+                    "पर्यावरणीय चुनौती का सामना करने का एकमेव मार्ग जनसंख्या को सीमित करना है।",
+                    "हमारे लिए उपभोक्तावाद को कम करना अपने ही हित में है।",
+                    "केवल जैविक तंत्रों का ज्ञान ही हमें पृथ्वी को बचाने में सहायक है।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> पृथ्वी को 'विशालकाय शॉपिंग मॉल' मानने व चमक-दमक के आकर्षण से परे किफ़ायती आकांक्षाएँ अपनाने का अर्थ है कि उपभोक्तावाद को कम करना हमारे ही हित में है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4:\nकुछ लोगों का विश्वास है कि नेतृत्व एक ऐसा गुण है जो या तो जन्म से होता है या बिलकुल नहीं होता। यह सिद्धांत मिथ्या है, क्योंकि नेतृत्व की कला अर्जित की जा सकती है और अवश्य ही सिखाई जा सकती है। यह खोज युद्ध के समय में की गई है और प्राप्त परिणाम प्रशिक्षकों को भी आश्चर्य में डाल सकते हैं। बायें जाने या दायें जाने के विकल्पों का सामना होने पर, हर सैनिक जल्दी ही समझ जाता है कि किसी भी तरफ जाने का एक त्वरित निर्णय लेना अंतहीन चर्चा में लगे रहने से बेहतर है। किसी भी दिशा का एक दृढ़ चुनाव कर लें तो उसमें सही होने का तब भी संयोग हो सकता है जबकि कुछ न करना लगभग निश्चित तौर पर गलत है।\n\n33. इस परिच्छेद के लेखक का यह मत है कि :",
+                options: [
+                    "नेतृत्व को केवल युद्ध के अनुभव से ही सिखाया जा सकता है",
+                    "नेतृत्व को अर्जित भी किया जा सकता है साथ ही सिखाया भी जा सकता है",
+                    "प्रशिक्षण के परिणाम दिखाते हैं कि अपेक्षा से अधिक लोग नेतृत्व अर्जित कर लेते हैं",
+                    "कठिन प्रशिक्षण के बावजूद बहुत कम नेता बनते हैं"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> परिच्छेद के दूसरे ही वाक्य में स्पष्ट कहा गया है कि 'नेतृत्व की कला अर्जित की जा सकती है और अवश्य ही सिखाई जा सकती है'।"
+            },
+            {
+                topic: "संख्या पद्धति (Number System)",
+                text: "34. एक संख्या तीन अंकों से बनी है जिनमें मध्य वाला अंक शून्य है और उनका योग 4 है। यदि प्रथम और अंतिम अंकों का विनिमय (इंटरचेंज) करने पर बनी संख्या स्वयं उसी संख्या से 198 अधिक है, तो प्रथम तथा अंतिम अंकों के बीच अंतर है :",
+                options: ["1", "2", "3", "4"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 2</b>। माना संख्या = 100a + c। अंक बदलने पर = 100c + a। अंतर: (100c + a) − (100a + c) = 198 ⇒ 99(c − a) = 198 ⇒ c − a = <b>2</b>। (संख्या 103 तथा उल्टी संख्या 301)।"
+            },
+            {
+                topic: "घन एवं घनाभ (Cube)",
+                text: "35. 3 से.मी. भुजा वाले एक ठोस घन के सभी फलकों को रंग कर उसे 1 से.मी. भुजा वाले छोटे घनों में काटा गया है। छोटे घनों में से कितने घनों के केवल दो फलक रंगे हुए होंगे?",
+                options: ["12", "8", "6", "4"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 12</b>। यहाँ n = 3/1 = 3। केवल दो फलक रंगे हुए छोटे घनों की संख्या = 12(n − 2) = 12(3 − 2) = <b>12</b>।"
+            },
+            {
+                topic: "क्रमचय एवं संचय (Combinations)",
+                text: "36. यदि 700 से 1000 तक सभी संख्याएँ लिखी जाएँ, तो ऐसी कितनी संख्याएँ आती हैं जिनमें सैकड़े का अंक, दहाई के अंक से तथा दहाई का अंक, इकाई के अंक से बड़ा है?",
+                options: ["61", "64", "85", "91"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 85</b>। सैकड़ा > दहाई > इकाई के लिए: (1) सैकड़ा = 7 ⇒ {0..6} में से 2 अंक चुनने के तरीके = ⁷C₂ = 21; (2) सैकड़ा = 8 ⇒ ⁸C₂ = 28; (3) सैकड़ा = 9 ⇒ ⁹C₂ = 36। कुल = 21 + 28 + 36 = <b>85</b>।"
+            },
+            {
+                topic: "तार्किक तुलना (Inequalities)",
+                text: "37. यदि लेखनी < पेंसिल, पेंसिल < पुस्तक तथा पुस्तक > टोपी, तो निम्नलिखित में से कौन-सा एक सदैव सत्य है?",
+                options: ["लेखनी > टोपी", "लेखनी < पुस्तक", "पेंसिल = टोपी", "पेंसिल > टोपी"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) लेखनी < पुस्तक</b>। चूँकि लेखनी < पेंसिल और पेंसिल < पुस्तक, अतः संक्रामकता से <b>लेखनी < पुस्तक</b> सदैव सत्य है। टोपी का संबंध लेखनी या पेंसिल से निश्चित नहीं है।"
+            },
+            {
+                topic: "बीजगणित (Algebra)",
+                text: "38. एक पुस्तक विक्रेता ने ₹x प्रति पुस्तक की दर से भूगोल की 'a' पुस्तकें बेचीं, ₹(x + 2) प्रति पुस्तक की दर से इतिहास की '(a + 2)' पुस्तकें बेचीं तथा ₹(x − 2) प्रति पुस्तक की दर से गणित की '(a − 2)' पुस्तकें बेचीं। उसकी कुल बिक्री (₹ में) कितनी है?",
+                options: ["3x + 3a", "3ax + 8", "9ax", "x³a³"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 3ax + 8</b>। कुल बिक्री = ax + (a + 2)(x + 2) + (a − 2)(x − 2) = ax + (ax + 2a + 2x + 4) + (ax − 2a − 2x + 4) = <b>3ax + 8</b>।"
+            },
+            {
+                topic: "प्रायिकता (Probability)",
+                text: "39. किसी झोले में 15 लाल गेंदें और 20 काली गेंदें हैं। प्रत्येक गेंद पर 1 या 2 या 3 की संख्या लिखी है। लाल गेंदों के 20% पर संख्या 1 तथा उनके 40% पर संख्या 3 लिखी है। इसी प्रकार, काली गेंदों में 45% पर संख्या 2 तथा 30% पर संख्या 3 लिखी है। एक बालक यदृच्छया एक गेंद निकालता है। यह गेंद यदि लाल है और उस पर 3 की संख्या है अथवा यदि गेंद काली है और उस पर 1 या 2 की संख्या है, तो बालक जीत जाता है। उसके जीतने की प्रायिकता क्या है?",
+                options: ["1/2", "4/7", "5/9", "12/13"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 4/7</b>। कुल गेंदें = 15 + 20 = 35। लाल पर संख्या 3 = 15 का 40% = 6। काली पर संख्या 1 या 2 = 20 का (100% − 30%) = 70% = 14। अनुकूल गेंदें = 6 + 14 = 20। प्रायिकता = 20/35 = <b>4/7</b>।"
+            },
+            {
+                topic: "वृत्तीय गति (Circular Motion)",
+                text: "40. दो व्यक्ति A और B किसी वृत्तीय मार्ग पर दौड़ रहे हैं। प्रारंभ में B, A से आगे है तथा उनकी स्थितियाँ वृत्त के केन्द्र पर 30° का कोण बनाती हैं। जब A, उस बिन्दु पर पहुँचता है जो कि उसके प्रारम्भिक बिन्दु से व्यासतः सम्मुख है, तब वह B से मिलता है। A और B की चालों में क्या अनुपात है, यदि वे एकसमान चाल से दौड़ रहे हैं?",
+                options: ["6 : 5", "4 : 3", "6 : 1", "4 : 2"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 6 : 5</b>। व्यासतः सम्मुख बिन्दु तक A द्वारा तय कोणीय दूरी = 180°। चूँकि B पहले से 30° आगे था, अतः उतने ही समय में B द्वारा तय दूरी = 180° − 30° = 150°। चालों का अनुपात = 180 : 150 = <b>6 : 5</b>।"
+            },
+            {
+                topic: "प्रतिशतता (Percentage)",
+                text: "41. किसी परीक्षा में पास होने के लिए एक विद्यार्थी को 40% अंक चाहिए। मान लीजिए कि उसे 30 अंक मिलते हैं तथा वह 30 अंकों से अनुत्तीर्ण हो जाता है, तो परीक्षा में अधिकतम अंक कितने हैं?",
+                options: ["100", "120", "150", "300"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 150</b>। उत्तीर्ण होने के लिए आवश्यक अंक = 30 + 30 = 60, जो अधिकतम अंकों का 40% है। अतः अधिकतम अंक = (60 × 100) / 40 = <b>150</b>।"
+            },
+            {
+                topic: "वेन आरेख (Venn Diagram)",
+                text: "42. हॉकी खेलने के लिए 19 लड़के आए हैं। उनमें से 11 हॉकी की कमीज़ पहने हुए हैं और 14 हॉकी की पैंट पहने हुए हैं। एक भी लड़का ऐसा नहीं है जिसने कमीज़ और/या पैंट न पहनी हो। पूरी वर्दी पहने लड़कों की संख्या क्या है?",
+                options: ["3", "5", "6", "8"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 6</b>। पूरी वर्दी (कमीज़ और पैंट दोनों) पहने लड़के = 11 + 14 − 19 = <b>6</b>।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (प्रश्न 43 से 48): A, B, C और D छात्र हैं। वे चार विभिन्न शहरों — P, Q, R और S (अनिवार्यतः इसी क्रम में नहीं) में पढ़ रहे हैं। वे साइंस कॉलेज, आर्ट्स कॉलेज, कॉमर्स कॉलेज और इंजीनियरी कॉलेज में पढ़ रहे हैं जो चार विभिन्न राज्यों — गुजरात, राजस्थान, असम और केरल में स्थित हैं। दिया गया है कि:\n(i) D असम में पढ़ रहा है\n(ii) आर्ट्स कॉलेज शहर S में है, जो राजस्थान में स्थित है\n(iii) A कॉमर्स कॉलेज में पढ़ रहा है\n(iv) B शहर Q में पढ़ रहा है\n(v) साइंस कॉलेज केरल में स्थित है\n\n43. A पढ़ रहा है :",
+                options: ["राजस्थान में", "गुजरात में", "शहर Q में", "केरल में"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) गुजरात में</b>। संपूर्ण मिलान: A (कॉमर्स, गुजरात, P/R), B (साइंस, केरल, शहर Q), C (आर्ट्स, राजस्थान, शहर S), D (इंजीनियरी, असम, P/R)।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त छात्र A, B, C, D की पहेली के आधार पर):\n\n44. साइंस कॉलेज स्थित है :",
+                options: ["शहर Q में", "शहर S में", "शहर R में", "शहर P में"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) शहर Q में</b>। आर्ट्स कॉलेज शहर S (राजस्थान) में है और B शहर Q में पढ़ता है, अतः B केरल के साइंस कॉलेज (शहर Q) में पढ़ रहा है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त छात्र A, B, C, D की पहेली के आधार पर):\n\n45. C पढ़ रहा है :",
+                options: ["साइंस कॉलेज में", "राजस्थान में", "गुजरात में", "शहर Q में"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) राजस्थान में</b>। C आर्ट्स कॉलेज, शहर S, <b>राजस्थान</b> में पढ़ रहा है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त छात्र A, B, C, D की पहेली के आधार पर):\n\n46. निम्नलिखित कथनों में से कौन-सा एक सही है?",
+                options: [
+                    "D शहर S में नहीं पढ़ रहा है।",
+                    "A साइंस कॉलेज में पढ़ रहा है।",
+                    "A केरल में पढ़ रहा है।",
+                    "इंजीनियरी कॉलेज गुजरात में स्थित है।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) D शहर S में नहीं पढ़ रहा है</b>। शहर S राजस्थान में है (जहाँ C पढ़ता है), जबकि D असम में पढ़ रहा है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त छात्र A, B, C, D की पहेली के आधार पर):\n\n47. इंजीनियरी कॉलेज के संबंध में, निम्नलिखित में से कौन-सा एक कथन सही है?",
+                options: [
+                    "C वहाँ पढ़ रहा है।",
+                    "B वहाँ पढ़ रहा है।",
+                    "यह गुजरात में स्थित है।",
+                    "D वहाँ पढ़ रहा है।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) D वहाँ पढ़ रहा है</b>। असम में स्थित इंजीनियरी कॉलेज में छात्र <b>D</b> पढ़ रहा है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "निर्देश (उपर्युक्त छात्र A, B, C, D की पहेली के आधार पर):\n\n48. निम्नलिखित कथनों में से कौन-सा एक सही है?",
+                options: [
+                    "इंजीनियरी कॉलेज असम में स्थित है।",
+                    "शहर Q असम में स्थित है।",
+                    "C केरल में पढ़ रहा है।",
+                    "B गुजरात में पढ़ रहा है।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) इंजीनियरी कॉलेज असम में स्थित है</b>। चूँकि आर्ट्स राजस्थान में, साइंस केरल में और A कॉमर्स में है, अतः असम में पढ़ने वाला D इंजीनियरी कॉलेज में है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1:\nजलवायु परिवर्तन का निवारण करने की सभी कार्यवाहियों में अंततः लागत अंतर्निहित होती है। भारत जैसे देशों के लिए अनुकूलन तथा प्रशमन योजनाओं और परियोजनाओं को अभिकल्पित एवं कार्यान्वित करने के लिए वित्तपोषण उचित रूप से बहुत अहम है। भारत जैसे विकासशील देश के लिए, जो कि जलवायु परिवर्तन की सर्वाधिक मार झेलनेवालों में से एक होगा, वित्तीय विकास की इसकी आवश्यकताओं को देखते हुए, यह समस्या और भी गंभीर है। अधिकतर देश निश्चित ही जलवायु परिवर्तन को वास्तविक खतरे के रूप में देखते हैं और अपने पास के सीमित संसाधनों को अधिक व्यापक और एकीकृत तरीके से प्रयोग कर इसके निवारण का प्रयास कर रहे हैं।\n\n49. उपर्युक्त परिच्छेद के संदर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. जलवायु परिवर्तन, विकसित देशों के लिए चुनौती नहीं है।\n2. अनेक देशों के लिए, जलवायु परिवर्तन एक जटिल नीतिगत मुद्दा है और एक विकास का मुद्दा भी।\n3. वित्तीय तरीके और साधन खोजने होंगे ताकि विकासशील देश अपनी अनुकूलन क्षमता बढ़ा सकें।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                options: [
+                    "केवल 1 और 2",
+                    "केवल 3",
+                    "केवल 2 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) केवल 2 और 3</b>। कथन 1 परिच्छेद के विपरीत है ('अधिकतर देश इसे वास्तविक खतरा मानते हैं')। विकास व नीतिगत जटिलता (2) तथा विकासशील देशों हेतु वित्तपोषण की आवश्यकता (3) दोनों वैध हैं।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2:\nभारत में जैव मात्रा तथा कोयले से खाना पकाना स्वास्थ्य समस्याओं के प्रमुख कारक के रूप में स्वीकृत है तथा निर्धन जनसमुदाय की स्त्रियाँ तथा बच्चे सर्वाधिक जोखिम का सामना करते हैं। प्रति वर्ष इन घरों में 10 लाख से अधिक असामयिक मृत्यु घरेलू वायु प्रदूषण, जो कि खाना बनाने में प्रयुक्त प्रदूषक ईंधन से होता है, के कारण होती है तथा ऐसे ईंधन से देश में बाह्य वायु प्रदूषण के चलते 1.5 लाख अन्य मृत्यु होती हैं। यद्यपि स्वच्छ खाना बनाने के ईंधन, जैसे कि एल.पी.जी., प्राकृतिक गैस तथा बिजली, का उपयोग करने वाले भारतीय जनसमुदाय का हिस्सा धीरे-धीरे बढ़ रहा है, प्रदूषक ठोस ईंधन को प्रमुख खाना बनाने वाले ईंधन के रूप में उपयोग में लाने वाली संख्या लगभग 30 वर्षों से 70 करोड़ पर स्थिर है।\n\n50. उपर्युक्त परिच्छेद से, निम्नलिखित में से कौन-सा सर्वाधिक निर्णायक और तार्किक निष्कर्ष (इंफेरेंस) निकाला जा सकता है?",
+                options: [
+                    "ग्रामीण जन, स्वास्थ्य खतरों के प्रति बढ़ती जागरूकता के कारण प्रदूषक ठोस ईंधन के उपयोग को त्याग रहे हैं।",
+                    "भारत में घर के अंदर के वायु प्रदूषण की समस्या का समाधान खाना बनाने के स्वच्छ ईंधन के उपयोग को आर्थिक सहायता देकर किया जा सकता है।",
+                    "भारत को प्राकृतिक गैस के आयात को बढ़ाना चाहिए तथा अधिक बिजली उत्पादन करना चाहिए।",
+                    "निर्धन घरों में खाना बनाने की गैस तक उनकी पहुँच बनाकर असामयिक मृत्यु को कम किया जा सकता है।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> चूँकि निर्धन घरों में ठोस प्रदूषक ईंधनों से प्रति वर्ष 10 लाख से अधिक असामयिक मृत्यु होती हैं, अतः खाना बनाने की स्वच्छ गैस (LPG) तक पहुँच बनाकर इन मृत्युओं को कम किया जा सकता है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 3:\nवैज्ञानिक ज्ञान के अपने संकट हैं लेकिन सभी बड़ी चीजों के साथ ऐसा ही है। उन संकटों के परे, जिनके द्वारा यह ज्ञान वर्तमान को डराता है, एक सम्भावित सुखी विश्व, जो कि गरीबी-रहित है, युद्ध-रहित है, रोगमुक्त है, का भविष्य निरूपण (विजन) करता है, जो और किसी से नहीं हो सकता। विज्ञान के चाहे कोई भी अप्रिय परिणाम हो सकते हों, वह अपनी विशेष प्रकृति में मुक्तिदाता है।\n\n51. निम्नलिखित में से कौन-सा एक इस परिच्छेद का सबसे महत्त्वपूर्ण निहितार्थ है?",
+                options: [
+                    "सुखी विश्व विज्ञान का स्वप्न है।",
+                    "विज्ञान ही एक सुखी विश्व का निर्माण कर सकता है लेकिन यह अकेला बड़ा संकट भी है।",
+                    "विज्ञान के बिना सुखी विश्व संभव नहीं है।",
+                    "सुखी विश्व का होना बिलकुल संभव नहीं है, विज्ञान हो या न हो।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) विज्ञान के बिना सुखी विश्व संभव नहीं है</b>। परिच्छेद स्पष्ट कहता है कि विज्ञान ऐसे सुखी विश्व का निरूपण करता है 'जो और किसी से नहीं हो सकता' (as nothing else can)।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 4:\nआर्कटिक के जीवाश्म ईंधन, मत्स्य और खनिजों के विपुल भण्डार अब वर्ष में कहीं अधिक लम्बे समय तक सुलभ हैं। लेकिन अंटार्कटिका, जो कि शीत युद्ध (कोल्ड वार) के दौरान हुई अंटार्कटिक संधि के कारण शोषण से संरक्षित है और किसी भी देश द्वारा किए जाने वाले राज्यक्षेत्रीय दावों के अंतर्गत नहीं आता, के विपरीत आर्कटिक को उद्योगीकरण से सुरक्षित रखने के लिए कोई कानूनी व्यवस्था नहीं है, विशेषकर उस समय जब विश्व अधिक से अधिक संसाधनों के लिए लालायित है। हिम-मुक्त ग्रीष्म की सुस्पष्ट संभावना ने आर्कटिक तट वाले देशों को पिघलते सागर के बड़े खण्डों की छीना-झपटी के लिए उत्साहित किया है।\n\n52. निम्नलिखित में से कौन-सा एक इस परिच्छेद का सबसे महत्त्वपूर्ण निहितार्थ है?",
+                options: [
+                    "भारत आर्कटिक प्रदेश में राज्यक्षेत्रीय दावे कर सकता है और उसके संसाधनों तक इसकी मुक्त पहुँच हो सकती है।",
+                    "आर्कटिक में ग्रीष्म हिम का पिघलना भू-राजनीति में परिवर्तनों का कारण बनता है।",
+                    "आर्कटिक क्षेत्र भविष्य में विश्व के संसाधनों की कमी की भारी समस्या को सुलझाएगा।",
+                    "आर्कटिक क्षेत्र में अंटार्कटिका से अधिक संसाधन हैं।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> हिम-मुक्त ग्रीष्म और कानूनी संरक्षण के अभाव में तटीय देशों के बीच पिघलते सागर व संसाधनों की छीना-झपटी भू-राजनीति में बदलाव की ओर स्पष्ट संकेत करती है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 5:\nडब्ल्यू.टी.ओ. का सदस्य होने के कारण भारत उन समझौतों से बँधा हुआ है जिन पर भारत समेत इसके सदस्यों ने हस्ताक्षर किए हैं एवं अनुसमर्थन किया है। समझा जाता है कि कृषि समझौते के अनुच्छेद 6 के अनुसार कृषि उत्पादों के लिए न्यूनतम समर्थन मूल्य उपलब्ध कराने से विकृति आएगी और इसे सीमाओं के अधीन रखा गया है। 'न्यूनतम समर्थनों' से उत्पन्न आर्थिक सहायता विकासशील देशों के लिए कृषि उत्पादन के मूल्य के 10 प्रतिशत से अधिक नहीं हो सकती। भारत में पी.डी.एस. के लिए न्यूनतम समर्थन मूल्य और खाद्यान्न का सार्वजनिक स्टॉकहोल्डिंग आवश्यक हैं। यह संभव है कि कुछ वर्षों में उत्पादकों को दी जाने वाली आर्थिक सहायता कृषि उत्पादन के मूल्य के 10 प्रतिशत से अधिक बढ़ जाए।\n\n53. उपर्युक्त परिच्छेद क्या निर्णायक संदेश देता है?",
+                options: [
+                    "भारत को अपने पी.डी.एस. को संशोधित करना चाहिए।",
+                    "भारत को डब्ल्यू.टी.ओ. का सदस्य नहीं होना चाहिए।",
+                    "भारत के लिए, खाद्य सुरक्षा व्यापार के साथ टकराव उत्पन्न करती है।",
+                    "भारत अपने गरीबों को खाद्य सुरक्षा देता है।"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C)</b> WTO की 10% सब्सिडी सीमा (व्यापार नियम) और भारत की PDS हेतु MSP व सार्वजनिक स्टॉकहोल्डिंग (खाद्य सुरक्षा) के बीच सीधा टकराव उभरता है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 6:\nभारत की शिक्षा प्रणाली उस व्यापक शिक्षा प्रणाली के नमूने पर बनी है जो यूरोप में 19वीं शताब्दी में विकसित हुई और बाद में विश्व में फैल गई। इस व्यवस्था का उद्देश्य है कि बच्चों को 'अच्छे' नागरिक और उत्पादक श्रमिक के रूप में अनुकूलित किया जाए। यह व्यवस्था औद्योगिक युग के लिए उपयुक्त थी जिसमें सीमित क्षमतावाले अनुपालनकर्ता श्रमिकों की लगातार पूर्ति की माँग थी। हमारे शिक्षण संस्थान ऐसे कारखानों की तरह हैं जिनमें घंटियाँ होती हैं, वर्दियाँ होती हैं और शिक्षार्थियों के जत्थे तैयार किए जाते हैं, ऐसे शिक्षार्थी जो अनुपालन के लिए ही बनाए जा रहे हैं। किन्तु, आर्थिक दृष्टिकोण से वर्तमान वातावरण पूर्णतः भिन्न है। यह एक जटिल, अस्थिर एवं भूमंडलीय रूप से अंतःसंबंधित संसार है।\n\n54. उपर्युक्त परिच्छेद के संदर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. भारत अपनी त्रुटिपूर्ण शिक्षा प्रणाली के कारण तत्त्वतः विकासशील देश बना हुआ है।\n2. आज के शिक्षार्थियों के लिए नए युग के कौशल-समूह प्राप्त करना आवश्यक है।\n3. काफी संख्या में भारतीय शिक्षा प्राप्त करने के लिए कुछ विकसित देशों में जाते हैं क्योंकि वहाँ की शिक्षा प्रणालियाँ उन समाजों का पूर्ण प्रतिबिम्ब हैं जिनमें वे कार्य करती हैं।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                options: [
+                    "केवल 1 और 3",
+                    "केवल 2",
+                    "केवल 2 और 3",
+                    "1, 2 और 3"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) केवल 2</b>। वर्तमान जटिल, अस्थिर व भूमंडलीय आर्थिक वातावरण के अनुरूप आज के शिक्षार्थियों को पुराने औद्योगिक ढाँचे के बजाय नए युग के कौशल-समूह अर्जित करना आवश्यक है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 7:\nआहार-नियंत्रण (डाइटिंग) का प्रचलन महामारी बन चुका है; हर कोई एक श्रेष्ठ शरीर प्राप्त करने के तरीके की तलाश में है। हम सभी संजातीयता, आनुवंशिकी, पारिवारिक इतिहास, लिंग, आयु, शारीरिक और मानसिक तथा आध्यात्मिक स्वास्थ्य स्थिति, जीवनशैली एवं वरीयता के संदर्भ में भिन्न हैं। इस कारण से हम किस आहार को सहन कर सकते हैं या किस आहार के प्रति संवेदनशील हैं, इस मामले में भी भिन्न हैं। अतः हम वास्तव में अनेक जटिलताओं में कमी एक आहार या आहार-पुस्तिका में नहीं ला सकते। यह विश्वभर में मोटापे पर नियंत्रण रखने में आहारों (डाइट) की विफलता को स्पष्ट करता है। जब तक वजन बढ़ने के कारणों को भली-भाँति समझा नहीं जाएगा और उन्हें दूर नहीं किया जाएगा और जब तक आदतों को स्थायी तौर पर बदला नहीं जाएगा, कोई भी आहार शायद सफल नहीं होगा।\n\n55. उपर्युक्त परिच्छेद से कौन-सा सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष (इंफेरेंस) निकाला जा सकता है?",
+                options: [
+                    "मोटापा विश्वभर में एक महामारी बन गया है।",
+                    "बहुत-से लोग श्रेष्ठ शरीर प्राप्त करने की धुन में लगे हैं।",
+                    "मोटापा तत्त्वतः एक असाध्य रोग है।",
+                    "मोटापे के लिए कोई पूर्ण आहार अथवा एक समाधान नहीं है।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> प्रत्येक व्यक्ति की आनुवंशिकी, स्वास्थ्य और जीवनशैली भिन्न होने के कारण सभी जटिलताओं को किसी एक आहार में नहीं समेटा जा सकता—अतः मोटापे के लिए कोई एक पूर्ण आहार या एकमात्र समाधान नहीं है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 8:\nएकधान्य कृषि करने में बड़े जोखिम हैं। कोई एकमात्र रोग या पीड़क विश्वभर के खाद्य उत्पादन की कतारों का समूल नाश कर सकता है, एक भयप्रद सम्भावना यह है कि इसकी बढ़ती हुई और अपेक्षाकृत धनाढ्य जनसंख्या 2050 तक 70% और अधिक खाद्य का उपभोग करेगी। परिवर्तित होती जलवायु से ये जोखिम और अधिक बढ़ गए हैं। जैसे-जैसे ग्रह गर्म होगा और मानसून वर्षा में तीव्रता आएगी, एशिया की कृषिभूमियाँ बाढ़ग्रस्त हो जाएँगी। उत्तरी अमेरिका को अधिक गहन सूखे का सामना करना होगा और फसल के रोग नए परिमाणों तक विस्तारित हो जाएँगे।\n\n56. निम्नलिखित में से कौन-सा सर्वाधिक तार्किक, तर्कसंगत और निर्णायक संदेश इस परिच्छेद द्वारा दिया गया है?",
+                options: [
+                    "फसल आनुवंशिक विविधता को सुरक्षित रखना जलवायु परिवर्तन के प्रभावों के विरुद्ध बीमा है।",
+                    "बहुत अधिक जोखिम होने के बावजूद, विश्व में खाद्य सुरक्षा को सुनिश्चित करने का एकमात्र उपाय एकधान्य कृषि ही है।",
+                    "अधिक से अधिक आनुवंशिक तौर पर रूपांतरित फसलें ही केवल सन्निकट खाद्य कमी से विश्व की रक्षा कर सकती हैं।",
+                    "जलवायु परिवर्तन और तर्जनित खाद्य की कमी से एशिया और उत्तरी अमेरिका सबसे बुरी तरह आक्रांत होंगे।"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A)</b> एकधान्य कृषि (Monoculture) के भारी जोखिम और जलवायु परिवर्तन से बढ़ने वाले रोगों-आपदाओं से बचने के लिए फसल आनुवंशिक विविधता को सुरक्षित रखना ही सबसे प्रभावी सुरक्षा (बीमा) है।"
+            },
+            {
+                topic: "लाभ एवं हानि (Profit & Loss)",
+                text: "57. कोई दुकानदार किसी वस्तु को ₹40 में बेचकर X% लाभ कमाता है। तथापि, जब वह उस वस्तु को ₹20 में बेचता है, तो उसे उतने ही प्रतिशत की हानि होती है। वस्तु की मूल लागत कितनी है?",
+                options: ["₹10", "₹20", "₹30", "₹40"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) ₹30</b>। जब लाभ% = हानि%, तब क्रय मूल्य = दोनों विक्रय मूल्यों का औसत = (40 + 20) / 2 = <b>₹30</b>।"
+            },
+            {
+                topic: "ज्यामिति (Geometry)",
+                text: "58. किसी वृत्त की परिधि पर समान दूरी पर 24 बिन्दुएँ हैं। इनमें से शीर्ष के रूप में तीन बिन्दुओं के समुच्चयों से अधिकतम कितने समबाहु त्रिभुज बन सकते हैं?",
+                options: ["4", "6", "8", "12"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 8</b>। समबाहु त्रिभुज के तीन शीर्ष 360°/3 = 120° (अर्थात् 24/3 = 8 बिन्दुओं) के अंतराल पर होंगे। अतः (1,9,17), (2,10,18), ..., (8,16,24) से कुल <b>8 समबाहु त्रिभुज</b> बन सकते हैं।"
+            },
+            {
+                topic: "कैलेंडर एवं अनुक्रम (Calendar Sequence)",
+                text: "59. निम्नलिखित अनुक्रम पर विचार कीजिए :\n4/12/95,  1/1/96,  29/1/96,  26/2/96,  ...\nइस अनुक्रम का अगला पद क्या होगा?",
+                options: ["24/3/96", "25/3/96", "26/3/96", "27/3/96"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 25/3/96</b>। प्रत्येक तिथि में ठीक +28 दिन जोड़े जा रहे हैं। चूँकि 1996 एक <b>लीप वर्ष</b> है (फरवरी में 29 दिन), अतः 26/2/96 + 28 दिन = 3 दिन (फरवरी) + 25 दिन (मार्च) = <b>25/3/96</b>।"
+            },
+            {
+                topic: "क्षेत्रमिति (Mensuration)",
+                text: "60. 5 से.मी. विकर्ण के आयत में फिट करने के लिए बारह समान वर्गों को रखा गया है। आयत में तीन पंक्तियाँ हैं, प्रत्येक में चार वर्ग हैं। निकटवर्ती वर्गों के बीच कोई रिक्त स्थान नहीं है। प्रत्येक वर्ग का क्षेत्रफल क्या है?",
+                options: ["5/7 वर्ग से.मी.", "7/5 वर्ग से.मी.", "1 वर्ग से.मी.", "25/12 वर्ग से.मी."],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 1 वर्ग से.मी.</b>। माना प्रत्येक वर्ग की भुजा = s। आयत की लंबाई = 4s व चौड़ाई = 3s। विकर्ण = √[(4s)² + (3s)²] = 5s = 5 cm ⇒ s = 1 cm। अतः प्रत्येक वर्ग का क्षेत्रफल = 1² = <b>1 वर्ग से.मी.</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Line Graph)",
+                text: "61. नीचे दिए गए आलेख (ग्राफ) पर विचार कीजिए :\nनिम्नलिखित में से कौन-सा कथन ऊपर दिए गए आलेख के संदर्भ में सही नहीं है?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 420 190" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="65" y="16" width="330" height="140" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                            <g stroke="#94a3b8" stroke-width="0.9">
+                                <line x1="120" y1="16" x2="120" y2="156"/><line x1="175" y1="16" x2="175" y2="156"/>
+                                <line x1="230" y1="16" x2="230" y2="156"/><line x1="285" y1="16" x2="285" y2="156"/>
+                                <line x1="340" y1="16" x2="340" y2="156"/>
+                            </g>
+                            <text x="16" y="88" transform="rotate(-90 16 88)" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">कार्य का प्रतिशत</text>
+                            <g font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="end">
+                                <text x="60" y="20">100%</text><text x="60" y="55">75%</text><text x="60" y="90">50%</text>
+                                <text x="60" y="125">25%</text><text x="60" y="159">0%</text>
+                            </g>
+                            <g font-size="9.5" font-weight="bold" fill="#0f172a" text-anchor="middle">
+                                <text x="65" y="173">1 अप्रैल</text><text x="120" y="173">मई</text><text x="175" y="173">जून</text>
+                                <text x="230" y="173">जुलाई</text><text x="285" y="173">अगस्त</text><text x="340" y="173">1 सितम्बर</text>
+                            </g>
+                            <!-- Expected Progress (dashed) -->
+                            <polyline points="65,156 120,121 175,86 230,72 285,58 340,16" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+                            <text x="148" y="52" font-size="10.5" font-weight="bold" fill="#2563eb">अपेक्षित प्रगति (---)</text>
+                            <!-- Actual Progress (solid) -->
+                            <polyline points="65,156 120,142 175,128 230,114 285,100 318,16" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                            <text x="268" y="138" font-size="10.5" font-weight="bold" fill="#dc2626">वास्तविक प्रगति (—)</text>
+                        </svg>
+                    </div>
+                `,
+                options: [
+                    "1 जून को कार्य की वास्तविक प्रगति अपेक्षित प्रगति से कम थी।",
+                    "कार्य की वास्तविक प्रगति की दर अगस्त महीने में सर्वाधिक थी।",
+                    "कार्य वास्तव में अपेक्षित समय से पहले समाप्त हो गया।",
+                    "1 अप्रैल से 1 सितम्बर की अवधि में किसी भी समय वास्तविक प्रगति अपेक्षित प्रगति से अधिक नहीं थी।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> ग्राफ़ में स्पष्ट है कि अगस्त के उत्तरार्ध में वास्तविक प्रगति (ठोस रेखा) अपेक्षित प्रगति (डैश रेखा) को पार कर ऊपर निकल जाती है और 1 सितम्बर से पहले ही 100% हो जाती है। अतः कथन (D) सही नहीं है।"
+            },
+            {
+                topic: "क्रमचय एवं संचय (Permutations)",
+                text: "62. एक खेल प्रतियोगिता के लिए लकड़ी के तीन खण्डकों को मिलाकर बने विजेता-मंच का आकार नीचे दिया गया है। उपलब्ध छः विभिन्न रंगों में से रंग चुनने हैं और लकड़ी के तीनों खण्डकों में से प्रत्येक को इस प्रकार रंगा जाना है कि कोई भी दो खण्डकों का रंग एकसमान न हो। विजेता-मंच को कितने अलग-अलग तरीकों से रंगा जा सकता है?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="35" y="45" width="60" height="50" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+                            <text x="65" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">2</text>
+                            <rect x="95" y="20" width="65" height="75" fill="#fef3c7" stroke="#0f172a" stroke-width="2"/>
+                            <text x="127" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">1</text>
+                            <rect x="160" y="62" width="60" height="33" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+                            <text x="190" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">3</text>
+                        </svg>
+                    </div>
+                `,
+                options: ["120", "81", "66", "36"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 120</b>। पहले खण्डक के लिए 6 रंग, दूसरे के लिए 5 और तीसरे के लिए 4 रंग उपलब्ध हैं। कुल तरीके = 6 × 5 × 4 = <b>120</b>।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Line Graph)",
+                text: "निर्देश (प्रश्न 63 और 64): नीचे दिए गए आलेख (ग्राफ) पर विचार कीजिए जिसमें किसी देश की जन्मदर और मृत्युदर दी गई हैं :\n\n63. आलेख को देखकर यह निष्कर्ष निकाला जा सकता है कि वर्ष 1990 से 2010 तक :",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="58" y="15" width="320" height="145" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                            <g stroke="#cbd5e1" stroke-width="0.9">
+                                <line x1="58" y1="63" x2="378" y2="63"/><line x1="58" y1="112" x2="378" y2="112"/>
+                                <line x1="138" y1="15" x2="138" y2="160"/><line x1="218" y1="15" x2="218" y2="160"/>
+                                <line x1="298" y1="15" x2="298" y2="160"/>
+                            </g>
+                            <text x="15" y="90" transform="rotate(-90 15 90)" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">जन्मदर व मृत्युदर (प्रति हजार)</text>
+                            <g font-size="10" font-weight="bold" fill="#0f172a" text-anchor="end">
+                                <text x="52" y="19">30</text><text x="52" y="67">20</text><text x="52" y="116">10</text><text x="52" y="163">0</text>
+                            </g>
+                            <g font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">
+                                <text x="58" y="176">1970</text><text x="138" y="176">1980</text><text x="218" y="176">1990</text>
+                                <text x="298" y="176">2000</text><text x="374" y="176">2010</text>
+                                <text x="218" y="193">वर्ष</text>
+                            </g>
+                            <!-- Birthrate (solid) -->
+                            <path d="M58,15 C110,20 150,32 218,52 C265,66 300,74 338,76 L378,76" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                            <text x="275" y="55" font-size="11" font-weight="bold" fill="#0f172a">जन्मदर (—)</text>
+                            <!-- Death rate (dashed) -->
+                            <path d="M58,39 C110,50 155,66 218,95 C255,116 280,128 310,131 L378,131" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+                            <text x="235" y="102" font-size="11" font-weight="bold" fill="#dc2626">मृत्यु दर (---)</text>
+                        </svg>
+                    </div>
+                `,
+                options: [
+                    "जनसंख्या की वृद्धि दर बढ़ी है",
+                    "जनसंख्या की वृद्धि दर घटी है",
+                    "जनसंख्या की वृद्धि दर स्थिर रही है",
+                    "जनसंख्या की वृद्धि दर किसी प्रवृत्ति को नहीं दिखाती"
+                ],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) जनसंख्या की वृद्धि दर बढ़ी है</b>। जनसंख्या वृद्धि दर = जन्मदर − मृत्युदर। 1990 में अंतर ≈ 22.5 − 13.5 = 9 प्रति हजार था, जो 2010 तक बढ़कर ≈ 17.5 − 6 = 11.5 प्रति हजार हो गया।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Line Graph)",
+                text: "निर्देश (उपर्युक्त जन्मदर-मृत्युदर आलेख के आधार पर):\n\n64. ऊपर दिए गए आलेख के संदर्भ में, 1970 को आधार वर्ष मानकर निम्नलिखित कथनों पर विचार कीजिए :\n1. 35 वर्षों के पश्चात् जनसंख्या स्थिर हो गई है।\n2. 35 वर्षों के पश्चात् जनसंख्या वृद्धि दर स्थिर हो गई है।\n3. पहले 10 वर्षों में मृत्युदर में 10% की गिरावट हुई है।\n4. 35 वर्षों के बाद जन्मदर स्थिर हो गई है।\nउपर्युक्त में से कौन-से सर्वाधिक तार्किक एवं तर्कसंगत कथन हैं?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 400 205" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="58" y="15" width="320" height="145" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+                            <g stroke="#cbd5e1" stroke-width="0.9">
+                                <line x1="58" y1="63" x2="378" y2="63"/><line x1="58" y1="112" x2="378" y2="112"/>
+                                <line x1="138" y1="15" x2="138" y2="160"/><line x1="218" y1="15" x2="218" y2="160"/>
+                                <line x1="298" y1="15" x2="298" y2="160"/>
+                            </g>
+                            <text x="15" y="90" transform="rotate(-90 15 90)" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f172a">जन्मदर व मृत्युदर (प्रति हजार)</text>
+                            <g font-size="10" font-weight="bold" fill="#0f172a" text-anchor="end">
+                                <text x="52" y="19">30</text><text x="52" y="67">20</text><text x="52" y="116">10</text><text x="52" y="163">0</text>
+                            </g>
+                            <g font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">
+                                <text x="58" y="176">1970</text><text x="138" y="176">1980</text><text x="218" y="176">1990</text>
+                                <text x="298" y="176">2000</text><text x="374" y="176">2010</text>
+                                <text x="218" y="193">वर्ष</text>
+                            </g>
+                            <path d="M58,15 C110,20 150,32 218,52 C265,66 300,74 338,76 L378,76" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                            <text x="275" y="55" font-size="11" font-weight="bold" fill="#0f172a">जन्मदर (—)</text>
+                            <path d="M58,39 C110,50 155,66 218,95 C255,116 280,128 310,131 L378,131" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6,4"/>
+                            <text x="235" y="102" font-size="11" font-weight="bold" fill="#dc2626">मृत्यु दर (---)</text>
+                        </svg>
+                    </div>
+                `,
+                options: ["केवल 1 और 2", "1, 2 और 3", "3 और 4", "2 और 4"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 2 और 4</b>। 35 वर्ष बाद (2005 से) जन्मदर और मृत्युदर दोनों क्षैतिज (स्थिर) हो जाती हैं, जिससे जन्मदर (4) और जनसंख्या वृद्धि दर (2) स्थिर हो गई है। चूँकि जन्मदर > मृत्युदर है, अतः जनसंख्या अभी भी बढ़ रही है (1 गलत)। 1970–80 में मृत्युदर 25 से 21 हुई = 16% गिरावट (3 गलत)।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Graph Comparison)",
+                text: "65. चित्र A और B में एक फर्म में श्रमिकों की प्रति वर्ष औसत प्रति घंटा आय (E) निरूपित की गई है। चित्रों से यह देखा जा सकता है कि :",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Fig A -->
+                            <line x1="48" y1="142" x2="210" y2="142" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="48" y1="142" x2="48" y2="18" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="48" y="12" text-anchor="middle" font-size="10" font-weight="bold">E</text>
+                            <text x="130" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">चित्र A</text>
+                            <g font-size="9" font-weight="bold" text-anchor="end">
+                                <text x="43" y="145">20</text><text x="43" y="118">25</text><text x="43" y="91">30</text><text x="43" y="64">35</text><text x="43" y="37">40</text>
+                            </g>
+                            <g font-size="9" font-weight="bold" text-anchor="middle">
+                                <text x="48" y="156">2013</text><text x="86" y="156">14</text><text x="124" y="156">15</text><text x="162" y="156">16</text><text x="200" y="156">17</text>
+                            </g>
+                            <line x1="48" y1="142" x2="200" y2="34" stroke="#2563eb" stroke-width="2"/>
+                            <circle cx="48" cy="142" r="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="86" cy="115" r="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="124" cy="88" r="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="162" cy="61" r="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="200" cy="34" r="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+                            <!-- Fig B -->
+                            <line x1="278" y1="142" x2="442" y2="142" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="278" y1="142" x2="278" y2="18" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="278" y="12" text-anchor="middle" font-size="10" font-weight="bold">E</text>
+                            <text x="360" y="176" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">चित्र B</text>
+                            <g font-size="9" font-weight="bold" text-anchor="end">
+                                <text x="273" y="145">0</text><text x="273" y="118">10</text><text x="273" y="91">20</text><text x="273" y="64">30</text><text x="273" y="37">40</text>
+                            </g>
+                            <g font-size="9" font-weight="bold" text-anchor="middle">
+                                <text x="278" y="156">2013</text><text x="316" y="156">14</text><text x="354" y="156">15</text><text x="392" y="156">16</text><text x="430" y="156">17</text>
+                            </g>
+                            <g stroke="#94a3b8" stroke-width="1">
+                                <line x1="316" y1="74.5" x2="316" y2="142"/><line x1="354" y1="61" x2="354" y2="142"/>
+                                <line x1="392" y1="47.5" x2="392" y2="142"/><line x1="430" y1="34" x2="430" y2="142"/>
+                            </g>
+                            <line x1="278" y1="88" x2="430" y2="34" stroke="#dc2626" stroke-width="2"/>
+                            <circle cx="278" cy="88" r="3" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+                            <circle cx="316" cy="74.5" r="3" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+                            <circle cx="354" cy="61" r="3" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+                            <circle cx="392" cy="47.5" r="3" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+                            <circle cx="430" cy="34" r="3" fill="#fff" stroke="#dc2626" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                `,
+                options: [
+                    "E के मूल्य अलग-अलग हैं",
+                    "E के परिसर (अर्थात् अधिकतम एवं न्यूनतम के बीच का अंतर) अलग-अलग हैं",
+                    "आलेखों (ग्राफ) की प्रवणता समान है",
+                    "E में वृद्धि की दरें अलग-अलग हैं"
+                ],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) आलेखों (ग्राफ) की प्रवणता समान है</b>। दोनों चित्रों में 2013 से 2017 के मान समान (20, 25, 30, 35, 40) हैं, परिसर = 20 है और वृद्धि दर (प्रवणता) ΔE/ΔY = 5 प्रति वर्ष समान है (केवल Y-अक्ष का पैमाना बदला है)।"
+            },
+            {
+                topic: "आकृति मैट्रिक्स (Non-Verbal Reasoning)",
+                text: "66. नीचे दिए गए चित्रों पर विचार कीजिए :\nप्रश्नवाचक चिह्न (?) के स्थान पर उपयुक्त रूप से आने वाला सही उत्तर कौन-सा है? (नीचे दिए गए विकल्प चित्र से चुनें)",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">प्रश्न आकृति (मैट्रिक्स)</div>
+                        <img src="https://files.catbox.moe/bqm177.jpg" alt="UPSC CSAT 2018 Q66 Matrix">
+                        <div class="vis-cap">विकल्प चित्र — (a), (b), (c), (d)</div>
+                        <img src="https://files.catbox.moe/02ffn1.png" alt="UPSC CSAT 2018 Q66 Options">
+                    </div>
+                `,
+                options: ["चित्र (a)", "चित्र (b)", "चित्र (c)", "चित्र (d)"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) चित्र (a)</b>। प्रत्येक पंक्ति में तीन ऊपरी आकृतियाँ (ऊपर की ओर चाप+बिंदु, क्षैतिज रेखा+काला वर्ग, नीचे की ओर चाप+तीर) तथा तीन प्रकार के पैर (2 बाएँ मुड़े पैर, 3 T-पैर, 4 उल्टे-V पैर) एक-एक बार आते हैं। तीसरी पंक्ति में लुप्त संयोजन <b>क्षैतिज रेखा + काला वर्ग + 2 बाएँ मुड़े पैर</b> है, जो <b>चित्र (a)</b> में है।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Cost & Sales Graph)",
+                text: "67. निम्नांकित चित्रों A और B में क्रमशः किसी उत्पाद की निर्माण लागत और प्रक्षेपित बिक्री दिखाई गई है। कम-से-कम कितने अददों का निर्माण किया जाना चाहिए ताकि हानि न हो?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Fig A -->
+                            <line x1="48" y1="142" x2="212" y2="142" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="48" y1="142" x2="48" y2="18" stroke="#0f172a" stroke-width="1.5"/>
+                            <g stroke="#cbd5e1" stroke-width="0.8">
+                                <line x1="98" y1="18" x2="98" y2="142"/><line x1="148" y1="18" x2="148" y2="142"/><line x1="198" y1="18" x2="198" y2="142"/>
+                                <line x1="48" y1="108" x2="212" y2="108"/><line x1="48" y1="84" x2="212" y2="84"/><line x1="48" y1="60" x2="212" y2="60"/><line x1="48" y1="36" x2="212" y2="36"/>
+                            </g>
+                            <text x="14" y="80" transform="rotate(-90 14 80)" text-anchor="middle" font-size="9" font-weight="bold">लागत (₹ लाख)</text>
+                            <g font-size="9" font-weight="bold" text-anchor="end">
+                                <text x="43" y="132">4</text><text x="43" y="111">5</text><text x="43" y="87">6</text><text x="43" y="63">7</text><text x="43" y="39">8</text>
+                            </g>
+                            <g font-size="8.5" font-weight="bold" text-anchor="middle">
+                                <text x="98" y="155">1000</text><text x="148" y="155">2000</text><text x="198" y="155">3000</text>
+                                <text x="130" y="174" font-size="10" fill="#b45309">चित्र A (विनिर्मित अदद)</text>
+                            </g>
+                            <line x1="48" y1="108" x2="208" y2="31" stroke="#dc2626" stroke-width="2.2"/>
+                            <!-- Fig B -->
+                            <line x1="278" y1="142" x2="442" y2="142" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="278" y1="142" x2="278" y2="18" stroke="#0f172a" stroke-width="1.5"/>
+                            <g stroke="#cbd5e1" stroke-width="0.8">
+                                <line x1="328" y1="18" x2="328" y2="142"/><line x1="378" y1="18" x2="378" y2="142"/><line x1="428" y1="18" x2="428" y2="142"/>
+                                <line x1="278" y1="120" x2="442" y2="120"/><line x1="278" y1="98" x2="442" y2="98"/><line x1="278" y1="76" x2="442" y2="76"/><line x1="278" y1="54" x2="442" y2="54"/><line x1="278" y1="32" x2="442" y2="32"/>
+                            </g>
+                            <text x="242" y="80" transform="rotate(-90 242 80)" text-anchor="middle" font-size="9" font-weight="bold">विक्रय मूल्य (₹)</text>
+                            <g font-size="9" font-weight="bold" text-anchor="end">
+                                <text x="273" y="123">300</text><text x="273" y="101">350</text><text x="273" y="79">400</text><text x="273" y="57">450</text><text x="273" y="35">500</text>
+                            </g>
+                            <g font-size="8.5" font-weight="bold" text-anchor="middle">
+                                <text x="328" y="155">1000</text><text x="378" y="155">2000</text><text x="428" y="155">3000</text>
+                                <text x="360" y="174" font-size="10" fill="#b45309">चित्र B (बेचे गए अदद)</text>
+                            </g>
+                            <path d="M278,22 Q295,62 328,76 L378,98 L428,120" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                        </svg>
+                    </div>
+                `,
+                options: ["2000", "2500", "3000", "3500"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) 2000</b>। 1000 अददों पर: लागत = ₹6 लाख, बिक्री = 1000×400 = ₹4 लाख (हानि)। 2000 अददों पर: लागत = ₹7 लाख, बिक्री = 2000×350 = ₹7 लाख (न लाभ, न हानि)। अतः हानि न होने हेतु कम-से-कम <b>2000 अदद</b> बनाने होंगे।"
+            },
+            {
+                topic: "ऐकिक नियम (Unitary Method)",
+                text: "68. एक लिफ्ट में 18 वयस्क या 30 बच्चों को ले जाने की क्षमता है। लिफ्ट में 12 वयस्कों के साथ कितने बच्चे आ सकते हैं?",
+                options: ["6", "10", "12", "15"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) 10</b>। 18 वयस्क = 30 बच्चे ⇒ 6 वयस्क = 10 बच्चे। 12 वयस्क चढ़ने के बाद 6 वयस्कों की जगह बची है, जिसमें <b>10 बच्चे</b> आ सकते हैं।"
+            },
+            {
+                topic: "चक्रवृद्धि ब्याज (Compound Interest)",
+                text: "69. किसी व्यक्ति ने ₹22,800 कीमत का रेफ्रीजरेटर 12.5% चक्रवृद्धि ब्याज (वार्षिक) पर खरीदा। पहले वर्ष के अंत पर उसने ₹8,650 एवं दूसरे वर्ष के अंत पर ₹9,125 चुकाए। ऋण पूरा चुकाने के लिए उसे तीसरे वर्ष के अंत में कितने रुपये का भुगतान करना होगा?",
+                options: ["₹9,990", "₹10,000", "₹10,590", "₹11,250"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) ₹11,250</b>। 12.5% = 1/8 ⇒ मिश्रधन गुणक = 9/8। वर्ष 1 के अंत में: 22,800×(9/8) = ₹25,650; ₹8,650 चुकाने पर शेष = ₹17,000। वर्ष 2 के अंत में: 17,000×(9/8) = ₹19,125; ₹9,125 चुकाने पर शेष = ₹10,000। वर्ष 3 के अंत में देय राशि = 10,000×(9/8) = <b>₹11,250</b>।"
+            },
+            {
+                topic: "आकृति अनुक्रम (Figure Series)",
+                text: "70. निम्नांकित चित्रों (I) से (VI) तक में कुछ भाग नियमित दिशाओं में अपनी स्थितियाँ बदलते हुए दिखाए गए हैं। उसी अनुक्रम का अनुसरण करते हुए नीचे दिए गए चित्रों में से कौन-सा चरण (VII) में आएगा? (नीचे दिए गए विकल्प चित्र से चुनें)",
+                visual: `
+                    <div class="q-visual-box">
+                        <div class="vis-cap">प्रश्न आकृति — चरण (I) से (VI)</div>
+                        <img src="https://files.catbox.moe/avm0dh.jpg" alt="UPSC CSAT 2018 Q70 Sequence">
+                        <div class="vis-cap">विकल्प चित्र — (a), (b), (c), (d)</div>
+                        <img src="https://files.catbox.moe/1z646a.png" alt="UPSC CSAT 2018 Q70 Options">
+                    </div>
+                `,
+                options: ["चित्र (a)", "चित्र (b)", "चित्र (c)", "चित्र (d)"],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B) चित्र (b)</b>। वृत्त में 6 खण्ड हैं। प्रत्येक चरण में वर्ग (□) 1 खण्ड दक्षिणावर्त (Clockwise) और त्रिभुज (△) 1 खण्ड वामावर्त (Anticlockwise) घूमता है। 6 चरणों के बाद चरण (VII) ठीक चरण (I) की स्थिति (ऊपर वर्ग और नीचे-बाएँ त्रिभुज) पर लौट आता है, जो <b>चित्र (b)</b> है।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Demography Graph)",
+                text: "71. निम्नांकित आलेखों में दिए गए वक्र कुछ दशकों की अवधि में दो देशों A और B की जनसंख्या में विभिन्न आयु वर्गों को प्रदर्शित करते हैं।\n\nउपर्युक्त आलेखों के संदर्भ में, निम्नलिखित में से कौन-से सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष (इंफेरेंस) निकाले जा सकते हैं?\n1. पिछले ढाई दशकों में देश B के निर्भरता अनुपात में कमी आई है।\n2. अगले ढाई दशकों के अंत में, देश A का निर्भरता अनुपात, देश B के निर्भरता अनुपात की तुलना में बहुत कम हो जाएगा।\n3. अगले दो दशकों में, देश A की तुलना में देश B में कुल जनसंख्या के सापेक्ष कार्यशील जनसंख्या बढ़ जाएगी।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 460 225" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Country A -->
+                            <text x="125" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">देश A</text>
+                            <rect x="38" y="20" width="175" height="145" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+                            <g font-size="8.5" font-weight="bold" text-anchor="end">
+                                <text x="34" y="24">1.2</text><text x="34" y="48">1.0</text><text x="34" y="72">0.8</text><text x="34" y="96">0.6</text><text x="34" y="120">0.4</text><text x="34" y="144">0.2</text><text x="34" y="166">0</text>
+                            </g>
+                            <g font-size="8" font-weight="bold" text-anchor="middle">
+                                <text x="38" y="177">1950</text><text x="73" y="177">1970</text><text x="108" y="177">1990</text><text x="143" y="177">2010</text><text x="178" y="177">2030</text><text x="213" y="177">2050</text>
+                            </g>
+                            <!-- 15-64 dotted -->
+                            <polyline points="38,122 73,108 108,72 143,44 178,48 213,62" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,2"/>
+                            <!-- <15 solid -->
+                            <polyline points="38,140 73,125 108,127 143,132 178,136 213,140" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                            <!-- 64+ dashed -->
+                            <polyline points="38,158 73,157 108,154 143,147 178,136 213,124" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+                            <!-- Country B -->
+                            <text x="355" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#b45309">देश B</text>
+                            <rect x="268" y="20" width="175" height="145" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+                            <g font-size="8.5" font-weight="bold" text-anchor="end">
+                                <text x="264" y="24">1.2</text><text x="264" y="48">1.0</text><text x="264" y="72">0.8</text><text x="264" y="96">0.6</text><text x="264" y="120">0.4</text><text x="264" y="144">0.2</text><text x="264" y="166">0</text>
+                            </g>
+                            <g font-size="8" font-weight="bold" text-anchor="middle">
+                                <text x="268" y="177">1950</text><text x="303" y="177">1970</text><text x="338" y="177">1990</text><text x="373" y="177">2010</text><text x="408" y="177">2030</text><text x="443" y="177">2050</text>
+                            </g>
+                            <polyline points="268,140 303,126 338,104 373,74 408,42 443,32" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="2,2"/>
+                            <polyline points="268,148 303,136 338,128 373,124 408,126 443,134" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+                            <polyline points="268,160 303,160 338,158 373,154 408,146 443,136" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3"/>
+                            <!-- Legend -->
+                            <line x1="75" y1="205" x2="105" y2="205" stroke="#0f172a" stroke-width="2"/>
+                            <text x="112" y="209" font-size="10" font-weight="bold">&lt;15 वर्ष</text>
+                            <line x1="185" y1="205" x2="215" y2="205" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="2,2"/>
+                            <text x="222" y="209" font-size="10" font-weight="bold">15–64 (कार्यशील)</text>
+                            <line x1="335" y1="205" x2="365" y2="205" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3"/>
+                            <text x="372" y="209" font-size="10" font-weight="bold">64+ वर्ष</text>
+                        </svg>
+                    </div>
+                `,
+                options: ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) केवल 1 और 3</b>। निर्भरता अनुपात = (<15 + 64+) / (15–64)। देश B में 1990 से 2015 तक कार्यशील वर्ग तेजी से बढ़ने से निर्भरता अनुपात घटा है (1 सही)। 2050 में देश A में कार्यशील वर्ग घटकर ~0.85 व आश्रित ~0.54 (अनुपात अधिक) होगा, जबकि देश B में कार्यशील ~1.08 व आश्रित ~0.53 (अनुपात कम) होगा—अतः 2 गलत और 3 सही है।"
+            },
+            {
+                topic: "तार्किक पहेली (Logical Puzzle)",
+                text: "72. लक्ष्मी, उसका भाई, उसकी पुत्री तथा उसका पुत्र बैडमिंटन खिलाड़ी हैं। एक युगल (डबल्स) खेल प्रारंभ होने वाला है :\n(i) लक्ष्मी का भाई उसकी पुत्री से नेट के पार ठीक सम्मुख है।\n(ii) उसका पुत्र, सबसे खराब खिलाड़ी के सहोदर से नेट के पार विकर्णतः सम्मुख है।\n(iii) सबसे अच्छा खिलाड़ी तथा सबसे खराब खिलाड़ी नेट के एक ही तरफ हैं।\n\nसबसे अच्छा खिलाड़ी कौन है?",
+                options: ["उसका भाई", "उसकी पुत्री", "उसका पुत्र", "लक्ष्मी"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) उसका भाई</b>। दो स्थितियाँ बनती हैं: (1) भाई-पुत्र एक तरफ और पुत्री-लक्ष्मी दूसरी तरफ ⇒ पुत्र के विकर्णतः सम्मुख पुत्री है (जिसका सहोदर पुत्र सबसे खराब है), अतः पुत्र का साथी <b>भाई</b> सबसे अच्छा है। (2) भाई-लक्ष्मी एक तरफ और पुत्री-पुत्र दूसरी तरफ ⇒ पुत्र के विकर्णतः सम्मुख भाई है (जिसकी सहोदर लक्ष्मी सबसे खराब है), अतः लक्ष्मी का साथी <b>भाई</b> ही सबसे अच्छा है।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन व अर्थशास्त्र (Policy Rates Graph)",
+                text: "73. नीचे दिए गए आलेख में एक वर्ष की अवधि में केन्द्रीय बैंक द्वारा प्रमुख नीतिगत दरों में अनेक बार किए गए परिवर्तनों को दिखाया गया है।\n\nनिम्नलिखित में से कौन-सा एक केन्द्रीय बैंक की इस कार्रवाई का सबसे संभव कारण है?",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="50" y1="158" x2="405" y2="158" stroke="#0f172a" stroke-width="1.5"/>
+                            <line x1="50" y1="158" x2="50" y2="16" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="105" y="13" font-size="10" font-weight="bold" fill="#0f172a">प्रमुख नीतिगत दरें (% में)</text>
+                            <g font-size="9" font-weight="bold" text-anchor="end">
+                                <text x="45" y="30">7.50</text><text x="45" y="45">7.00</text><text x="45" y="60">6.50</text>
+                                <text x="45" y="75">6.00</text><text x="45" y="90">5.50</text><text x="45" y="105">5.00</text>
+                                <text x="45" y="120">4.50</text><text x="45" y="135">4.00</text><text x="45" y="150">3.50</text>
+                            </g>
+                            <g font-size="8" font-weight="bold" text-anchor="middle">
+                                <text x="68" y="171">जु 2</text><text x="110" y="171">जु 27</text><text x="152" y="171">सित 16</text>
+                                <text x="194" y="171">नव 2</text><text x="236" y="171">दिस 16</text><text x="278" y="171">जन 25</text>
+                                <text x="320" y="171">मार्च 17</text><text x="358" y="171">मई 3</text><text x="394" y="171">जून 16</text>
+                                <text x="152" y="188" font-size="9.5">2010</text><text x="335" y="188" font-size="9.5">2011</text>
+                            </g>
+                            <!-- CRR flat 6.00 -->
+                            <line x1="68" y1="72" x2="394" y2="72" stroke="#0f172a" stroke-width="1.6"/>
+                            <text x="255" y="68" font-size="9.5" font-weight="bold" fill="#0f172a">सी.आर.आर. (6.00%)</text>
+                            <!-- Repo Rate 5.50 -> 7.50 -->
+                            <polyline points="68,87 110,79 152,72 194,64 236,64 278,56 320,48 358,34 394,27" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+                            <text x="255" y="42" font-size="10" font-weight="bold" fill="#dc2626">रेपो दर (5.50 → 7.50)</text>
+                            <!-- Reverse Repo 4.00 -> 6.50 -->
+                            <polyline points="68,132 110,117 152,102 194,94 236,94 278,86 320,78 358,64 394,57" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+                            <text x="240" y="112" font-size="10" font-weight="bold" fill="#2563eb">रिवर्स रेपो दर (4.00 → 6.50)</text>
+                        </svg>
+                    </div>
+                `,
+                options: [
+                    "विदेशी निवेश को प्रोत्साहित करना",
+                    "तरलता में वृद्धि लाना",
+                    "सार्वजनिक और निजी दोनों बचतों में वृद्धि लाना",
+                    "स्फीति-विरोधी कदम"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) स्फीति-विरोधी कदम</b>। रेपो दर (5.50% से 7.50%) और रिवर्स रेपो दर (4.00% से 6.50%) में लगातार वृद्धि संकुचनकारी मौद्रिक नीति है, जिसे केंद्रीय बैंक बाज़ार से अतिरिक्त तरलता कम करके मुद्रास्फीति (महँगाई) नियंत्रित करने के लिए अपनाता है।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Table Interpretation)",
+                text: "निर्देश (प्रश्न 74 और 75): नीचे दी गई तालिका में किसी विशेष वर्ष में किसी देश के विभिन्न राज्यों की प्रति व्यक्ति आय, जी.डी.पी. वृद्धि दर और दूरसंचार सघनता आँकड़े दिखाए गए हैं।\n\n74. ऊपर दी गई तालिका के संदर्भ में, निम्नलिखित में से कौन-सा/से सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष निकाला जा सकता है/निकाले जा सकते हैं?\n1. उच्चतर प्रति व्यक्ति आय सामान्यतः उच्चतर दूरसंचार सघनता से संबद्ध होती है।\n2. उच्चतर जी.डी.पी. वृद्धि दर सदा उच्चतर प्रति व्यक्ति आय को सुनिश्चित करती है।\n3. उच्चतर जी.डी.पी. वृद्धि दर उच्चतर दूरसंचार सघनता को आवश्यक रूप से सुनिश्चित नहीं करती।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                visual: `
+                    <div class="q-visual-box">
+                        <table class="q-tbl" style="font-size:10.5px;">
+                            <tr><th>राज्य</th><th>आय ($)</th><th>GDP%</th><th>दूरसंचार</th><th>राज्य</th><th>आय ($)</th><th>GDP%</th><th>दूरसंचार</th></tr>
+                            <tr><td>राज्य 1</td><td>704</td><td>9.52</td><td>70.27</td><td>राज्य 10</td><td>893</td><td>9.55</td><td>96.7</td></tr>
+                            <tr><td>राज्य 2</td><td>419</td><td>5.31</td><td>35.88</td><td>राज्य 11</td><td>363</td><td>4.7</td><td>57.7</td></tr>
+                            <tr><td>राज्य 3</td><td>254</td><td>10.83</td><td>50.07</td><td>राज्य 12</td><td>966</td><td>7.85</td><td>63.8</td></tr>
+                            <tr><td>राज्य 4</td><td>545</td><td>9.78</td><td>5.94</td><td>राज्य 13</td><td>495</td><td>9.37</td><td>52.3</td></tr>
+                            <tr><td>राज्य 5</td><td>891</td><td>10.8</td><td>76.12</td><td>राज्य 14</td><td>864</td><td>5.46</td><td>97.9</td></tr>
+                            <tr><td>राज्य 6</td><td>1077</td><td>11.69</td><td>77.5</td><td>राज्य 15</td><td>497</td><td>7.48</td><td>62.3</td></tr>
+                            <tr><td>राज्य 7</td><td>900</td><td>8.88</td><td>104.86</td><td>राज्य 16</td><td>777</td><td>7.03</td><td>93.8</td></tr>
+                            <tr><td>राज्य 8</td><td>395</td><td>5.92</td><td>6</td><td>राज्य 17</td><td>335</td><td>5.8</td><td>49.9</td></tr>
+                            <tr><td>राज्य 9</td><td>720</td><td>7.76</td><td>82.25</td><td>राज्य 18</td><td>599</td><td>7.49</td><td>47.84</td></tr>
+                        </table>
+                    </div>
+                `,
+                options: ["केवल 1", "2 और 3", "1 और 3", "केवल 3"],
+                correctAnswer: 2,
+                solution: "<b>उत्तर: (C) 1 और 3</b>। उच्च आय वाले राज्यों (राज्य 6, 7, 10, 14, 16) में दूरसंचार सघनता सामान्यतः उच्च है (1 सही)। राज्य 3 की GDP वृद्धि 10.83% पर भी आय सबसे कम ($254) है (2 गलत)। राज्य 4 की GDP वृद्धि 9.78% होने पर भी दूरसंचार सघनता मात्र 5.94 है (3 सही)।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Table Interpretation)",
+                text: "निर्देश (उपर्युक्त 18 राज्यों की तालिका के आधार पर):\n\n75. ऊपर दी गई तालिका के संदर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. आजकल, पहले से ही उच्च निष्पादन करने वाले किसी राज्य की संपन्नता दूरसंचार अवसंरचना में वृहत् निवेशों को जारी रखे बिना कायम नहीं रखी जा सकती।\n2. आजकल, बहुत उच्च दूरसंचार सघनता किसी राज्य में व्यवसाय एवं आर्थिक विकास को प्रोत्साहित करने के लिए एक सबसे महत्त्वपूर्ण शर्त है।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                visual: `
+                    <div class="q-visual-box">
+                        <table class="q-tbl" style="font-size:10.5px;">
+                            <tr><th>राज्य</th><th>आय ($)</th><th>GDP%</th><th>दूरसंचार</th><th>राज्य</th><th>आय ($)</th><th>GDP%</th><th>दूरसंचार</th></tr>
+                            <tr><td>राज्य 1</td><td>704</td><td>9.52</td><td>70.27</td><td>राज्य 10</td><td>893</td><td>9.55</td><td>96.7</td></tr>
+                            <tr><td>राज्य 2</td><td>419</td><td>5.31</td><td>35.88</td><td>राज्य 11</td><td>363</td><td>4.7</td><td>57.7</td></tr>
+                            <tr><td>राज्य 3</td><td>254</td><td>10.83</td><td>50.07</td><td>राज्य 12</td><td>966</td><td>7.85</td><td>63.8</td></tr>
+                            <tr><td>राज्य 4</td><td>545</td><td>9.78</td><td>5.94</td><td>राज्य 13</td><td>495</td><td>9.37</td><td>52.3</td></tr>
+                            <tr><td>राज्य 5</td><td>891</td><td>10.8</td><td>76.12</td><td>राज्य 14</td><td>864</td><td>5.46</td><td>97.9</td></tr>
+                            <tr><td>राज्य 6</td><td>1077</td><td>11.69</td><td>77.5</td><td>राज्य 15</td><td>497</td><td>7.48</td><td>62.3</td></tr>
+                            <tr><td>राज्य 7</td><td>900</td><td>8.88</td><td>104.86</td><td>राज्य 16</td><td>777</td><td>7.03</td><td>93.8</td></tr>
+                            <tr><td>राज्य 8</td><td>395</td><td>5.92</td><td>6</td><td>राज्य 17</td><td>335</td><td>5.8</td><td>49.9</td></tr>
+                            <tr><td>राज्य 9</td><td>720</td><td>7.76</td><td>82.25</td><td>राज्य 18</td><td>599</td><td>7.49</td><td>47.84</td></tr>
+                        </table>
+                    </div>
+                `,
+                options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 और न ही 2</b>। एक वर्ष के आँकड़ों से दूरसंचार निवेश की अनिवार्यता (1) सिद्ध नहीं होती, और राज्य 4 (5.94 सघनता पर 9.78% GDP वृद्धि) दर्शाता है कि बहुत उच्च दूरसंचार सघनता सबसे महत्त्वपूर्ण शर्त नहीं है (2 अमान्य)।"
+            },
+            {
+                topic: "आँकड़ा निर्वचन (Tax Revenue Graph)",
+                text: "76. नीचे दिया गया आलेख दो दशकों की अवधि में हमारे कर राजस्व के संयोजन को प्रदर्शित करता है।\n\nऊपर दिए गए आलेख के संदर्भ में, निम्नलिखित में से कौन-सा/से सर्वाधिक तार्किक और तर्कसंगत निष्कर्ष निकाला जा सकता है/निकाले जा सकते हैं?\n1. दी गई समयावधि में समग्र कर राजस्व के प्रतिशत के रूप में प्रत्यक्ष करों से राजस्व में वृद्धि हुई है जबकि अप्रत्यक्ष करों से राजस्व में कमी आई है।\n2. उत्पाद शुल्क से प्राप्त राजस्व की प्रवृत्ति प्रदर्शित करती है कि दी हुई समयावधि में निर्माण क्षेत्र का विकास ऋणात्मक रहा है।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                visual: `
+                    <div class="q-visual-box">
+                        <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="48" y="14" width="392" height="142" fill="#fff" stroke="#0f172a" stroke-width="1.3"/>
+                            <text x="14" y="85" transform="rotate(-90 14 85)" text-anchor="middle" font-size="9.5" font-weight="bold">समग्र कर राजस्व %</text>
+                            <g font-size="8.5" font-weight="bold" text-anchor="end">
+                                <text x="43" y="18">45</text><text x="43" y="34">40</text><text x="43" y="50">35</text><text x="43" y="65">30</text>
+                                <text x="43" y="81">25</text><text x="43" y="97">20</text><text x="43" y="113">15</text><text x="43" y="128">10</text>
+                                <text x="43" y="144">5</text><text x="43" y="159">0</text>
+                            </g>
+                            <g font-size="7.5" font-weight="bold" text-anchor="middle">
+                                <text x="52" y="168">90-91</text><text x="95" y="168">95-96</text><text x="138" y="168">03-04</text>
+                                <text x="181" y="168">04-05</text><text x="224" y="168">05-06</text><text x="267" y="168">06-07</text>
+                                <text x="310" y="168">07-08</text><text x="353" y="168">08-09</text><text x="396" y="168">09-10</text><text x="436" y="168">10-11</text>
+                            </g>
+                            <!-- Excise (solid, dark) 42 -> 18 -->
+                            <polyline points="52,24 95,42 138,44 181,53 224,60 267,74 310,88 353,97 396,102 436,98" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Customs (dash-dot, orange) 36 -> 16 -->
+                            <polyline points="52,43 95,53 138,95 181,96 224,97 267,98 310,98 353,101 396,112 436,105" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,3,2,3"/>
+                            <!-- Corporate tax (dotted, blue) 10 -> 42 -->
+                            <polyline points="52,124 95,104 138,77 181,70 224,66 267,58 310,50 353,40 396,30 436,24" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="2,2"/>
+                            <!-- Personal Income tax (dashed, green) 9 -> 17 -->
+                            <polyline points="52,127 95,112 138,106 181,106 224,108 267,104 310,101 353,99 396,92 436,103" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3"/>
+                            <!-- Service tax (red dash-dot-dot) 0 -> 10 -->
+                            <polyline points="52,155 95,152 138,146 181,140 224,134 267,130 310,127 353,124 396,125 436,126" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,2,1,2,1,2"/>
+                            <!-- Legend -->
+                            <g font-size="9" font-weight="bold">
+                                <line x1="20" y1="186" x2="40" y2="186" stroke="#0f172a" stroke-width="2"/><text x="44" y="189">उत्पाद शुल्क</text>
+                                <line x1="112" y1="186" x2="132" y2="186" stroke="#d97706" stroke-width="2" stroke-dasharray="6,3,2,3"/><text x="136" y="189">सीमा शुल्क</text>
+                                <line x1="198" y1="186" x2="218" y2="186" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="2,2"/><text x="222" y="189">कंपनी कर</text>
+                                <line x1="282" y1="186" x2="302" y2="186" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3"/><text x="306" y="189">व्यक्तिगत आयकर</text>
+                                <line x1="392" y1="186" x2="412" y2="186" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,2,1,2"/><text x="416" y="189">सेवा कर</text>
+                            </g>
+                        </svg>
+                    </div>
+                `,
+                options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "न तो 1 और न ही 2"],
+                correctAnswer: 0,
+                solution: "<b>उत्तर: (A) केवल 1</b>। प्रत्यक्ष करों (कंपनी कर + व्यक्तिगत आयकर) का हिस्सा ~19% से बढ़कर ~60% हुआ, जबकि अप्रत्यक्ष करों (उत्पाद + सीमा + सेवा कर) का हिस्सा ~78% से घटकर ~44% हुआ (1 सही)। प्रतिशत हिस्सेदारी घटने का अर्थ निर्माण क्षेत्र का ऋणात्मक विकास नहीं है (2 गलत)।"
+            },
+            {
+                topic: "बीजगणित (Algebra)",
+                text: "77. यदि x − y = 8 है, तो निम्नलिखित में से कौन-सा/से सत्य होना/होने ही चाहिए?\n1. x, y के किसी भी मान के लिए x तथा y दोनों धनात्मक होने ही चाहिए।\n2. x, y के किसी भी मान के लिए यदि x धनात्मक है, तो y ऋणात्मक होना ही चाहिए।\n3. x, y के किसी भी मान के लिए यदि x ऋणात्मक है, तो y धनात्मक होना ही चाहिए।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए :",
+                options: ["केवल 1", "केवल 2", "1 और 2 दोनों", "1, 2 और 3 में से कोई नहीं"],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) 1, 2 और 3 में से कोई नहीं</b>। (1) x=2, y=−6 पर गलत; (2) x=10, y=2 पर गलत; (3) यदि x ऋणात्मक (जैसे −2) हो तो y = x − 8 = −10 (ऋणात्मक) होगा, अतः 3 भी गलत।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 1:\nसस्ते और प्रचुर मांस की तलाश के परिणामस्वरूप फैक्टरी फार्म बनाए गए हैं जहाँ अधिक से अधिक पशुओं को क्रूर और शोचनीय दशाओं में छोटी-छोटी ढेरियों में ठूँसा जाता है। इस प्रकार के प्रचलनों के परिणामस्वरूप विश्व की अनेक स्वास्थ्य संबंधी देशांतरगामी महामारियाँ उठ खड़ी हुई हैं, जैसे कि एवियन फ्लू। विश्वभर में पशुधन का पालन लगातार बढ़ती हुई क्रूर और तंग दशाओं में किया जा रहा है, जहाँ पशु अपना लघु जीवन कृत्रिम प्रकाश, प्रतिजैविकों और वृद्धि हॉर्मोनों के ठसाठस इस्तेमाल के बीच वध होने के दिन तक व्यतीत करते हैं। मांस उत्पादन जल की अत्यधिक खपत माँगता है। मांस के प्रत्येक किलोग्राम के लिए 15000 लीटर जल की आवश्यकता होती है जबकि 1 किलोग्राम धान के लिए 3400 लीटर, 1 किलोग्राम अंडों के लिए 3300 लीटर और 1 किलोग्राम आलू के लिए 255 लीटर जल की आवश्यकता होती है।\n\n78. इस परिच्छेद द्वारा दिया गया सर्वाधिक तर्कसंगत और निर्णायक संदेश कौन-सा है?",
+                options: [
+                    "औद्योगिक पशुपालन (इंडस्ट्रियल फार्मिंग) से बड़े पैमाने पर मांस का उत्पादन करना सस्ता होता है और यह गरीब देशों को प्रोटीन पोषण प्रदान करने के लिए उपयुक्त है।",
+                    "मांस उत्पादन उद्योग पशुओं के प्रति क्रूरता के विरुद्ध कानूनों का उल्लंघन करता है।",
+                    "औद्योगिक पशुपालन के द्वारा बड़े पैमाने पर मांस उत्पादन अवांछनीय है और इसको तुरंत रोक देना चाहिए।",
+                    "मांस उत्पादन की पर्यावरणीय लागत अधारणीय होती है जब इसका उत्पादन औद्योगिक पशुपालन से किया जाता है।"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D)</b> फैक्टरी फार्मिंग से जुड़ी महामारियाँ, प्रतिजैविक-हॉर्मोन का अतिप्रयोग और प्रति किलोग्राम 15,000 लीटर जल की अत्यधिक खपत दर्शाती है कि औद्योगिक पशुपालन से मांस उत्पादन की पर्यावरणीय लागत अधारणीय है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (प्रश्न 79 और 80):\nएक नर बाघ को पेंच बाघ अभयारण्य (टाइगर रिज़र्व) से हटाकर पन्ना राष्ट्रीय पार्क में ले जाकर रखा गया। बाद में, इस बाघ ने अपने घर की ओर 250 मील लंबी दूरी तय की। इस अकेले बाघ की यह यात्रा एक संकट पर प्रकाश डालती है। कई वन्य जीव अभयारण्य मानवता के विशाल सागर के बीच भंगुर आवास के द्वीपों के रूप में विद्यमान हैं। फिर भी कोई बाघ शिकार, जोड़े और अपने क्षेत्र की तलाश में सौ मील के परास में घूम सकता है। भारत के लगभग एक-तिहाई बाघ, बाघ अभयारण्यों के बाहर रहते हैं। यह स्थिति मानव और पशु दोनों के लिए ही संकटपूर्ण है। बाघ और उसके शिकार तभी अलग रह सकते हैं यदि अभयारण्यों के बीच भूमि के मान्य गलियारे हों, ताकि वे बिना छेड़छाड़ के आ-जा सकें।\n\n79. इस परिच्छेद द्वारा दिया गया सर्वाधिक तर्कसंगत और निर्णायक संदेश निम्नलिखित में से कौन-सा है?",
+                options: [
+                    "मनुष्य और वन्य जीव के बीच संघर्ष को सुलझाया नहीं जा सकता चाहे हम जो भी प्रयत्न करें।",
+                    "संरक्षित क्षेत्रों के बीच सुरक्षित वन्य जीव गलियारे, संरक्षण के प्रयत्नों का आवश्यक पहलू हैं।",
+                    "भारत के लिए आवश्यक है कि वह और अधिक संरक्षित क्षेत्रों की घोषणा करे तथा और अधिक बाघ अभयारण्यों की स्थापना करे।",
+                    "भारत के राष्ट्रीय पार्कों और बाघ अभयारण्यों का व्यावसायिक (प्रोफेशनल) प्रबंधन होना चाहिए।"
+                ],
+                correctAnswer: 1,
+                solution: "<b>उत्तर: (B)</b> परिच्छेद के अंतिम वाक्य में स्पष्ट कहा गया है कि बाघ और उसके शिकार के सुरक्षित आवागमन हेतु अभयारण्यों के बीच मान्य वन्य जीव गलियारे होना संरक्षण का आवश्यक पहलू है।"
+            },
+            {
+                topic: "बोधगम्यता (Reading Comprehension)",
+                text: "परिच्छेद - 2 (उपर्युक्त पेंच-पन्ना बाघ परिच्छेद के आधार पर):\n\n80. उपर्युक्त परिच्छेद के संदर्भ में, निम्नलिखित पूर्वधारणाएँ बनाई गई हैं :\n1. एक संरक्षित क्षेत्र से दूसरे संरक्षित क्षेत्र में स्थान-परिवर्तन हुए वन्य जीव के संरक्षण करने की रणनीति प्रायः सफल नहीं होती है।\n2. भारत में बाघों की सुरक्षा के लिए उपयुक्त कानून नहीं हैं और इसके संरक्षण के प्रयास असफल हो गए हैं जिसके कारण बाघ संरक्षित क्षेत्रों से बाहर रहने पर बाध्य हैं।\nउपर्युक्त में से कौन-सी पूर्वधारणा/पूर्वधारणाएँ वैध है/हैं?",
+                options: [
+                    "केवल 1",
+                    "केवल 2",
+                    "1 और 2 दोनों",
+                    "न तो 1 और न ही 2"
+                ],
+                correctAnswer: 3,
+                solution: "<b>उत्तर: (D) न तो 1 और न ही 2</b>। एक अकेले बाघ की यात्रा के आधार पर समग्र स्थान-परिवर्तन रणनीति की विफलता (1) नहीं मानी जा सकती, और न ही परिच्छेद में कानून के अभाव या संरक्षण प्रयासों की असफलता (2) का उल्लेख है।"
+            }
+        ];
+
+        const TOTAL_Q = questions.length;
+        const MARKS_PER_CORRECT = 2.50;
+        const NEGATIVE_MARK = 2.50 / 3;
+        const TIME_MINUTES = 120;
+
+        document.getElementById('home-q-count').innerText = TOTAL_Q;
+
+        let totalSeconds = TIME_MINUTES * 60;
+        let timerInterval;
+        let currentQIndex = 0;
+        let userAnswers = new Array(TOTAL_Q).fill(null);
+        let studentName = "";
+
+        function toggleTopicModal() { document.getElementById('topic-modal-overlay').classList.toggle('show'); }
+        function closeTopicModal(e) { if (e.target.id === 'topic-modal-overlay') toggleTopicModal(); }
+
+        function startTest() {
+            studentName = document.getElementById('candidate-name').value.trim();
+            if (!studentName) {
+                alert("कृपया टेस्ट शुरू करने से पहले अपना नाम दर्ज करें!");
+                return;
+            }
+
+            document.getElementById('display-name-header').innerText = studentName;
+            document.getElementById('res-display-name').innerText = studentName;
+
+            document.getElementById('home-screen').classList.add('hidden');
+            document.getElementById('test-screen').classList.remove('hidden');
+
+            initPalette();
+            loadQuestion(0);
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                let hrs = Math.floor(totalSeconds / 3600);
+                let mins = Math.floor((totalSeconds % 3600) / 60);
+                let secs = totalSeconds % 60;
+
+                let timeStr = "";
+                if (hrs > 0) {
+                    timeStr = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                } else {
+                    timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                }
+                document.getElementById('timer-display').innerText = timeStr;
+
+                if (totalSeconds <= 0) { clearInterval(timerInterval); submitTest(); }
+            }, 1000);
+        }
+
+        function loadQuestion(index) {
+            currentQIndex = index;
+            document.getElementById('q-counter').innerText = `प्रश्न ${index + 1} / ${TOTAL_Q}`;
+            document.getElementById('q-num-display').innerText = `Q. ${index + 1} / ${TOTAL_Q}`;
+
+            const q = questions[index];
+            document.getElementById('q-topic-display').innerText = q.topic;
+            document.getElementById('progress-bar').style.width = `${((index + 1) / TOTAL_Q) * 100}%`;
+            document.getElementById('q-text').innerText = q.text;
+            document.getElementById('q-visual-wrap').innerHTML = q.visual ? q.visual : '';
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            (q.options || []).forEach((optText, i) => {
+                const optDiv = document.createElement('div');
+                optDiv.className = `option ${userAnswers[index] === i ? 'selected' : ''}`;
+                optDiv.onclick = () => selectOption(i);
+                optDiv.innerHTML = `<div class="opt-letter">${letters[i]}</div><div class="opt-text">${optText}</div>`;
+                optsContainer.appendChild(optDiv);
+            });
+
+            document.getElementById('next-btn').innerText = (index === TOTAL_Q - 1) ? 'सबमिट करें' : 'अगला ▶';
+            document.getElementById('answered-counter').innerText = `उत्तर दिए: ${userAnswers.filter(ans => ans !== null).length}`;
+            updatePaletteUI();
+        }
+
+        function selectOption(optIndex) {
+            userAnswers[currentQIndex] = optIndex;
+            loadQuestion(currentQIndex);
+        }
+
+        function markSkipped() { nextQuestion(); }
+        function nextQuestion() { if (currentQIndex < TOTAL_Q - 1) loadQuestion(currentQIndex + 1); else submitTest(); }
+        function prevQuestion() { if (currentQIndex > 0) loadQuestion(currentQIndex - 1); }
+
+        function initPalette() {
+            const grid = document.getElementById('palette-grid');
+            grid.innerHTML = '';
+            for (let i = 0; i < TOTAL_Q; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'q-grid-btn';
+                btn.id = `pal-btn-${i}`;
+                btn.innerText = i + 1;
+                btn.onclick = () => { loadQuestion(i); togglePalette(); };
+                grid.appendChild(btn);
+            }
+        }
+
+        function updatePaletteUI() {
+            for (let i = 0; i < TOTAL_Q; i++) {
+                const btn = document.getElementById(`pal-btn-${i}`);
+                if (!btn) continue;
+                btn.className = 'q-grid-btn';
+                if (i === currentQIndex) btn.classList.add('status-current');
+                else if (userAnswers[i] !== null) btn.classList.add('status-answered');
+            }
+        }
+
+        function togglePalette() {
+            const modal = document.getElementById('palette-modal');
+            const overlay = document.getElementById('overlay');
+            if (modal.classList.contains('open')) {
+                modal.classList.remove('open');
+                overlay.style.display = 'none';
+            } else {
+                updatePaletteUI();
+                modal.classList.add('open');
+                overlay.style.display = 'block';
+            }
+        }
+
+        function retakeTest() {
+            userAnswers = new Array(TOTAL_Q).fill(null);
+            totalSeconds = TIME_MINUTES * 60;
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('home-screen').classList.remove('hidden');
+        }
+
+        function submitTest() {
+            if (totalSeconds > 0 && !confirm("क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?")) return;
+
+            clearInterval(timerInterval);
+            document.title = "SACHIN SHARMA - UPSC CSAT 2018 - SACHIN SHARMA";
+
+            document.getElementById('test-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('palette-modal').classList.remove('open');
+            document.getElementById('overlay').style.display = 'none';
+
+            let correct = 0, wrong = 0, skipped = 0;
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let printHTML = `
+                <div class="print-header-box">
+                    <h2>UPSC CIVIL SERVICES (PRELIMINARY) EXAMINATION 2018</h2>
+                    <h3>GENERAL STUDIES PAPER - II (CSAT · BOOKLET SERIES A)</h3>
+                    <p>अभ्यर्थी का नाम: ${studentName} | अंकन योजना: +2.50, -0.83 (1/3 Negative)</p>
+                    <div class="print-score-row">
+                        <div>कुल अंक: <span style="color: #000;" id="p-score"></span> / ${(TOTAL_Q * MARKS_PER_CORRECT).toFixed(2)}</div>
+                        <div>सही: <span style="color: #10b981;" id="p-correct"></span></div>
+                        <div>गलत: <span style="color: #ef4444;" id="p-wrong"></span></div>
+                        <div>छूटे: <span style="color: #64748b;" id="p-skipped"></span></div>
+                    </div>
+                </div>
+            `;
+
+            questions.forEach((q, idx) => {
+                const uAns = userAnswers[idx];
+                let statusColor = '', statusText = '', printStatusColor = '';
+
+                if (uAns === null) {
+                    skipped++; statusColor = 'var(--skipped)'; statusText = 'अनुत्तरित (SKIPPED)'; printStatusColor = '#64748b';
+                } else if (uAns === q.correctAnswer) {
+                    correct++; statusColor = 'var(--correct)'; statusText = 'सही (CORRECT)'; printStatusColor = '#10b981';
+                } else {
+                    wrong++; statusColor = 'var(--wrong)'; statusText = 'गलत (INCORRECT)'; printStatusColor = '#ef4444';
+                }
+
+                const uAnsText = uAns !== null ? `(${letters[uAns]}) ${q.options[uAns]}` : "कोई नहीं (Unattempted)";
+                const cAnsText = `(${letters[q.correctAnswer]}) ${q.options[q.correctAnswer]}`;
+                const visBlock = q.visual ? q.visual : '';
+
+                reviewContainer.innerHTML += `
+                    <div class="review-box">
+                        <div class="q-header-row" style="margin-bottom:6px;">
+                           <span style="font-size:13px; color:var(--primary); font-weight:bold;">Q${idx + 1}.</span>
+                           <span class="q-topic-tag">${q.topic}</span>
+                        </div>
+                        <div class="review-q">${q.text}</div>
+                        ${visBlock}
+                        <div class="ans-row"><div class="ans-lbl">आपका उत्तर:</div> <div class="ans-val" style="color:${statusColor}">${uAnsText}</div></div>
+                        <div class="ans-row"><div class="ans-lbl">सही उत्तर:</div> <div class="ans-val" style="color:var(--correct)">${cAnsText}</div></div>
+                        <div style="color:${statusColor}; font-size:11px; font-weight:bold; margin-top:2px;">${statusText}</div>
+                        <div class="solution-box"><div class="solution-title">💡 विस्तृत समाधान:</div>${q.solution}</div>
+                    </div>
+                `;
+
+                let optionsHTML = '';
+                (q.options || []).forEach((opt, i) => { optionsHTML += `<div>(${letters[i]}) ${opt}</div>`; });
+                printHTML += `
+                    <div class="print-q-box">
+                        <div class="print-q-head"><span>Q${idx + 1}.</span><span class="print-q-topic">${q.topic}</span></div>
+                        <div class="print-q-text">${q.text}</div>
+                        ${visBlock}
+                        <div class="print-options-grid">${optionsHTML}</div>
+                        <div class="print-ans-row"><strong>आपका उत्तर:</strong> <span style="color:${printStatusColor}">${uAnsText}</span></div>
+                        <div class="print-ans-row"><strong>आधिकारिक उत्तर:</strong> <span style="color:#10b981">${cAnsText}</span></div>
+                        <div class="print-sol-box"><div><strong>व्याख्या:</strong></div>${q.solution}</div>
+
+                        <div class="page-footer-credit">
+                            <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+                            <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            printHTML += `
+                <div class="final-telegram-banner">
+                    <h1>TELEGRAM ID @Avigat1210</h1>
+                    <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Official Test Solutions & Study Materials</p>
+                    <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+                </div>
+            `;
+
+            document.getElementById('print-content').innerHTML = printHTML;
+
+            let marks = (correct * MARKS_PER_CORRECT) - (wrong * NEGATIVE_MARK);
+            if (marks < 0) marks = 0;
+
+            let timeTakenSec = (TIME_MINUTES * 60) - totalSeconds;
+            let m = Math.floor(timeTakenSec / 60);
+            let s = timeTakenSec % 60;
+            let avgTime = Math.round(timeTakenSec / TOTAL_Q);
+            let accuracy = (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 100) : 0;
+
+            document.getElementById('final-score').innerHTML = marks.toFixed(2) + '<span style="font-size: 16px; color: var(--text-muted);"> / ' + (TOTAL_Q * MARKS_PER_CORRECT).toFixed(2) + '</span>';
+
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-skipped').innerText = skipped;
+            document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('stat-time').innerText = `${m}m ${s}s`;
+            document.getElementById('stat-avg-time').innerText = `${avgTime}s`;
+
+            document.getElementById('p-score').innerText = marks.toFixed(2);
+            document.getElementById('p-correct').innerText = correct;
+            document.getElementById('p-wrong').innerText = wrong;
+            document.getElementById('p-skipped').innerText = skipped;
+
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
