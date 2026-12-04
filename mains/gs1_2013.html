@@ -2,11 +2,22 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="author" content="SACHIN SHARMA">
 <meta name="copyright" content="© 2026 SACHIN SHARMA. All rights reserved.">
-<title>SACHIN SHARMA - UPSC Mains GS Paper 1 2013 - SACHIN SHARMA</title>
+<title>SACHIN SHARMA - UPSC Mains GS Paper 1 2013 (Solved) - SACHIN SHARMA</title>
 <style>
+  :root {
+    --bg-dark: #0b0f19;
+    --card-dark: #151b2b;
+    --primary: #f59e0b;
+    --secondary: #3b82f6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #1e293b;
+    --correct: #10b981;
+  }
+
   * {
     margin: 0;
     padding: 0;
@@ -15,128 +26,189 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    background-color: #0b0f19;
-    color: #f8fafc;
-    padding: 18px 14px 65px;
-    line-height: 1.55;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding: 16px 12px 60px;
+    line-height: 1.6;
   }
   .wrap {
-    max-width: 840px;
+    max-width: 820px;
     margin: 0 auto;
   }
+  #print-container {
+    display: none;
+  }
+
   .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .btn-back {
-    background: #151b2b;
-    color: #f8fafc;
-    border: 1.5px solid #f59e0b;
-    padding: 8px 14px;
+    background: var(--card-dark);
+    color: #fef3c7;
+    border: 1.5px solid var(--primary);
+    padding: 8px 13px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
   }
-  .btn-print {
-    background: #3b82f6;
+  .btn-tg {
+    background: #0088cc;
     color: #ffffff;
-    border: none;
-    padding: 9px 16px;
+    padding: 8px 13px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
-    cursor: pointer;
+    text-decoration: none;
   }
+
   .sheet {
-    background: #151b2b;
-    color: #f8fafc;
-    border: 1px solid #1e293b;
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
     border-radius: 14px;
-    padding: 20px 18px;
+    padding: 18px 15px;
   }
   .meta-box {
-    background: #0b0f19;
-    border: 1.5px solid #f59e0b;
+    background: var(--bg-dark);
+    border: 1.5px solid var(--primary);
     border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 16px;
+    padding: 14px 12px;
+    margin-bottom: 14px;
     text-align: center;
   }
   .meta-pill {
     display: inline-block;
     background: rgba(245, 158, 11, 0.16);
-    color: #f59e0b;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 800;
     padding: 3px 10px;
     border-radius: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
   .meta-box h1 {
     font-size: 18px;
     font-weight: 900;
     color: #ffffff;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .meta-sub {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: #cbd5e1;
   }
   .brand-screen {
     font-size: 12px;
     font-weight: 800;
-    color: #f59e0b;
+    color: var(--primary);
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px dashed #1e293b;
+    border-top: 1px dashed var(--border-color);
   }
-  .instruction-box {
-    background: #0b0f19;
-    border-left: 4px solid #f59e0b;
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .act-btn {
+    padding: 10px 8px;
     border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 16px;
+    border: none;
     font-size: 12.5px;
     font-weight: 800;
-    color: #f1f5f9;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
   }
+  .btn-print-q { background: var(--secondary); color: #ffffff; }
+  .btn-print-sol { background: var(--correct); color: #ffffff; }
+  .btn-toggle-all {
+    background: var(--bg-dark);
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    grid-column: span 2;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--bg-dark);
+    color: #cbd5e1;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--primary);
+    color: #000000;
+    border-color: var(--primary);
+  }
+
+  .instruction-box {
+    background: var(--bg-dark);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
   .q-card {
-    background: #0b0f19;
-    border: 1px solid #1e293b;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 14px;
     margin-bottom: 12px;
-  }
-  .q-card:last-child {
-    margin-bottom: 0;
   }
   .q-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 8px;
     flex-wrap: wrap;
   }
   .q-badge {
-    background: rgba(245, 158, 11, 0.15);
-    color: #f59e0b;
-    padding: 3px 8px;
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--primary);
+    padding: 3px 9px;
     border-radius: 6px;
     font-size: 11.5px;
+    font-weight: 900;
+  }
+  .sub-badge {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 10.5px;
     font-weight: 800;
   }
   .marks-badge {
-    background: #f59e0b;
+    background: var(--primary);
     color: #0b0f19;
     padding: 3px 9px;
     border-radius: 10px;
@@ -145,18 +217,88 @@
   }
   .q-hi {
     font-size: 14.5px;
-    font-weight: 900;
+    font-weight: 800;
     color: #ffffff;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
   .q-en {
-    font-size: 13px;
-    font-weight: 800;
-    color: #cbd5e1;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #1e293b;
   }
 
-  #print-container {
+  .ans-toggle-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ans-toggle-btn.open {
+    background: var(--correct);
+    color: #052e16;
+    border-color: var(--correct);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .model-answer {
     display: none;
+    background: #111827;
+    border: 1px solid var(--correct);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #e2e8f0;
+  }
+  .model-answer.show {
+    display: block;
+  }
+  .ans-sec {
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 12px;
+    margin: 9px 0 4px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--primary);
+    padding-left: 7px;
+  }
+  .ans-sec:first-child {
+    margin-top: 0;
+  }
+  .model-answer ul {
+    padding-left: 18px;
+    margin: 4px 0 7px;
+  }
+  .model-answer li {
+    margin-bottom: 4px;
+  }
+  .model-answer b {
+    color: #fef3c7;
+  }
+
+  .footer-screen {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
   }
 
   @media print {
@@ -190,7 +332,7 @@
       transform: translate(-50%, -50%) rotate(-45deg);
       font-size: 68px;
       font-weight: 900;
-      opacity: 0.22 !important;
+      opacity: 0.18 !important;
       z-index: 9999 !important;
       white-space: nowrap;
       pointer-events: none;
@@ -215,24 +357,14 @@
     }
     .print-header-box h3 {
       font-size: 13.5px;
-      color: #1e293b;
-      margin-bottom: 6px;
+      color: #b91c1c;
+      margin-bottom: 5px;
       font-weight: 800;
     }
     .print-header-box p {
       font-size: 11px;
       color: #334155;
       font-weight: 800;
-    }
-    .print-inst {
-      background: #f8fafc !important;
-      border-left: 3px solid #f59e0b !important;
-      padding: 8px 10px;
-      margin-bottom: 12px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #000000 !important;
-      page-break-inside: avoid !important;
     }
     .print-q-box {
       margin-bottom: 12px !important;
@@ -264,9 +396,30 @@
       margin-bottom: 3px;
     }
     .print-q-en {
+      font-size: 11px;
+      font-style: italic;
+      color: #334155 !important;
+      margin-bottom: 6px;
+    }
+    .print-ans-box {
+      background: #fffbeb !important;
+      border-left: 3.5px solid #dc2626 !important;
+      padding: 8px 10px !important;
       font-size: 11.5px;
-      font-weight: 800;
-      color: #1e293b !important;
+      line-height: 1.55;
+      color: #0f172a !important;
+    }
+    .print-ans-box .ans-sec {
+      color: #b91c1c !important;
+      border-left-color: #b91c1c !important;
+      font-size: 11px;
+    }
+    .print-ans-box b {
+      color: #000000 !important;
+    }
+    .print-ans-box ul {
+      padding-left: 16px;
+      margin: 3px 0 6px;
     }
     .page-footer-credit {
       display: flex;
@@ -321,131 +474,733 @@
 <div class="wrap">
   <div class="top-bar">
     <a href="../index.html" class="btn-back">← वापस पोर्टल पर जाएं</a>
-    <button class="btn-print" onclick="runGS1Print()">🖨️ Print PDF Result</button>
+    <a href="https://t.me/Avigat1210" target="_blank" class="btn-tg">✈️ @Avigat1210</a>
   </div>
 
   <div class="sheet">
     <div class="meta-box">
-      <div class="meta-pill">विवरण · UPSC Mains · सामान्य अध्ययन (प्रश्न-पत्र-I) · वर्ष 2013</div>
+      <div class="meta-pill">UPSC Mains Solved · सामान्य अध्ययन (प्रश्न-पत्र-I) · वर्ष 2013</div>
       <h1>UPSC सिविल सेवा मुख्य परीक्षा 2013 — सामान्य अध्ययन (प्रश्न-पत्र-I)</h1>
-      <div class="meta-sub">समय : 3 घंटे | पूर्णांक : 250 अंक | कुल प्रश्न : 25 (सभी अनिवार्य)</div>
+      <div class="meta-sub">समय : 3 घंटे | पूर्णांक : 250 अंक | कुल प्रश्न : 25 (30 प्रश्न-भाग) · मॉडल उत्तर सहित</div>
       <div class="brand-screen">SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
     </div>
 
+    <div class="action-grid">
+      <button class="act-btn btn-print-q" onclick="runGS1Print(false)">📄 केवल प्रश्न-पत्र PDF</button>
+      <button class="act-btn btn-print-sol" onclick="runGS1Print(true)">🖨️ Solved मॉडल उत्तर PDF</button>
+      <button class="act-btn btn-toggle-all" onclick="toggleAllAnswers()">👁️ सभी मॉडल उत्तर खोलें / बंद करें</button>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-chip active" onclick="filterBySubject('ALL', this)">सभी प्रश्न (30)</button>
+      <button class="filter-chip" onclick="filterBySubject('इतिहास एवं संस्कृति', this)">इतिहास एवं संस्कृति</button>
+      <button class="filter-chip" onclick="filterBySubject('भारतीय समाज', this)">भारतीय समाज</button>
+      <button class="filter-chip" onclick="filterBySubject('भूगोल', this)">भूगोल</button>
+    </div>
+
     <div class="instruction-box">
-      निर्देश: प्रश्नों के उत्तर कोष्ठक में विनिर्दिष्ट शब्द सीमा से अधिक न हों। सभी प्रश्न अनिवार्य हैं तथा प्रत्येक प्रश्न/भाग के नियत अंक साथ दिए गए हैं।
+      निर्देश: प्रश्नों के उत्तर कोष्ठक में विनिर्दिष्ट शब्द सीमा (100 / 200 शब्द) के अनुसार तैयार किए गए हैं। सभी प्रश्न अनिवार्य हैं।
     </div>
 
-    <div id="questions-render">
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 1</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">दक्षिण भारत के राजनैतिक इतिहास की दृष्टि से अधिक उपयोगी न होते हुए भी संगम साहित्य उस समय की सामाजिक व आर्थिक स्थिति का अत्यंत प्रभावी शैली में वर्णन करता है। टिप्पणी कीजिए। (200 शब्द)</div><div class="q-en">Though not very useful from the point of view of a connected political history of South India, the Sangam literature portrays the social and economic conditions of its time with remarkable vividness. Comment. (200 words)</div></div>
+    <div id="questions-render"></div>
 
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 2(a)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">आरम्भिक भारतीय शिलालेखों में अंकित 'ताण्डव' नृत्य की विवेचना कीजिए। (100 शब्द)</div><div class="q-en">Discuss the 'Tandava' dance as recorded in early Indian inscriptions. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 2(b)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">मन्दिर वास्तुकला के विकास में चोल वास्तुकला का उच्च स्थान है। विवेचना कीजिए। (100 शब्द)</div><div class="q-en">Chola architecture represents a high watermark in the evolution of temple architecture. Discuss. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 3</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">आयु, लिंग तथा धर्म के बंधनों से मुक्त होकर, भारतीय महिलाएँ भारत के स्वाधीनता संग्राम में अग्रणी बनी रहीं। विवेचना कीजिए। (200 शब्द)</div><div class="q-en">Defying the barriers of age, gender and religion, the Indian women became the torch-bearer during the struggle for freedom in India. Discuss. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 4</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">अनेक विदेशियों ने भारत में बसकर, विभिन्न आन्दोलनों में भाग लिया। भारतीय स्वाधीनता संग्राम में उनकी भूमिका का विश्लेषण कीजिए। (200 शब्द)</div><div class="q-en">Several foreigners made India their homeland and participated in various movements. Analyze their role in the Indian struggle for freedom. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 5</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">"अनेक प्रकार से लॉर्ड डलहौज़ी ने आधुनिक भारत की नींव रखी थी।" व्याख्या कीजिए। (200 शब्द)</div><div class="q-en">"In many ways, Lord Dalhousie was the founder of modern India." Elaborate. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 6</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">आचार्य विनोबा भावे के भूदान व ग्रामदान आन्दोलनों के उद्देश्यों की समालोचनात्मक विवेचना कीजिए और उनकी सफलता का आकलन कीजिए। (200 शब्द)</div><div class="q-en">Critically discuss the objectives of Bhoodan and Gramdan Movements initiated by Acharya Vinoba Bhave and their success. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 7</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">'जय जवान जय किसान' नारे के उद्भव और महत्ता पर एक समालोचनात्मक लेख लिखिए। (200 शब्द)</div><div class="q-en">Write a critical note on the evolution and significance of the slogan, 'Jai Jawan Jai Kisan'. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 8</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">स्वतंत्रता-पूर्व व स्वतंत्रता उपरांत भारत में मौलाना अबुल कलाम आज़ाद के योगदानों की विवेचना कीजिए। (200 शब्द)</div><div class="q-en">Discuss the contributions of Maulana Abul Kalam Azad to pre- and post-independent India. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 9</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">उन परिस्थितियों का विश्लेषण कीजिए जिनके कारण वर्ष 1966 में ताशकंद समझौता हुआ। समझौते की विशिष्टताओं की विवेचना कीजिए। (200 शब्द)</div><div class="q-en">Analyze the circumstances that led to the Tashkent Agreement in 1966. Discuss the highlights of the Agreement. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 10</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">उन परिस्थितियों का समालोचनात्मक परीक्षण कीजिए जिनके कारण भारत को बांग्लादेश के उदय में निर्णायक भूमिका का निर्वहन करना पड़ा। (200 शब्द)</div><div class="q-en">Critically examine the compulsions which prompted India to play a decisive role in the emergence of Bangladesh. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 11</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">"विलम्ब से होने वाले जापानी औद्योगिक क्रान्ति में कुछ ऐसे कारक भी थे जो पश्चिमी देशों के अनुभवों से बिल्कुल भिन्न थे।" विश्लेषण कीजिए। (200 शब्द)</div><div class="q-en">"Latecomer' Industrial Revolution in Japan involved certain factors that were markedly different from what West had experienced." Analyze. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 12</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">"यूरोपीय प्रतिस्पर्धा की दुर्घटनाओं द्वारा अफ्रीका को कृत्रिम रूप से निर्मित छोटे-छोटे राज्यों में काट दिया गया।" विश्लेषण कीजिए। (200 शब्द)</div><div class="q-en">"Africa was chopped into States artificially created by accidents of European competition." Analyze. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 13</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">"अमरीकी क्रान्ति, वणिकवाद के विरुद्ध एक आर्थिक विद्रोह था।" इस कथन की पुष्टि कीजिए। (200 शब्द)</div><div class="q-en">"American Revolution was an economic revolt against mercantilism." Substantiate. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 14</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">आर्थिक महामंदी से निबटने के लिए किन नीतिगत साधनों का प्रयोग किया गया था? (200 शब्द)</div><div class="q-en">What policy instruments were deployed to contain the Great Economic Depression? (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 15</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">भारत में तीव्र शहरीकरण प्रक्रिया ने जिन विभिन्न सामाजिक समस्याओं को जन्म दिया, उनकी विवेचना कीजिए। (200 शब्द)</div><div class="q-en">Discuss the various social problems which originated out of the speedy process of urbanization in India. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 16</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">"महिला संगठनों को लिंग भेद से मुक्त करने के लिए पुरुषों की सदस्यता को बढ़ावा मिलना चाहिए।" टिप्पणी कीजिए। (200 शब्द)</div><div class="q-en">"Male membership needs to be encouraged in order to make women's organization free from gender bias." Comment. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 17</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">भारत में वृद्ध जनसमूह पर वैश्वीकरण के प्रभाव का समालोचनात्मक परीक्षण कीजिए। (200 शब्द)</div><div class="q-en">Critically examine the effect of globalization on the aged population in India. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 18</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">प्रादेशिकता की बढ़ती हुई भावना, पृथक् राज्य की माँग का प्रमुख कारण है। विवेचना कीजिए। (200 शब्द)</div><div class="q-en">Growing feeling of regionalism is an important factor in generation of demand for a separate State. Discuss. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 19(a)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">'महाद्वीपीय विस्थापन' के सिद्धान्त से आप क्या समझते हैं? इसके पक्ष में प्रमुख साक्ष्यों की विवेचना कीजिए। (100 शब्द)</div><div class="q-en">What do you understand by the theory of 'continental drift'? Discuss the prominent evidences in its support. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 19(b)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">भारत के पूर्वी तट पर हाल ही में आए चक्रवात को 'फाइलिन' (Phailin) कहा गया। संसार में उष्णकटिबंधीय चक्रवातों को कैसे नाम दिया जाता है? विस्तार से बताइए। (100 शब्द)</div><div class="q-en">The recent cyclone on east coast of India was called 'Phailin'. How are the tropical cyclones named across the world? Elaborate. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 20(a)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">संसार के शहरी निवास स्थानों में ताप-द्वीपों के बनने के कारण बताइए। (100 शब्द)</div><div class="q-en">Bring out the causes for the formation of heat islands in the urban habitat of the world. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 20(b)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">मौसम-विज्ञान में 'तापमान व्युत्क्रम' की घटना से आप क्या समझते हैं? उस स्थान के मौसम तथा निवासियों को यह कैसे प्रभावित करता है? (100 शब्द)</div><div class="q-en">What do you understand by the phenomenon of 'temperature inversion' in meteorology? How does it affect weather and the habitants of the place? (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 21</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">उत्तरी गोलार्ध में मुख्य गर्म मरुभूमि 20-30 डिग्री उत्तरी अक्षांश पर और महाद्वीपों के पश्चिम की ओर स्थित हैं। क्यों? (200 शब्द)</div><div class="q-en">Major hot deserts in northern hemisphere are located between 20-30 deg N latitudes and on the western side of the continents. Why? (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 22(a)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">पश्चिमी घाट की तुलना में हिमालय में भूस्खलन की घटनाओं के प्रायः होते रहने के कारण बताइए। (100 शब्द)</div><div class="q-en">Bring out the causes for more frequent occurrence of landslides in the Himalayas than in the Western Ghats. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 22(b)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">पश्चिमी घाट की नदियाँ डेल्टा नहीं बनातीं। क्यों? (100 शब्द)</div><div class="q-en">There is no formation of deltas by rivers of the Western Ghats. Why? (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 23(a)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">क्या आप इस बात से सहमत हैं कि भारत के दक्षिणी राज्यों में नई चीनी मिलें खोलने की प्रवृत्ति बढ़ रही है? न्यायसंगत विवेचन कीजिए। (100 शब्द)</div><div class="q-en">Do you agree that there is a growing trend of opening new sugar mills in southern States of India? Discuss with justification. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 23(b)</span><span class="marks-badge">5 अंक</span></div><div class="q-hi">भारत में अति-विकेन्द्रीकृत सूती कपड़ा उद्योग की स्थापना में कारकों का विश्लेषण कीजिए। (100 शब्द)</div><div class="q-en">Analyze the factors for the highly decentralized cotton textile industry in India. (100 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 24</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">जीवाश्मी इंधन की बढ़ती हुई कमी के कारण भारत में परमाणु ऊर्जा का महत्त्व अधिकाधिक बढ़ रहा है। परमाणु ऊर्जा बनाने के लिए आवश्यक कच्चे माल की भारत व संसार में उपलब्धता की विवेचना कीजिए। (200 शब्द)</div><div class="q-en">With growing scarcity of fossil fuels, the atomic energy is gaining more and more significance in India. Discuss the availability of raw material required for the generation of atomic energy in India and in the world. (200 words)</div></div>
-
-      <div class="q-card"><div class="q-head"><span class="q-badge">Q. 25</span><span class="marks-badge">10 अंक</span></div><div class="q-hi">यह कहा जाता है कि भारत में देश की 25 वर्ष की आवश्यकता पूर्ति के लिए शिला-तेल और गैस का पर्याप्त भण्डार है। तथापि, कार्यसूची में सम्पत्ति की निकासी उच्च स्थान पर नज़र नहीं आती। इसकी प्राप्यता तथा आवेष्टित समस्याओं की समालोचनात्मक विवेचना कीजिए। (200 शब्द)</div><div class="q-en">It is said that India has substantial reserves of shale oil and gas, which can feed the needs of the country for quarter century. However, tapping of the resource does not appear to be high on the agenda. Discuss critically the availability and issues involved. (200 words)</div></div>
-    </div>
+    <div class="footer-screen">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀 | Telegram: @Avigat1210</div>
   </div>
 </div>
 
 <script>
   const gs1Questions = [
-    { qNo: "Q. 1", marks: "10 अंक", hi: "दक्षिण भारत के राजनैतिक इतिहास की दृष्टि से अधिक उपयोगी न होते हुए भी संगम साहित्य उस समय की सामाजिक व आर्थिक स्थिति का अत्यंत प्रभावी शैली में वर्णन करता है। टिप्पणी कीजिए। (200 शब्द)", en: "Though not very useful from the point of view of a connected political history of South India, the Sangam literature portrays the social and economic conditions of its time with remarkable vividness. Comment. (200 words)" },
-    { qNo: "Q. 2(a)", marks: "5 अंक", hi: "आरम्भिक भारतीय शिलालेखों में अंकित 'ताण्डव' नृत्य की विवेचना कीजिए। (100 शब्द)", en: "Discuss the 'Tandava' dance as recorded in early Indian inscriptions. (100 words)" },
-    { qNo: "Q. 2(b)", marks: "5 अंक", hi: "मन्दिर वास्तुकला के विकास में चोल वास्तुकला का उच्च स्थान है। विवेचना कीजिए। (100 शब्द)", en: "Chola architecture represents a high watermark in the evolution of temple architecture. Discuss. (100 words)" },
-    { qNo: "Q. 3", marks: "10 अंक", hi: "आयु, लिंग तथा धर्म के बंधनों से मुक्त होकर, भारतीय महिलाएँ भारत के स्वाधीनता संग्राम में अग्रणी बनी रहीं। विवेचना कीजिए। (200 शब्द)", en: "Defying the barriers of age, gender and religion, the Indian women became the torch-bearer during the struggle for freedom in India. Discuss. (200 words)" },
-    { qNo: "Q. 4", marks: "10 अंक", hi: "अनेक विदेशियों ने भारत में बसकर, विभिन्न आन्दोलनों में भाग लिया। भारतीय स्वाधीनता संग्राम में उनकी भूमिका का विश्लेषण कीजिए। (200 शब्द)", en: "Several foreigners made India their homeland and participated in various movements. Analyze their role in the Indian struggle for freedom. (200 words)" },
-    { qNo: "Q. 5", marks: "10 अंक", hi: "\"अनेक प्रकार से लॉर्ड डलहौज़ी ने आधुनिक भारत की नींव रखी थी।\" व्याख्या कीजिए। (200 शब्द)", en: "\"In many ways, Lord Dalhousie was the founder of modern India.\" Elaborate. (200 words)" },
-    { qNo: "Q. 6", marks: "10 अंक", hi: "आचार्य विनोबा भावे के भूदान व ग्रामदान आन्दोलनों के उद्देश्यों की समालोचनात्मक विवेचना कीजिए और उनकी सफलता का आकलन कीजिए। (200 शब्द)", en: "Critically discuss the objectives of Bhoodan and Gramdan Movements initiated by Acharya Vinoba Bhave and their success. (200 words)" },
-    { qNo: "Q. 7", marks: "10 अंक", hi: "'जय जवान जय किसान' नारे के उद्भव और महत्ता पर एक समालोचनात्मक लेख लिखिए। (200 शब्द)", en: "Write a critical note on the evolution and significance of the slogan, 'Jai Jawan Jai Kisan'. (200 words)" },
-    { qNo: "Q. 8", marks: "10 अंक", hi: "स्वतंत्रता-पूर्व व स्वतंत्रता उपरांत भारत में मौलाना अबुल कलाम आज़ाद के योगदानों की विवेचना कीजिए। (200 शब्द)", en: "Discuss the contributions of Maulana Abul Kalam Azad to pre- and post-independent India. (200 words)" },
-    { qNo: "Q. 9", marks: "10 अंक", hi: "उन परिस्थितियों का विश्लेषण कीजिए जिनके कारण वर्ष 1966 में ताशकंद समझौता हुआ। समझौते की विशिष्टताओं की विवेचना कीजिए। (200 शब्द)", en: "Analyze the circumstances that led to the Tashkent Agreement in 1966. Discuss the highlights of the Agreement. (200 words)" },
-    { qNo: "Q. 10", marks: "10 अंक", hi: "उन परिस्थितियों का समालोचनात्मक परीक्षण कीजिए जिनके कारण भारत को बांग्लादेश के उदय में निर्णायक भूमिका का निर्वहन करना पड़ा। (200 शब्द)", en: "Critically examine the compulsions which prompted India to play a decisive role in the emergence of Bangladesh. (200 words)" },
-    { qNo: "Q. 11", marks: "10 अंक", hi: "\"विलम्ब से होने वाले जापानी औद्योगिक क्रान्ति में कुछ ऐसे कारक भी थे जो पश्चिमी देशों के अनुभवों से बिल्कुल भिन्न थे।\" विश्लेषण कीजिए। (200 शब्द)", en: "\"Latecomer' Industrial Revolution in Japan involved certain factors that were markedly different from what West had experienced.\" Analyze. (200 words)" },
-    { qNo: "Q. 12", marks: "10 अंक", hi: "\"यूरोपीय प्रतिस्पर्धा की दुर्घटनाओं द्वारा अफ्रीका को कृत्रिम रूप से निर्मित छोटे-छोटे राज्यों में काट दिया गया।\" विश्लेषण कीजिए। (200 शब्द)", en: "\"Africa was chopped into States artificially created by accidents of European competition.\" Analyze. (200 words)" },
-    { qNo: "Q. 13", marks: "10 अंक", hi: "\"अमरीकी क्रान्ति, वणिकवाद के विरुद्ध एक आर्थिक विद्रोह था।\" इस कथन की पुष्टि कीजिए। (200 शब्द)", en: "\"American Revolution was an economic revolt against mercantilism.\" Substantiate. (200 words)" },
-    { qNo: "Q. 14", marks: "10 अंक", hi: "आर्थिक महामंदी से निबटने के लिए किन नीतिगत साधनों का प्रयोग किया गया था? (200 शब्द)", en: "What policy instruments were deployed to contain the Great Economic Depression? (200 words)" },
-    { qNo: "Q. 15", marks: "10 अंक", hi: "भारत में तीव्र शहरीकरण प्रक्रिया ने जिन विभिन्न सामाजिक समस्याओं को जन्म दिया, उनकी विवेचना कीजिए। (200 शब्द)", en: "Discuss the various social problems which originated out of the speedy process of urbanization in India. (200 words)" },
-    { qNo: "Q. 16", marks: "10 अंक", hi: "\"महिला संगठनों को लिंग भेद से मुक्त करने के लिए पुरुषों की सदस्यता को बढ़ावा मिलना चाहिए।\" टिप्पणी कीजिए। (200 शब्द)", en: "\"Male membership needs to be encouraged in order to make women's organization free from gender bias.\" Comment. (200 words)" },
-    { qNo: "Q. 17", marks: "10 अंक", hi: "भारत में वृद्ध जनसमूह पर वैश्वीकरण के प्रभाव का समालोचनात्मक परीक्षण कीजिए। (200 शब्द)", en: "Critically examine the effect of globalization on the aged population in India. (200 words)" },
-    { qNo: "Q. 18", marks: "10 अंक", hi: "प्रादेशिकता की बढ़ती हुई भावना, पृथक् राज्य की माँग का प्रमुख कारण है। विवेचना कीजिए। (200 शब्द)", en: "Growing feeling of regionalism is an important factor in generation of demand for a separate State. Discuss. (200 words)" },
-    { qNo: "Q. 19(a)", marks: "5 अंक", hi: "'महाद्वीपीय विस्थापन' के सिद्धान्त से आप क्या समझते हैं? इसके पक्ष में प्रमुख साक्ष्यों की विवेचना कीजिए। (100 शब्द)", en: "What do you understand by the theory of 'continental drift'? Discuss the prominent evidences in its support. (100 words)" },
-    { qNo: "Q. 19(b)", marks: "5 अंक", hi: "भारत के पूर्वी तट पर हाल ही में आए चक्रवात को 'फाइलिन' (Phailin) कहा गया। संसार में उष्णकटिबंधीय चक्रवातों को कैसे नाम दिया जाता है? विस्तार से बताइए। (100 शब्द)", en: "The recent cyclone on east coast of India was called 'Phailin'. How are the tropical cyclones named across the world? Elaborate. (100 words)" },
-    { qNo: "Q. 20(a)", marks: "5 अंक", hi: "संसार के शहरी निवास स्थानों में ताप-द्वीपों के बनने के कारण बताइए। (100 शब्द)", en: "Bring out the causes for the formation of heat islands in the urban habitat of the world. (100 words)" },
-    { qNo: "Q. 20(b)", marks: "5 अंक", hi: "मौसम-विज्ञान में 'तापमान व्युत्क्रम' की घटना से आप क्या समझते हैं? उस स्थान के मौसम तथा निवासियों को यह कैसे प्रभावित करता है? (100 शब्द)", en: "What do you understand by the phenomenon of 'temperature inversion' in meteorology? How does it affect weather and the habitants of the place? (100 words)" },
-    { qNo: "Q. 21", marks: "10 अंक", hi: "उत्तरी गोलार्ध में मुख्य गर्म मरुभूमि 20-30 डिग्री उत्तरी अक्षांश पर और महाद्वीपों के पश्चिम की ओर स्थित हैं। क्यों? (200 शब्द)", en: "Major hot deserts in northern hemisphere are located between 20-30 deg N latitudes and on the western side of the continents. Why? (200 words)" },
-    { qNo: "Q. 22(a)", marks: "5 अंक", hi: "पश्चिमी घाट की तुलना में हिमालय में भूस्खलन की घटनाओं के प्रायः होते रहने के कारण बताइए। (100 शब्द)", en: "Bring out the causes for more frequent occurrence of landslides in the Himalayas than in the Western Ghats. (100 words)" },
-    { qNo: "Q. 22(b)", marks: "5 अंक", hi: "पश्चिमी घाट की नदियाँ डेल्टा नहीं बनातीं। क्यों? (100 शब्द)", en: "There is no formation of deltas by rivers of the Western Ghats. Why? (100 words)" },
-    { qNo: "Q. 23(a)", marks: "5 अंक", hi: "क्या आप इस बात से सहमत हैं कि भारत के दक्षिणी राज्यों में नई चीनी मिलें खोलने की प्रवृत्ति बढ़ रही है? न्यायसंगत विवेचन कीजिए। (100 शब्द)", en: "Do you agree that there is a growing trend of opening new sugar mills in southern States of India? Discuss with justification. (100 words)" },
-    { qNo: "Q. 23(b)", marks: "5 अंक", hi: "भारत में अति-विकेन्द्रीकृत सूती कपड़ा उद्योग की स्थापना में कारकों का विश्लेषण कीजिए। (100 शब्द)", en: "Analyze the factors for the highly decentralized cotton textile industry in India. (100 words)" },
-    { qNo: "Q. 24", marks: "10 अंक", hi: "जीवाश्मी इंधन की बढ़ती हुई कमी के कारण भारत में परमाणु ऊर्जा का महत्त्व अधिकाधिक बढ़ रहा है। परमाणु ऊर्जा बनाने के लिए आवश्यक कच्चे माल की भारत व संसार में उपलब्धता की विवेचना कीजिए। (200 शब्द)", en: "With growing scarcity of fossil fuels, the atomic energy is gaining more and more significance in India. Discuss the availability of raw material required for the generation of atomic energy in India and in the world. (200 words)" },
-    { qNo: "Q. 25", marks: "10 अंक", hi: "यह कहा जाता है कि भारत में देश की 25 वर्ष की आवश्यकता पूर्ति के लिए शिला-तेल और गैस का पर्याप्त भण्डार है। तथापि, कार्यसूची में सम्पत्ति की निकासी उच्च स्थान पर नज़र नहीं आती। इसकी प्राप्यता तथा आवेष्टित समस्याओं की समालोचनात्मक विवेचना कीजिए। (200 शब्द)", en: "It is said that India has substantial reserves of shale oil and gas, which can feed the needs of the country for quarter century. However, tapping of the resource does not appear to be high on the agenda. Discuss critically the availability and issues involved. (200 words)" }
+    {
+      qNo: "Q. 1",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "दक्षिण भारत के राजनैतिक इतिहास की दृष्टि से अधिक उपयोगी न होते हुए भी संगम साहित्य उस समय की सामाजिक व आर्थिक स्थिति का अत्यंत प्रभावी शैली में वर्णन करता है। टिप्पणी कीजिए। (200 शब्द)",
+      en: "Though not very useful from the point of view of a connected political history of South India, the Sangam literature portrays the social and economic conditions of its time with remarkable vividness. Comment. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>ईसा की प्रारंभिक तीन शताब्दियों में मदुरै के पांड्य शासकों के संरक्षण में रचित <b>संगम साहित्य</b> (एत्तुत्तोगै, पत्तुपत्तु, तोलकाप्पियम, शिलप्पादिकारम) तिथिक्रम और वंशावली की अस्पष्टता के कारण क्रमिक राजनीतिक इतिहास लेखन में सीमित है, किंतु तत्कालीन समाज और अर्थव्यवस्था का जीवंत दर्पण प्रस्तुत करता है।</p>
+        <div class="ans-sec">सामाजिक जीवन का सजीव चित्रण</div>
+        <ul>
+          <li><b>पाँच पारिस्थितिक प्रदेश (तिणै अवधारणा):</b> समाज को भौगोलिक आधार पर <b>कुरिंजी</b> (पर्वत), <b>मुल्लै</b> (चरागाह), <b>मरुदम</b> (उपजाऊ मैदान), <b>नेयदल</b> (तटीय) और <b>पालै</b> (शुष्क) में बाँटा गया था, जहाँ प्रत्येक क्षेत्र की अलग जीवनशैली थी।</li>
+          <li><b>सामाजिक संरचना एवं स्त्रियों की स्थिति:</b> उत्तर भारत जैसी कठोर वर्ण-व्यवस्था के बजाय सामाजिक प्रतिष्ठा व्यवसाय पर आधारित थी। <b>अव्वैयार</b> व <b>नच्चेल्लैयार</b> जैसी विदुषी कवयित्रियाँ थीं; प्रेम-विवाह (कलवु) प्रचलित था, किंतु विधवाओं की स्थिति कठिन थी।</li>
+        </ul>
+        <div class="ans-sec">आर्थिक स्थिति का वर्णन</div>
+        <ul>
+          <li><b>कृषि व सिंचाई:</b> कावेरी डेल्टा धान, गन्ना और काली मिर्च (यवनप्रिय) की खेती के लिए प्रसिद्ध था।</li>
+          <li><b>समृद्ध रोमन व्यापार:</b> <b>पुहार (कावेरीपट्टनम), मुज़िरिस और अरिकमेडु</b> जैसे बंदरगाहों से मसालों, मोतियों व मलमल का निर्यात होता था, जिसके बदले भारी मात्रा में रोमन स्वर्ण मुद्राएँ प्राप्त होती थीं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>इस प्रकार, राजनीतिक तिथिक्रम की सीमाओं के बावजूद संगम साहित्य प्राचीन तमिलकम की समृद्ध भौतिक संस्कृति, व्यापारिक वैभव और लोकजीवन को समझने का सर्वोत्तम साहित्यिक स्रोत है।</p>
+      `
+    },
+    {
+      qNo: "Q. 2(a)",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "5 अंक · 100 शब्द",
+      hi: "आरम्भिक भारतीय शिलालेखों में अंकित 'ताण्डव' नृत्य की विवेचना कीजिए। (100 शब्द)",
+      en: "Discuss the 'Tandava' dance as recorded in early Indian inscriptions. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>ताण्डव</b> भगवान शिव का ब्रह्मांडीय नृत्य है, जो सृष्टि के सृजन, संरक्षण और संहार के शाश्वत चक्र का प्रतीक है। भरतमुनि के <i>नाट्यशास्त्र</i> के साथ-साथ प्रारंभिक भारतीय अभिलेखों में भी इसका महत्वपूर्ण उल्लेख मिलता है।</p>
+        <div class="ans-sec">शिलालेखों में ताण्डव का अंकन</div>
+        <ul>
+          <li><b>प्रारंभिक अभिलेखीय संदर्भ:</b> गुप्तकालीन व वाकाटक अभिलेखों (जैसे मंदसौर शिलालेख) में शिव की स्तुति में उनके संध्या-ताण्डव और नृत्य मुद्राओं का काव्यात्मक वर्णन मिलता है।</li>
+          <li><b>पल्लव एवं चालुक्य अभिलेख:</b> कांचीपुरम के कैलासनाथ मंदिर और बादामी-पट्टदकल के शिलालेखों में शिव के विभिन्न नृत्य रूपों का उल्लेख है।</li>
+          <li><b>चोल अभिलेख एवं नटराज:</b> राजराज प्रथम और राजेंद्र चोल के तंजावुर बृहदीश्वर मंदिर अभिलेखों में <b>'आडवल्लन' (नृत्य में निपुण शिव)</b> के 108 करणों (नृत्य मुद्राओं) तथा देवदासियों को दिए गए संरक्षण का विस्तृत विवरण है।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>ये अभिलेख प्रमाणित करते हैं कि ताण्डव केवल एक शास्त्रीय नृत्य विधा नहीं, बल्कि शैव दर्शन और मंदिर स्थापत्य की जीवंत सांस्कृतिक धरोहर रहा है।</p>
+      `
+    },
+    {
+      qNo: "Q. 2(b)",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "5 अंक · 100 शब्द",
+      hi: "मन्दिर वास्तुकला के विकास में चोल वास्तुकला का उच्च स्थान है। विवेचना कीजिए। (100 शब्द)",
+      en: "Chola architecture represents a high watermark in the evolution of temple architecture. Discuss. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>9वीं से 13वीं शताब्दी के मध्य चोल शासकों के संरक्षण में दक्षिण भारतीय <b>द्रविड़ मंदिर वास्तुकला</b> ने अपनी भव्यता, अनुपात और शिल्प कौशल के चरम उत्कर्ष को प्राप्त किया।</p>
+        <div class="ans-sec">चोल वास्तुकला की प्रमुख विशेषताएँ</div>
+        <ul>
+          <li><b>विशाल पिरामिडनुमा विमान:</b> राजराज प्रथम द्वारा निर्मित <b>तंजावुर का बृहदीश्वर मंदिर</b> (1010 ई.) का 66 मीटर ऊँचा विमान तथा गंगैकोंडचोलपुरम का मंदिर अभियांत्रिकी का अद्भुत नमूना है।</li>
+          <li><b>गोपुरम और चारदीवारी:</b> चोल काल में मंदिर परिसर को विशाल परकोटे से घेरने और अलंकृत प्रवेश द्वारों (गोपुरम) के निर्माण की परंपरा आरंभ हुई।</li>
+          <li><b>मूर्तिकला एवं कांस्य प्रतिमाएँ:</b> मंदिर की दीवारों पर जीवंत भित्तिचित्रों तथा विश्वप्रसिद्ध <b>कांस्य नटराज प्रतिमा</b> (लुप्त मोम तकनीक) ने चोल कला को अमर बना दिया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>मंदिर को केवल पूजा स्थल न रखकर सामाजिक, आर्थिक और सांस्कृतिक केंद्र बनाने के कारण चोल वास्तुकला भारतीय स्थापत्य इतिहास में एक स्वर्णिम मानदंड स्थापित करती है।</p>
+      `
+    },
+    {
+      qNo: "Q. 3",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "आयु, लिंग तथा धर्म के बंधनों से मुक्त होकर, भारतीय महिलाएँ भारत के स्वाधीनता संग्राम में अग्रणी बनी रहीं। विवेचना कीजिए। (200 शब्द)",
+      en: "Defying the barriers of age, gender and religion, the Indian women became the torch-bearer during the struggle for freedom in India. Discuss. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>भारतीय स्वाधीनता संग्राम की एक विशिष्ट उपलब्धि यह रही कि इसमें महिलाओं ने घर की चारदीवारी और पारंपरिक सामाजिक बंधनों को तोड़कर हर आयु, वर्ग और धर्म से ऊपर उठते हुए निर्णायक नेतृत्व प्रदान किया।</p>
+        <div class="ans-sec">आयु, लिंग और धर्म के बंधनों से मुक्ति</div>
+        <ul>
+          <li><b>आयु की सीमाओं से परे:</b> एक ओर जहाँ 13 वर्षीय नागा वीरांगना <b>रानी गाइदिन्ल्यू</b> ने पूर्वोत्तर में ब्रिटिश सत्ता को चुनौती दी, वहीं 73 वर्षीय <b>मातंगिनी हाज़रा</b> ने 1942 के भारत छोड़ो आंदोलन में तिरंगा थामे गोली खाकर शहादत दी।</li>
+          <li><b>लिंगगत रूढ़ियों का भंजन:</b> क्रांतिकारी मोर्चे पर <b>प्रीतिलता वाद्देदार, कल्पना दत्त</b> और <b>बीना दास</b> ने सशस्त्र संघर्ष किया, तो <b>कैप्टन लक्ष्मी सहगल</b> ने आज़ाद हिंद फ़ौज की रानी झाँसी रेजिमेंट का नेतृत्व संभाला।</li>
+          <li><b>धार्मिक एवं सांप्रदायिक एकता:</b> <b>बेगम हज़रत महल</b> (1857), <b>बी अम्मा (आबादी बानो बेगम)</b>, <b>अरुणा आसफ़ अली</b>, <b>सरोजिनी नायडू</b> और <b>उषा मेहता</b> (भूमिगत कांग्रेस रेडियो) ने सभी धर्मों की महिलाओं को एक सूत्र में पिरोया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>गाँधीवादी आंदोलनों से लेकर क्रांतिकारी मोर्चों तक महिलाओं की इस साहसिक भागीदारी ने न केवल भारत को स्वतंत्र कराया, बल्कि स्वतंत्र भारत में <b>सार्वभौमिक वयस्क मताधिकार</b> और लैंगिक समानता की नींव भी रखी।</p>
+      `
+    },
+    {
+      qNo: "Q. 4",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "अनेक विदेशियों ने भारत में बसकर, विभिन्न आन्दोलनों में भाग लिया। भारतीय स्वाधीनता संग्राम में उनकी भूमिका का विश्लेषण कीजिए। (200 शब्द)",
+      en: "Several foreigners made India their homeland and participated in various movements. Analyze their role in the Indian struggle for freedom. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>भारतीय स्वाधीनता संग्राम के मानवतावादी व साम्राज्यवाद-विरोधी स्वरूप से प्रेरित होकर अनेक विदेशी नागरिकों ने भारत को अपनी कर्मभूमि बनाया और सामाजिक सुधार से लेकर राजनीतिक स्वतंत्रता तक महत्त्वपूर्ण भूमिका निभाई।</p>
+        <div class="ans-sec">प्रमुख विदेशी व्यक्तित्व एवं उनका योगदान</div>
+        <ul>
+          <li><b>एनी बेसेंट (आयरलैंड):</b> थियोसोफिकल सोसायटी के माध्यम से भारतीय संस्कृति का पुनरुत्थान किया, 1916 में <b>होमरूल लीग आंदोलन</b> चलाया और 1917 में भारतीय राष्ट्रीय कांग्रेस की प्रथम महिला अध्यक्ष बनीं।</li>
+          <li><b>भगिनी निवेदिता (मार्गरेट नोबल):</b> स्वामी विवेकानंद से प्रेरित होकर स्वदेशी आंदोलन, राष्ट्रीय शिक्षा और क्रांतिकारी युवाओं (अनुशीलन समिति) को वैचारिक संबल दिया।</li>
+          <li><b>सी.एफ. एंड्रयूज (दीनबंधु):</b> महात्मा गाँधी के घनिष्ठ सहयोगी के रूप में गिरमिटिया मज़दूर प्रथा के उन्मूलन, श्रमिक कल्याण और जलियाँवाला बाग व वैकोम सत्याग्रह में सक्रिय रहे।</li>
+          <li><b>मीराबेन (मेडलिन स्लेड) व सरलाबेन (कैथरीन हाइलमैन):</b> गाँधीजी के रचनात्मक कार्यक्रमों, खादी प्रचार और उत्तराखंड में महिला सशक्तीकरण व पर्यावरण चेतना में जीवन समर्पित किया।</li>
+          <li><b>सैमुअल स्टोक्स (सत्यानंद स्टोक्स):</b> हिमाचल में बेगार प्रथा के विरुद्ध संघर्ष किया और असहयोग आंदोलन में जेल जाने वाले एकमात्र अमेरिकी बने।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>इन विदेशियों के योगदान ने भारतीय स्वतंत्रता आंदोलन को संकीर्ण राष्ट्रीयता से ऊपर उठाकर न्याय और मानव गरिमा के वैश्विक संघर्ष का रूप प्रदान किया।</p>
+      `
+    },
+    {
+      qNo: "Q. 5",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "\"अनेक प्रकार से लॉर्ड डलहौज़ी ने आधुनिक भारत की नींव रखी थी।\" व्याख्या कीजिए। (200 शब्द)",
+      en: "\"In many ways, Lord Dalhousie was the founder of modern India.\" Elaborate. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>भारत के गवर्नर-जनरल <b>लॉर्ड डलहौज़ी (1848–1856)</b> की साम्राज्यवादी 'व्यपगत के सिद्धांत (Doctrine of Lapse)' ने जहाँ 1857 के विद्रोह की पृष्ठभूमि तैयार की, वहीं उनके प्रशासनिक, आर्थिक व तकनीकी सुधारों ने अनजाने में आधुनिक भारत का भौतिक व संस्थागत ढाँचा खड़ा किया।</p>
+        <div class="ans-sec">आधुनिक भारत की नींव रखने वाले प्रमुख सुधार</div>
+        <ul>
+          <li><b>भारतीय रेलवे का जनक:</b> 1853 में बंबई से ठाणे के बीच पहली रेल लाइन आरंभ कर उन्होंने भारत के आर्थिक एकीकरण और त्वरित परिवहन की नींव रखी।</li>
+          <li><b>आधुनिक डाक एवं तार व्यवस्था:</b> 1854 के पोस्ट ऑफिस अधिनियम द्वारा एकसमान 'आधा आना' डाक टिकट प्रणाली और कलकत्ता-आगरा के बीच प्रथम विद्युत टेलीग्राफ लाइन शुरू की।</li>
+          <li><b>लोक निर्माण विभाग (PWD):</b> सैन्य बोर्ड से अलग कर स्वतंत्र PWD की स्थापना की तथा ग्रैंड ट्रंक रोड व गंग नहर जैसी परियोजनाओं को गति दी।</li>
+          <li><b>शैक्षणिक एवं सामाजिक सुधार:</b> 1854 का <b>वुड का डिस्पैच</b> (भारतीय शिक्षा का मैग्नाकार्टा), रुड़की इंजीनियरिंग कॉलेज और <b>विधवा पुनर्विवाह अधिनियम (1856)</b> का प्रारूप तैयार किया।</li>
+          <li><b>प्रशासनिक केंद्रीकरण:</b> सिविल सेवाओं में खुली प्रतियोगी परीक्षा की शुरुआत की।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>यद्यपि डलहौज़ी के इन सुधारों का मूल उद्देश्य ब्रिटिश औपनिवेशिक हितों और व्यापारिक शोषण को सुगम बनाना था, किंतु इन्हीं साधनों ने भारतीयों को एकजुट कर आधुनिक राष्ट्रवाद के उदय में उत्प्रेरक की भूमिका निभाई।</p>
+      `
+    },
+    {
+      qNo: "Q. 6",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "आचार्य विनोबा भावे के भूदान व ग्रामदान आन्दोलनों के उद्देश्यों की समालोचनात्मक विवेचना कीजिए और उनकी सफलता का आकलन कीजिए। (200 शब्द)",
+      en: "Critically discuss the objectives of Bhoodan and Gramdan Movements initiated by Acharya Vinoba Bhave and their success. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>स्वतंत्रता के पश्चात् तेलंगाना में हिंसक कृषक संघर्षों के समाधान के रूप में <b>आचार्य विनोबा भावे</b> ने 1951 में पोचमपल्ली (तेलंगाना) से अहिंसक <b>भूदान आंदोलन</b> तथा 1952 में <b>ग्रामदान आंदोलन</b> की शुरुआत की।</p>
+        <div class="ans-sec">मुख्य उद्देश्य</div>
+        <ul>
+          <li><b>स्वैच्छिक भूमि पुनर्वितरण:</b> ज़मींदारों का हृदय परिवर्तन कर उनसे भूमि का छठा हिस्सा दान में लेकर भूमिहीन किसानों को वितरित करना।</li>
+          <li><b>सामुदायिक स्वामित्व (ग्रामदान):</b> पूरे गाँव की भूमि को ग्राम सभा के सामूहिक स्वामित्व में लाकर गाँधीजी के <i>'ग्राम स्वराज'</i> और सर्वोदय को साकार करना।</li>
+        </ul>
+        <div class="ans-sec">सफलता एवं उपलब्धियाँ</div>
+        <ul>
+          <li>बिना किसी रक्तपात या राज्य के दबाव के लगभग <b>40 लाख एकड़ से अधिक भूमि</b> दान में प्राप्त हुई, जिसने भूमि सुधार के पक्ष में नैतिक जनमत तैयार किया।</li>
+        </ul>
+        <div class="ans-sec">आलोचनात्मक सीमाएँ</div>
+        <ul>
+          <li>दान में मिली अधिकांश भूमि बंजर, पथरीली या कानूनी विवादों में फंसी हुई थी, जो खेती योग्य नहीं थी।</li>
+          <li>वितरण तंत्र कमजोर होने से लगभग आधी भूमि भूमिहीनों को आवंटित ही नहीं हो सकी, और कई ज़मींदारों ने भूमि हदबंदी (Land Ceiling) कानूनों से बचने हेतु इसका दुरुपयोग किया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>भौतिक रूप से आंशिक सफल होने के बावजूद भूदान-ग्रामदान आंदोलन ने स्वतंत्र भारत में अहिंसक सामाजिक क्रांति और सहकारिता की भावना को जीवित रखा।</p>
+      `
+    },
+    {
+      qNo: "Q. 7",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "'जय जवान जय किसान' नारे के उद्भव और महत्ता पर एक समालोचनात्मक लेख लिखिए। (200 शब्द)",
+      en: "Write a critical note on the evolution and significance of the slogan, 'Jai Jawan Jai Kisan'. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>तत्कालीन प्रधानमंत्री <b>लाल बहादुर शास्त्री</b> ने 1965 के भारत-पाकिस्तान युद्ध और भीषण खाद्यान्न संकट के दोहरे दौर में प्रयागराज (इलाहाबाद) के उरुवा में <b>'जय जवान, जय किसान'</b> का ऐतिहासिक नारा दिया।</p>
+        <div class="ans-sec">उद्भव की ऐतिहासिक पृष्ठभूमि</div>
+        <ul>
+          <li><b>बाह्य सुरक्षा संकट:</b> 1962 के चीन युद्ध के बाद 1965 में पाकिस्तान के आक्रमण से देश की सीमाओं की रक्षा हेतु सैनिकों के मनोबल को ऊँचा उठाना अनिवार्य था।</li>
+          <li><b>गंभीर खाद्य संकट:</b> लगातार दो वर्षों के भीषण सूखे के कारण भारत अमेरिकी <b>PL-480</b> गेहूँ आयात पर निर्भर था, जिससे राष्ट्रीय स्वाभिमान को ठेस पहुँच रही थी।</li>
+        </ul>
+        <div class="ans-sec">ऐतिहासिक महत्ता एवं समालोचनात्मक मूल्यांकन</div>
+        <ul>
+          <li><b>हरित क्रांति का सूत्रपात:</b> इस नारे ने किसानों में नया उत्साह भरा, जिसके परिणामस्वरूप एम.एस. स्वामीनाथन और सी. सुब्रमण्यम के प्रयासों से <b>हरित क्रांति</b> सफल हुई और भारत खाद्यान्न में आत्मनिर्भर बना।</li>
+          <li><b>राष्ट्रीय सुरक्षा और आत्मनिर्भरता का प्रतीक:</b> इसने स्पष्ट किया कि सीमा पर 'जवान' और खेत में 'किसान' दोनों राष्ट्र की संप्रभुता के समान स्तंभ हैं।</li>
+          <li><b>आलोचनात्मक पहलू:</b> कालांतर में हरित क्रांति के क्षेत्रीय असंतुलन, जल-संकट और कृषि संकट के कारण किसानों की आय पर दबाव बढ़ा; अतः अटल बिहारी वाजपेयी ने इसमें <i>'जय विज्ञान'</i> और वर्तमान में <i>'जय अनुसंधान'</i> जोड़कर इसे समकालीन बनाया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>यह नारा आज भी भारत की रक्षा आत्मनिर्भरता और कृषक कल्याण की नीतियों का मार्गदर्शक सिद्धांत बना हुआ है।</p>
+      `
+    },
+    {
+      qNo: "Q. 8",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "स्वतंत्रता-पूर्व व स्वतंत्रता उपरांत भारत में मौलाना अबुल कलाम आज़ाद के योगदानों की विवेचना कीजिए। (200 शब्द)",
+      en: "Discuss the contributions of Maulana Abul Kalam Azad to pre- and post-independent India. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>मौलाना अबुल कलाम आज़ाद</b> एक प्रख्यात इस्लामी विद्वान, निर्भीक पत्रकार, हिंदू-मुस्लिम एकता के प्रबल समर्थक और स्वतंत्र भारत के प्रथम शिक्षा मंत्री थे, जिनका जन्मदिवस (11 नवंबर) <b>राष्ट्रीय शिक्षा दिवस</b> के रूप में मनाया जाता है।</p>
+        <div class="ans-sec">स्वतंत्रता-पूर्व भारत में योगदान</div>
+        <ul>
+          <li><b>पत्रकारिता द्वारा जन-जागरण:</b> 1912 में उर्दू साप्ताहिक <b>'अल-हिलाल'</b> और बाद में <b>'अल-बलाग'</b> के माध्यम से ब्रिटिश साम्राज्यवाद के विरुद्ध क्रांतिकारी चेतना जगाई।</li>
+          <li><b>सांप्रदायिक सद्भाव व राष्ट्रीय नेतृत्व:</b> खिलाफत और असहयोग आंदोलन में सक्रिय भूमिका निभाई। 1923 में 35 वर्ष की आयु में सबसे युवा कांग्रेस अध्यक्ष बने तथा 1940–46 तक अध्यक्ष रहते हुए भारत विभाजन और द्वि-राष्ट्र सिद्धांत का दृढ़ विरोध किया।</li>
+        </ul>
+        <div class="ans-sec">स्वतंत्रता-उपरांत भारत में योगदान</div>
+        <ul>
+          <li><b>आधुनिक उच्च शिक्षा व वैज्ञानिक संस्थान:</b> प्रथम शिक्षा मंत्री (1947–58) के रूप में उन्होंने <b>विश्वविद्यालय अनुदान आयोग (UGC)</b>, <b>प्रथम IIT (खड़गपुर, 1951)</b> और <b>CSIR</b> की प्रयोगशालाओं की स्थापना की।</li>
+          <li><b>सांस्कृतिक संस्थानों का निर्माण:</b> भारतीय संस्कृति के संरक्षण हेतु <b>संगीत नाटक अकादमी, साहित्य अकादमी, ललित कला अकादमी</b> और <b>ICCR</b> की नींव रखी।</li>
+          <li><b>प्राथमिक एवं प्रौढ़ शिक्षा:</b> 14 वर्ष तक के बच्चों के लिए निःशुल्क व अनिवार्य शिक्षा की वकालत की।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>मौलाना आज़ाद ने पंथनिरपेक्ष राष्ट्रवाद और आधुनिक वैज्ञानिक-सांस्कृतिक संस्थाओं का निर्माण कर आधुनिक भारत के बौद्धिक आधार को सुदृढ़ किया।</p>
+      `
+    },
+    {
+      qNo: "Q. 9",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "उन परिस्थितियों का विश्लेषण कीजिए जिनके कारण वर्ष 1966 में ताशकंद समझौता हुआ। समझौते की विशिष्टताओं की विवेचना कीजिए। (200 शब्द)",
+      en: "Analyze the circumstances that led to the Tashkent Agreement in 1966. Discuss the highlights of the Agreement. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>ताशकंद समझौता (10 जनवरी 1966)</b> भारत के प्रधानमंत्री <b>लाल बहादुर शास्त्री</b> और पाकिस्तान के राष्ट्रपति <b>अयूब खान</b> के मध्य सोवियत संघ की मध्यस्थता में हस्ताक्षरित एक शांति समझौता था।</p>
+        <div class="ans-sec">समझौते के लिए उत्तरदायी परिस्थितियाँ</div>
+        <ul>
+          <li><b>1965 का भारत-पाक युद्ध:</b> पाकिस्तान के 'ऑपरेशन जिब्राल्टर' के जवाब में भारतीय सेना ने लाहौर तक बढ़त बना ली थी, जिससे दोनों देशों को भारी सैन्य व आर्थिक क्षति उठानी पड़ी।</li>
+          <li><b>संयुक्त राष्ट्र का युद्धविराम प्रस्ताव:</b> सितंबर 1965 में UN सुरक्षा परिषद के हस्तक्षेप से युद्धविराम लागू हुआ।</li>
+          <li><b>सोवियत मध्यस्थता:</b> शीतयुद्ध के दौर में दक्षिण एशिया में अमेरिकी व चीनी प्रभाव को संतुलित करने हेतु सोवियत प्रधानमंत्री <b>एलेक्सी कोसिगिन</b> ने दोनों नेताओं को ताशकंद आमंत्रित किया।</li>
+        </ul>
+        <div class="ans-sec">ताशकंद समझौते की मुख्य विशिष्टताएँ</div>
+        <ul>
+          <li>दोनों पक्षों ने 25 फरवरी 1966 तक अपनी सेनाओं को <b>5 अगस्त 1965 से पूर्व की स्थिति</b> (जिसमें भारत द्वारा जीता गया सामरिक <b>हाजी पीर दर्रा</b> भी शामिल था) पर वापस बुलाने पर सहमति जताई।</li>
+          <li>विवादों का समाधान बल प्रयोग के बजाय शांतिपूर्ण ढंग से करने तथा एक-दूसरे के आंतरिक मामलों में हस्तक्षेप न करने का संकल्प लिया गया।</li>
+          <li>राजनयिक संबंधों की बहाली, युद्धबंदियों की अदला-बदली और आर्थिक-सांस्कृतिक संपर्क पुनः स्थापित करने का निर्णय लिया गया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>समझौते के ठीक अगले दिन शास्त्रीजी के आकस्मिक निधन और कश्मीर मुद्दे पर ठोस समाधान के अभाव के कारण यह समझौता स्थायी शांति स्थापित करने में सीमित रहा, किंतु इसने तत्काल युद्ध टालने में महत्वपूर्ण भूमिका निभाई।</p>
+      `
+    },
+    {
+      qNo: "Q. 10",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "उन परिस्थितियों का समालोचनात्मक परीक्षण कीजिए जिनके कारण भारत को बांग्लादेश के उदय में निर्णायक भूमिका का निर्वहन करना पड़ा। (200 शब्द)",
+      en: "Critically examine the compulsions which prompted India to play a decisive role in the emergence of Bangladesh. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>दिसंबर 1971 में एक स्वतंत्र राष्ट्र के रूप में <b>बांग्लादेश</b> का उदय दक्षिण एशिया के भू-राजनीतिक मानचित्र की सबसे बड़ी घटना थी, जिसमें भारत ने मानवीय, आर्थिक और सामरिक बाध्यताओं के चलते निर्णायक भूमिका निभाई।</p>
+        <div class="ans-sec">भारत के हस्तक्षेप की प्रमुख बाध्यताएँ</div>
+        <ul>
+          <li><b>मानवीय संकट और शरणार्थी बाढ़:</b> 1970 के चुनावों में अवामी लीग (शेख मुजीबुर्रहमान) की जीत को नकारते हुए पाकिस्तानी सेना द्वारा चलाए गए क्रूर <b>'ऑपरेशन सर्चलाइट'</b> के कारण लगभग <b>1 करोड़ शरणार्थी</b> पश्चिम बंगाल, असम और त्रिपुरा में आ गए, जिससे भारत पर असहनीय आर्थिक व सामाजिक बोझ पड़ा।</li>
+          <li><b>सामरिक एवं आंतरिक सुरक्षा चिंता:</b> पूर्वी पाकिस्तान में अस्थिरता से भारत के संवेदनशील पूर्वोत्तर राज्यों में उग्रवाद और अराजकता फैलने का गंभीर खतरा उत्पन्न हो गया था।</li>
+          <li><b>दो-मोर्चों पर युद्ध की चुनौती से मुक्ति:</b> 1947 से भारत को पश्चिमी और पूर्वी दोनों सीमाओं पर पाकिस्तान की शत्रुता का सामना करना पड़ रहा था; एक मित्रवत बांग्लादेश इस स्थायी सामरिक सिरदर्द को समाप्त कर सकता था।</li>
+          <li><b>पाकिस्तान का प्रत्यक्ष सैन्य हमला:</b> 3 दिसंबर 1971 को पाकिस्तान द्वारा भारतीय वायुसेना ठिकानों पर बमबारी (ऑपरेशन चंगेज़ खान) ने भारत को औपचारिक युद्ध में उतरने के लिए विवश किया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>भारत-सोवियत मैत्री संधि (1971) के कूटनीतिक कवच और मुक्ति वाहिनी के सहयोग से भारतीय सेना ने मात्र 13 दिनों में 93,000 पाकिस्तानी सैनिकों का आत्मसमर्पण कराकर न केवल मानवाधिकारों की रक्षा की, बल्कि उपमहाद्वीप में अपनी निर्णायक सामरिक क्षमता सिद्ध की।</p>
+      `
+    },
+    {
+      qNo: "Q. 11",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "\"विलम्ब से होने वाले जापानी औद्योगिक क्रान्ति में कुछ ऐसे कारक भी थे जो पश्चिमी देशों के अनुभवों से बिल्कुल भिन्न थे।\" विश्लेषण कीजिए। (200 शब्द)",
+      en: "\"Latecomer' Industrial Revolution in Japan involved certain factors that were markedly different from what West had experienced.\" Analyze. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>1868 की <b>मेइजी पुनर्स्थापना (Meiji Restoration)</b> के बाद जापान ने मात्र तीन दशकों में स्वयं को एक सामंती कृषि समाज से आधुनिक औद्योगिक शक्ति में बदल लिया। यह <i>'विलम्ब से हुई औद्योगिक क्रांति'</i> पश्चिमी यूरोप के क्रमिक पूँजीवादी विकास से कई मायनों में भिन्न थी।</p>
+        <div class="ans-sec">पश्चिमी अनुभवों से भिन्न प्रमुख कारक</div>
+        <ul>
+          <li><b>राज्य-संचालित औद्योगीकरण (Top-Down Approach):</b> ब्रिटेन व अमेरिका में जहाँ निजी उद्यमियों (Laissez-faire) ने क्रांति का नेतृत्व किया, वहीं जापान में राज्य ने स्वयं रेल, जहाज निर्माण, खनन और वस्त्र मिलों में प्रारंभिक निवेश कर आदर्श कारखाने स्थापित किए।</li>
+          <li><b>ज़ायबात्सु (Zaibatsu) समूहों की भूमिका:</b> राज्य ने बाद में इन उद्योगों को कुछ चुनिंदा पारिवारिक औद्योगिक घरानों (जैसे मित्सुबिशी, मित्सुई, सुमितोमो) को सौंप दिया, जिससे तीव्र पूँजी संकेंद्रण हुआ।</li>
+          <li><b>सैन्य एवं राष्ट्रीय सुरक्षा की प्रेरणा:</b> पश्चिमी उपनिवेशवाद से बचने हेतु जापान ने <b>'फुकोकु क्योहेई' (समृद्ध देश, शक्तिशाली सेना)</b> के नारे के तहत रक्षा व भारी उद्योगों को प्राथमिकता दी।</li>
+          <li><b>उपनिवेशों के बिना पूँजी निर्माण:</b> प्रारंभिक चरण में विदेशी उपनिवेशों की लूट के बजाय जापान ने घरेलू कृषि कर (भूमि सुधार) और रेशम निर्यात से पूँजी जुटाई तथा पश्चिमी तकनीक का त्वरित अनुकरण (Reverse Engineering) किया।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>पारंपरिक सामाजिक अनुशासन और आधुनिक पश्चिमी तकनीक के अनूठे समन्वय ने जापान को एशिया की प्रथम आधुनिक औद्योगिक महाशक्ति बना दिया।</p>
+      `
+    },
+    {
+      qNo: "Q. 12",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "\"यूरोपीय प्रतिस्पर्धा की दुर्घटनाओं द्वारा अफ्रीका को कृत्रिम रूप से निर्मित छोटे-छोटे राज्यों में काट दिया गया।\" विश्लेषण कीजिए। (200 शब्द)",
+      en: "\"Africa was chopped into States artificially created by accidents of European competition.\" Analyze. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>19वीं शताब्दी के उत्तरार्ध में औद्योगिक कच्चे माल और नए बाज़ारों की होड़ में यूरोपीय शक्तियों के बीच <b>'अफ्रीका की बंदरबाँट (Scramble for Africa)'</b> शुरू हुई, जिसके परिणामस्वरूप इस विशाल महाद्वीप को बिना स्थानीय सहमति के कृत्रिम राजनीतिक इकाइयों में बाँट दिया गया।</p>
+        <div class="ans-sec">कृत्रिम विभाजन के कारण एवं स्वरूप</div>
+        <ul>
+          <li><b>बर्लिन सम्मेलन (1884–85):</b> बिस्मार्क की अध्यक्षता में यूरोपीय शक्तियों ने किसी भी अफ्रीकी प्रतिनिधि को बुलाए बिना मानचित्र पर अक्षांश-देशांतर रेखाओं के सहारे अफ्रीका का 'कागज़ी विभाजन' कर लिया।</li>
+          <li><b>यूरोपीय प्रतिस्पर्धा की आकस्मिक संधियाँ:</b> ब्रिटेन (केप से काहिरा तक), फ्राँस (पश्चिम से पूर्व तक), जर्मनी, बेल्जियम और पुर्तगाल के बीच औपनिवेशिक सौदेबाजी के तहत अजीबोगरीब सीमाएँ खींची गईं—जैसे कांगो का विभाजन या सेनेगल के भीतर गाम्बिया की संकरी पट्टी।</li>
+          <li><b>जातीय एवं सांस्कृतिक संरचना की उपेक्षा:</b> इस कृत्रिम सीमांकन ने एक ही जनजाति (जैसे सोमाली, मासाई या हौसा) को कई देशों में बाँट दिया और शत्रुतापूर्ण कबीलों को एक ही देश (जैसे नाइजीरिया, रवांडा) में कैद कर दिया।</li>
+        </ul>
+        <div class="ans-sec">दीर्घकालिक परिणाम एवं निष्कर्ष</div>
+        <p>उपनिवेशवाद की समाप्ति के बाद यही कृत्रिम सीमाएँ अफ्रीका में गृहयुद्धों (रवांडा नरसंहार, सूडान विभाजन), सीमा विवादों और राजनीतिक अस्थिरता का स्थायी कारण बनीं।</p>
+      `
+    },
+    {
+      qNo: "Q. 13",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "\"अमरीकी क्रान्ति, वणिकवाद के विरुद्ध एक आर्थिक विद्रोह था।\" इस कथन की पुष्टि कीजिए। (200 शब्द)",
+      en: "\"American Revolution was an economic revolt against mercantilism.\" Substantiate. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>वणिकवाद (Mercantilism)</b> इस सिद्धांत पर आधारित था कि उपनिवेशों का अस्तित्व केवल मातृ देश (ब्रिटेन) की समृद्धि बढ़ाने के लिए है। 18वीं शताब्दी में ब्रिटिश वणिकवादी प्रतिबंधों के विरुद्ध अमेरिकी उपनिवेशों का असंतोष अंततः <b>1776 की अमेरिकी क्रांति</b> में परिणत हुआ।</p>
+        <div class="ans-sec">वणिकवादी नीतियाँ एवं आर्थिक विद्रोह के कारण</div>
+        <ul>
+          <li><b>नौवहन अधिनियम (Navigation Acts):</b> उपनिवेशों को अपना कच्चा माल (तंबाकू, कपास, चीनी) केवल ब्रिटिश जहाजों द्वारा और केवल ब्रिटेन को ही बेचने के लिए बाध्य किया गया।</li>
+          <li><b>औद्योगिक प्रतिबंध:</b> उपनिवेशों में ऊनी वस्त्र, लोहा और टोपी निर्माण पर प्रतिबंध लगाकर उन्हें ब्रिटिश निर्मित वस्तुओं का एकाधिकार बाज़ार बना दिया गया।</li>
+          <li><b>सप्तवर्षीय युद्ध (1756–63) के बाद कठोर कराधान:</b> युद्ध व्यय की भरपाई हेतु ब्रिटेन ने <b>शुगर एक्ट (1764), स्टाम्प एक्ट (1765)</b> और <b>टाउनशेंड शुल्क</b> लगाए, जिसका उपनिवेशवासियों ने <i>"प्रतिनिधित्व नहीं तो कर नहीं"</i> के नारे से विरोध किया।</li>
+          <li><b>बोस्टन टी पार्टी (1773):</b> ईस्ट इंडिया कंपनी को चाय व्यापार का एकाधिकार देने के विरोध में अमेरिकी व्यापारियों ने चाय की पेटियाँ समुद्र में फेंक दीं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>यद्यपि ज्ञानोदय (Enlightenment) के लोकतांत्रिक विचारों ने क्रांति को वैचारिक दिशा दी, किंतु इसका मूल प्रेरक बल ब्रिटिश वणिकवादी शोषण से मुक्ति और मुक्त पूँजीवादी व्यापार की आकांक्षा ही थी।</p>
+      `
+    },
+    {
+      qNo: "Q. 14",
+      subject: "इतिहास एवं संस्कृति",
+      marks: "10 अंक · 200 शब्द",
+      hi: "आर्थिक महामंदी से निबटने के लिए किन नीतिगत साधनों का प्रयोग किया गया था? (200 शब्द)",
+      en: "What policy instruments were deployed to contain the Great Economic Depression? (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>1929 में वॉल स्ट्रीट शेयर बाज़ार के ध्वस्त होने से उत्पन्न <b>आर्थिक महामंदी (1929–39)</b> ने पारंपरिक <i>अहस्तक्षेप (Laissez-faire)</i> अर्थशास्त्र की विफलता उजागर कर दी। इससे निपटने के लिए विश्व की प्रमुख अर्थव्यवस्थाओं ने क्रांतिकारी नीतिगत साधन अपनाए।</p>
+        <div class="ans-sec">प्रमुख नीतिगत साधन</div>
+        <ul>
+          <li><b>कीन्सियन राजकोषीय नीति (Keynesian Economics):</b> जॉन मेनार्ड कीन्स के सिद्धांतों के अनुरूप सरकारों ने घाटे के बजट द्वारा सार्वजनिक निर्माण कार्यों (सड़क, बाँध, आवास) पर भारी व्यय कर समग्र माँग और रोज़गार सृजित किया।</li>
+          <li><b>अमरीका की 'न्यू डील' (New Deal, 1933):</b> राष्ट्रपति फ्रैंकलिन डी. रूज़वेल्ट ने <b>3R (Relief, Recovery, Reform)</b> के तहत टेनेसी वैली अथॉरिटी (TVA), सामाजिक सुरक्षा अधिनियम, न्यूनतम मजदूरी और बैंकिंग सुधार (FDIC) लागू किए।</li>
+          <li><b>मौद्रिक एवं विनिमय दर नीतियाँ:</b> स्वर्ण मानक (Gold Standard) का परित्याग कर मुद्रा आपूर्ति बढ़ाई गई, ब्याज दरें घटाई गईं और निर्यात बढ़ाने हेतु मुद्रा का अवमूल्यन किया गया।</li>
+          <li><b>संरक्षणवाद एवं राज्य-नियंत्रित अर्थव्यवस्था:</b> अमेरिका ने स्मूट-हॉले टैरिफ लागू किया, जबकि जर्मनी और जापान ने पुनर्शस्त्रीकरण व राज्य-नियंत्रित औद्योगिक उत्पादन के माध्यम से बेरोज़गारी कम की।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>इन नीतिगत साधनों ने न केवल महामंदी से उबरने में मदद की, बल्कि आधुनिक <b>कल्याणकारी राज्य (Welfare State)</b> और सक्रिय मौद्रिक-राजकोषीय हस्तक्षेप की नींव भी रखी।</p>
+      `
+    },
+    {
+      qNo: "Q. 15",
+      subject: "भारतीय समाज",
+      marks: "10 अंक · 200 शब्द",
+      hi: "भारत में तीव्र शहरीकरण प्रक्रिया ने जिन विभिन्न सामाजिक समस्याओं को जन्म दिया, उनकी विवेचना कीजिए। (200 शब्द)",
+      en: "Discuss the various social problems which originated out of the speedy process of urbanization in India. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>भारत में अनियोजित एवं तीव्र <b>शहरीकरण</b> ने जहाँ आर्थिक अवसर सृजित किए हैं, वहीं महानगरों में बुनियादी अवसंरचना पर अत्यधिक दबाव डालकर अनेक जटिल सामाजिक समस्याओं को भी जन्म दिया है।</p>
+        <div class="ans-sec">तीव्र शहरीकरण से उत्पन्न प्रमुख सामाजिक समस्याएँ</div>
+        <ul>
+          <li><b>मलिन बस्तियों (Slums) का प्रसार:</b> किफायती आवासों की कमी के कारण प्रवासी श्रमिक झुग्गी-झोपड़ियों (जैसे धारावी) में रहने को विवश हैं, जहाँ स्वच्छ जल, सीवरेज और स्वास्थ्य सुविधाओं का घोर अभाव रहता है।</li>
+          <li><b>पारिवारिक संरचना का विघटन:</b> संयुक्त परिवारों के स्थान पर एकल परिवार (Nuclear Families) बढ़ने से बच्चों की देखभाल और बुजुर्गों में एकाकीपन व असुरक्षा की समस्या बढ़ी है।</li>
+          <li><b>शहरी अपराध एवं असमानता:</b> आर्थिक विषमता, बेरोज़गारी और सामाजिक नियंत्रण कमजोर होने से संपत्ति संबंधी अपराध, साइबर धोखाधड़ी और नशाखोरी की प्रवृत्ति बढ़ी है।</li>
+          <li><b>सामाजिक अलगाव एवं तनाव:</b> व्यक्तिवादी जीवनशैली, यातायात जाम और कार्य-दबाव के कारण मानसिक अवसाद और सामुदायिक विघटन देखा जा रहा है।</li>
+          <li><b>क्षेत्रीय एवं प्रवासी तनाव:</b> संसाधनों पर प्रतिस्पर्धा से कई शहरों में 'स्थानीय बनाम बाहरी' के मुद्दे उभरते हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p><b>प्रधानमंत्री आवास योजना (शहरी), AMRUT</b> और उपग्रह नगरों (Satellite Towns) के विकास के साथ-साथ छोटे कस्बों में रोज़गार सृजन कर शहरीकरण को समावेशी व मानवीय बनाना आवश्यक है।</p>
+      `
+    },
+    {
+      qNo: "Q. 16",
+      subject: "भारतीय समाज",
+      marks: "10 अंक · 200 शब्द",
+      hi: "\"महिला संगठनों को लिंग भेद से मुक्त करने के लिए पुरुषों की सदस्यता को बढ़ावा मिलना चाहिए।\" टिप्पणी कीजिए। (200 शब्द)",
+      en: "\"Male membership needs to be encouraged in order to make women's organization free from gender bias.\" Comment. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>लैंगिक समानता केवल महिलाओं का मुद्दा नहीं, बल्कि संपूर्ण समाज की सामूहिक जिम्मेदारी है। महिला संगठनों में पुरुषों की भागीदारी को लेकर समाजशास्त्रियों और नारीवादी विचारकों के बीच दो प्रमुख दृष्टिकोण देखने को मिलते हैं।</p>
+        <div class="ans-sec">पुरुषों की सदस्यता के पक्ष में तर्क</div>
+        <ul>
+          <li><b>समावेशी दृष्टिकोण और सहानुभूति:</b> पुरुषों को शामिल करने से महिला संगठन एकांगी या पुरुष-विरोधी पूर्वाग्रह से बचते हैं तथा पुरुषों में पितृसत्तात्मक सोच के प्रति संवेदनशीलता विकसित होती है (जैसे संयुक्त राष्ट्र का <b>HeForShe</b> अभियान)।</li>
+          <li><b>नीतिगत प्रभावशीलता:</b> परिवार, कार्यस्थल और विधायिका में निर्णय लेने वाले प्रमुख पदों पर पुरुषों की अधिकता होने के कारण उन्हें सहयोगी (Allies) बनाने से लैंगिक सुधार तेज़ी से लागू होते हैं।</li>
+        </ul>
+        <div class="ans-sec">संभावित चिंताएँ एवं सीमाएँ</div>
+        <ul>
+          <li><b>नेतृत्व पर वर्चस्व का भय:</b> पितृसत्तात्मक समाजीकरण के कारण पुरुष सदस्यों के संगठन की निर्णय प्रक्रिया पर हावी होने और महिलाओं की स्वतंत्र आवाज़ दबने का जोखिम रहता है।</li>
+          <li><b>सुरक्षित संवाद मंच (Safe Space) की आवश्यकता:</b> घरेलू हिंसा व उत्पीड़न जैसे संवेदनशील विषयों पर महिलाएँ केवल महिला-केंद्रित मंचों पर ही अधिक खुलकर अपनी बात रख पाती हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>अतः महिला संगठनों की निर्णयकारी और नेतृत्वकारी भूमिका महिलाओं के पास सुरक्षित रखते हुए पुरुषों को <b>सहयोगी सदस्य</b> के रूप में जोड़ना लिंग-भेद मुक्त समाज के निर्माण का संतुलित मार्ग है।</p>
+      `
+    },
+    {
+      qNo: "Q. 17",
+      subject: "भारतीय समाज",
+      marks: "10 अंक · 200 शब्द",
+      hi: "भारत में वृद्ध जनसमूह पर वैश्वीकरण के प्रभाव का समालोचनात्मक परीक्षण कीजिए। (200 शब्द)",
+      en: "Critically examine the effect of globalization on the aged population in India. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>1991 के बाद वैश्वीकरण, शहरीकरण और तकनीकी क्रांति ने भारतीय समाज की पारंपरिक संरचना को बदला है, जिसका देश की तेज़ी से बढ़ती <b>वरिष्ठ नागरिक आबादी</b> (2050 तक लगभग 20% अनुमानित) पर सकारात्मक और नकारात्मक दोनों प्रभाव पड़ा है।</p>
+        <div class="ans-sec">सकारात्मक प्रभाव</div>
+        <ul>
+          <li><b>उन्नत स्वास्थ्य सेवाएँ एवं जीवन प्रत्याशा:</b> वैश्विक चिकित्सा तकनीक, आधुनिक निदान और टेलीमेडिसिन ने वृद्धजनों की औसत आयु और जीवन गुणवत्ता में सुधार किया है।</li>
+          <li><b>डिजिटल जुड़ाव एवं सक्रियता:</b> स्मार्टफोन, वीडियो कॉल और सोशल मीडिया के माध्यम से बुजुर्ग दूर रह रहे बच्चों व मित्रों से जुड़े रहते हैं तथा पेंशन-बैंकिंग सेवाओं का लाभ उठाते हैं।</li>
+          <li><b>वित्तीय स्वायत्तता एवं निवेश विकल्प:</b> पेंशन फंड, वरिष्ठ नागरिक बचत योजनाओं और सिल्वर इकोनॉमी के विस्तार ने आर्थिक सुरक्षा बढ़ाई है।</li>
+        </ul>
+        <div class="ans-sec">नकारात्मक प्रभाव</div>
+        <ul>
+          <li><b>संयुक्त परिवारों का विघटन व एकाकीपन:</b> बेहतर कैरियर की तलाश में युवाओं के महानगरों व विदेशों में प्रवासन से बुजुर्ग गाँवों-शहरों में अकेले रह गए हैं, जिससे अवसाद बढ़ा है।</li>
+          <li><b>पारंपरिक सम्मान व भूमिका में कमी:</b> तीव्र तकनीकी बदलावों के कारण बुजुर्गों के पारंपरिक अनुभव को कम प्रासंगिक माना जाने लगा है (डिजिटल निरक्षरता की समस्या)।</li>
+          <li><b>चिकित्सा महँगाई:</b> स्वास्थ्य सेवाओं के निजीकरण से बुजुर्गों पर उपचार का वित्तीय बोझ बढ़ा है।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>माता-पिता और वरिष्ठ नागरिकों का भरण-पोषण एवं कल्याण अधिनियम (2007), जराचिकित्सा (Geriatric) स्वास्थ्य ढाँचे और डिजिटल साक्षरता के सुदृढ़ीकरण से वैश्वीकरण के दुष्प्रभावों को कम किया जा सकता है।</p>
+      `
+    },
+    {
+      qNo: "Q. 18",
+      subject: "भारतीय समाज",
+      marks: "10 अंक · 200 शब्द",
+      hi: "प्रादेशिकता की बढ़ती हुई भावना, पृथक् राज्य की माँग का प्रमुख कारण है। विवेचना कीजिए। (200 शब्द)",
+      en: "Growing feeling of regionalism is an important factor in generation of demand for a separate State. Discuss. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>प्रादेशिकता (Regionalism)</b> किसी विशिष्ट भू-भाग के लोगों में भाषा, संस्कृति, इतिहास या आर्थिक हितों के आधार पर उत्पन्न सामूहिक चेतना है। जब किसी क्षेत्र में यह भावना गहराती है कि बड़े राज्य के भीतर उसकी उपेक्षा हो रही है, तो यह <b>पृथक् राज्य की माँग</b> का रूप ले लेती है।</p>
+        <div class="ans-sec">पृथक् राज्य की माँग के प्रमुख कारण</div>
+        <ul>
+          <li><b>आर्थिक पिछड़ापन और संसाधनों का असमान वितरण:</b> खनिज व वन संपदा से समृद्ध होने के बावजूद विकास लाभों से वंचित रहने की भावना ने <b>झारखंड (बिहार से), छत्तीसगढ़ (म.प्र. से) और तेलंगाना (आंध्र प्रदेश से)</b> के निर्माण को प्रेरित किया।</li>
+          <li><b>विशिष्ट सांस्कृतिक एवं जनजातीय पहचान:</b> अपनी भाषा, रीति-रिवाज और स्वायत्तता की रक्षा हेतु पूर्वोत्तर में नागालैंड, मिज़ोरम, मेघालय तथा <b>गोरखालैंड</b> व <b>बोडोलैंड</b> की माँगें उठीं।</li>
+          <li><b>प्रशासनिक दूरी और सुशासन की अपेक्षा:</b> विशाल भौगोलिक आकार के कारण राजधानी से दूरस्थ क्षेत्रों में प्रशासनिक पहुँच कठिन होती है—जैसे <b>उत्तराखंड</b> का गठन और उत्तर प्रदेश में <b>हरित प्रदेश/पूर्वांचल</b> की माँग।</li>
+          <li><b>राजनीतिक महत्वाकांक्षा:</b> क्षेत्रीय दलों द्वारा स्थानीय अस्मिता को राजनीतिक लामबंदी का माध्यम बनाना।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>संविधान के अनुच्छेद 3 के तहत नए राज्यों के गठन से प्रशासनिक दक्षता बढ़ सकती है, किंतु छोटे राज्यों की अनंत माँगों से बचने के लिए <b>संतुलित क्षेत्रीय विकास, स्वायत्त जिला परिषदों और विकेंद्रीकृत शासन</b> को मजबूत करना अधिक टिकाऊ समाधान है।</p>
+      `
+    },
+    {
+      qNo: "Q. 19(a)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "'महाद्वीपीय विस्थापन' के सिद्धान्त से आप क्या समझते हैं? इसके पक्ष में प्रमुख साक्ष्यों की विवेचना कीजिए। (100 शब्द)",
+      en: "What do you understand by the theory of 'continental drift'? Discuss the prominent evidences in its support. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>1912 में जर्मन मौसम विज्ञानी <b>अल्फ्रेड वेगनर</b> द्वारा प्रतिपादित <b>महाद्वीपीय विस्थापन सिद्धांत</b> के अनुसार, कार्बोनिफेरस युग में सभी महाद्वीप एक ही विशाल भूखंड <b>'पैंजिया' (Pangaea)</b> के रूप में जुड़े थे, जो चारों ओर से <b>'पैंथालासा'</b> महासागर से घिरा था। कालांतर में यह टूटकर वर्तमान महाद्वीपों में विस्थापित हो गया।</p>
+        <div class="ans-sec">सिद्धांत के पक्ष में प्रमुख साक्ष्य</div>
+        <ul>
+          <li><b>जिग-सॉ फ़िट (Jig-Saw Fit):</b> दक्षिण अमेरिका के पूर्वी तट और अफ्रीका के पश्चिमी तट की भौगोलिक रूपरेखा एक-दूसरे में सटीक बैठती है।</li>
+          <li><b>चट्टानों एवं पर्वतों की समानता:</b> ब्राज़ील और पश्चिमी अफ्रीका के तटों पर 200 करोड़ वर्ष पुरानी चट्टानों की आयु व संरचना समान है।</li>
+          <li><b>पुरा-जलवायु (टिलाइट निक्षेप):</b> भारत, अफ्रीका, ऑस्ट्रेलिया और अंटार्कटिका में एकसमान हिमानी निक्षेप (गोंडवाना क्रम) मिलते हैं।</li>
+          <li><b>जीवाश्मों का वितरण:</b> <i>मेसोसॉरस</i> सरीसृप और <i>ग्लोसोप्टेरिस</i> वनस्पति के जीवाश्म अलग-अलग महाद्वीपों पर पाए गए हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>यद्यपि वेगनर विस्थापन के बल (ज्वारीय व ध्रुवीय फ्लीइंग बल) की सटीक व्याख्या नहीं कर सके, परंतु इसी सिद्धांत ने आधुनिक <b>प्लेट विवर्तनिकी सिद्धांत</b> का मार्ग प्रशस्त किया।</p>
+      `
+    },
+    {
+      qNo: "Q. 19(b)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "भारत के पूर्वी तट पर हाल ही में आए चक्रवात को 'फाइलिन' (Phailin) कहा गया। संसार में उष्णकटिबंधीय चक्रवातों को कैसे नाम दिया जाता है? विस्तार से बताइए। (100 शब्द)",
+      en: "The recent cyclone on east coast of India was called 'Phailin'. How are the tropical cyclones named across the world? Elaborate. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>उष्णकटिबंधीय चक्रवातों की त्वरित पहचान, मीडिया रिपोर्टिंग और आपदा चेतावनी को सरल बनाने के लिए <b>विश्व मौसम विज्ञान संगठन (WMO)</b> की देखरेख में क्षेत्रीय विशिष्ट मौसम विज्ञान केंद्रों (RSMCs) द्वारा चक्रवातों का नामकरण किया जाता है।</p>
+        <div class="ans-sec">चक्रवातों के नामकरण की वैश्विक प्रक्रिया</div>
+        <ul>
+          <li><b>उत्तरी हिंद महासागर क्षेत्र (भारत सहित):</b> वर्ष 2004 से WMO/ESCAP पैनल के सदस्य देश (वर्तमान में 13 देश — भारत, बांग्लादेश, म्यांमार, ओमान, पाकिस्तान, श्रीलंका, थाईलैंड आदि) वर्णानुक्रम में नामों की सूची तैयार करते हैं। 'फाइलिन' नाम थाईलैंड द्वारा सुझाया गया था।</li>
+          <li><b>अटलांटिक एवं प्रशांत महासागर:</b> यहाँ छह वार्षिक सूचियों का चक्र चलता है, जिसमें पुरुष और महिला दोनों नामों का बारी-बारी से उपयोग होता है।</li>
+          <li><b>नामकरण के नियम:</b> नाम संक्षिप्त, उच्चारण में सरल तथा किसी भी धर्म, राजनीति या संस्कृति के प्रति तटस्थ होने चाहिए; अत्यंत विनाशकारी चक्रवातों के नाम पुनः प्रयोग नहीं किए जाते।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>वैज्ञानिक नामकरण प्रणाली ने तटीय समुदायों में पूर्व चेतावनी के प्रति जागरूकता और आपदा प्रबंधन की दक्षता को उल्लेखनीय रूप से बढ़ाया है।</p>
+      `
+    },
+    {
+      qNo: "Q. 20(a)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "संसार के शहरी निवास स्थानों में ताप-द्वीपों के बनने के कारण बताइए। (100 शब्द)",
+      en: "Bring out the causes for the formation of heat islands in the urban habitat of the world. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>शहरी ऊष्मा द्वीप (Urban Heat Island - UHI)</b> उस परिघटना को कहते हैं जब किसी महानगर का तापमान अपने आसपास के ग्रामीण क्षेत्रों की तुलना में <b>2°C से 6°C तक अधिक</b> हो जाता है।</p>
+        <div class="ans-sec">प्रमुख कारण</div>
+        <ul>
+          <li><b>कंक्रीट और डामर की अधिकता:</b> इमारतों, सड़कों और फुटपाथों में प्रयुक्त गहरे रंग की सामग्री का एल्बिडो (Albedo) कम होता है, जिससे वे दिन में अत्यधिक सौर ऊष्मा अवशोषित कर रात में धीरे-धीरे छोड़ती हैं।</li>
+          <li><b>हरियाली व जल निकायों की कमी:</b> वृक्षों और आर्द्रभूमियों के नष्ट होने से वाष्पोत्सर्जन (Evapotranspiration) द्वारा होने वाला प्राकृतिक शीतलन समाप्त हो जाता है।</li>
+          <li><b>मानवजनित अपशिष्ट ऊष्मा:</b> वाहनों, एयर कंडीशनरों (AC) और उद्योगों से निरंतर गर्म गैसें निकलती हैं।</li>
+          <li><b>शहरी घाटी प्रभाव (Urban Canyon):</b> ऊँची इमारतों के सघन होने से पवन प्रवाह रुक जाता है और ऊष्मा का विकिरण वायुमंडल में बाहर नहीं निकल पाता।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>शहरी वानिकी, कूल रूफ (सफ़ेद छतें), हरित भवन और जलाशयों के संरक्षण द्वारा ताप-द्वीप प्रभाव को कम किया जा सकता है।</p>
+      `
+    },
+    {
+      qNo: "Q. 20(b)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "मौसम-विज्ञान में 'तापमान व्युत्क्रम' की घटना से आप क्या समझते हैं? उस स्थान के मौसम तथा निवासियों को यह कैसे प्रभावित करता है? (100 शब्द)",
+      en: "What do you understand by the phenomenon of 'temperature inversion' in meteorology? How does it affect weather and the habitants of the place? (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>सामान्यतः क्षोभमंडल में ऊँचाई बढ़ने के साथ तापमान घटता है (6.5°C/किमी), किंतु विशेष परिस्थितियों में जब भूतल के निकट ठंडी वायु और उसके ऊपर गर्म वायु की परत बन जाती है—अर्थात् <b>ऊँचाई के साथ तापमान बढ़ता है</b>—तो इसे <b>तापमान व्युत्क्रम (Temperature Inversion)</b> कहते हैं। (स्वच्छ शांत शीतकालीन रातों व पर्वतीय घाटियों में आम)।</p>
+        <div class="ans-sec">मौसम और निवासियों पर प्रभाव</div>
+        <ul>
+          <li><b>घना कोहरा और धूम्रकोहरा (Smog):</b> वायुमंडलीय स्थिरता के कारण संवहन धाराएँ रुक जाती हैं, जिससे प्रदूषक कण (PM2.5) और धुआँ सतह के पास फँसकर ज़हरीला स्मॉग बनाते हैं (जैसे शीतकालीन दिल्ली-NCR में)।</li>
+          <li><b>स्वास्थ्य और यातायात पर असर:</b> श्वसन व हृदय रोगों में वृद्धि होती है तथा कम दृश्यता (Low Visibility) के कारण सड़क, रेल व हवाई यातायात बाधित होता है।</li>
+          <li><b>कृषि पर पाले का प्रभाव:</b> घाटियों में ठंडी वायु जमा होने से पाला (Frost) पड़ता है, जिससे फलों के बागान नष्ट हो सकते हैं (इसीलिए बागान घाटी की ऊपरी ढलानों पर लगाए जाते हैं)।</li>
+        </ul>
+      `
+    },
+    {
+      qNo: "Q. 21",
+      subject: "भूगोल",
+      marks: "10 अंक · 200 शब्द",
+      hi: "उत्तरी गोलार्ध में मुख्य गर्म मरुभूमि 20-30 डिग्री उत्तरी अक्षांश पर और महाद्वीपों के पश्चिम की ओर स्थित हैं। क्यों? (200 शब्द)",
+      en: "Major hot deserts in northern hemisphere are located between 20-30 deg N latitudes and on the western side of the continents. Why? (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>उत्तरी गोलार्ध के अधिकांश उष्ण मरुस्थल (जैसे <b>सहारा, अरब, थार, सोनोरन और मोजावे</b>) 20° से 30° उत्तरी अक्षांशों के मध्य महाद्वीपों के पश्चिमी भागों में केंद्रित हैं। इसके पीछे विशिष्ट वायुमंडलीय और महासागरीय कारक कार्य करते हैं।</p>
+        <div class="ans-sec">प्रमुख भौगोलिक कारण</div>
+        <ul>
+          <li><b>उपोष्णकटिबंधीय उच्च दाब पेटी (हॉर्स अक्षांश):</b> हैडली कोशिका (Hadley Cell) की अवरोही वायु 20°–30° अक्षांशों पर नीचे उतरती है। नीचे उतरते समय वायु का रुद्धोष्म तापन (Adiabatic Warming) होता है, जिससे सापेक्ष आर्द्रता घटती है और बादल नहीं बन पाते।</li>
+          <li><b>अपतटीय व्यापारिक पवनें (Off-shore Trade Winds):</b> इन अक्षांशों में उत्तर-पूर्वी व्यापारिक पवनें महाद्वीपों के पूर्वी तटों पर वर्षा करने के बाद पश्चिमी भागों तक पहुँचते-पहुँचते पूर्णतः शुष्क हो जाती हैं और स्थल से समुद्र की ओर चलती हैं।</li>
+          <li><b>ठंडी महासागरीय धाराओं का प्रभाव:</b> महाद्वीपों के पश्चिमी तटों पर प्रवाहित ठंडी धाराएँ—जैसे <b>कनारी धारा</b> (सहारा) और <b>कैलिफ़ोर्निया धारा</b> (सोनोरन)—तटीय वायु को ठंडा कर प्रतिचक्रवाती स्थिरता उत्पन्न करती हैं, जिससे संवहन और वर्षा अवरुद्ध हो जाती है।</li>
+          <li><b>वर्षा-छाया प्रभाव:</b> कई क्षेत्रों में पर्वत श्रेणियाँ आर्द्र समुद्री पवनों को रोक लेती हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>इस प्रकार प्रतिचक्रवाती वायु अवरोहण, शुष्क व्यापारिक पवनों और ठंडी तटीय धाराओं के संयुक्त प्रभाव ने इन अक्षांशों के पश्चिमी भागों को स्थायी उष्ण मरुस्थलों में परिवर्तित कर दिया है।</p>
+      `
+    },
+    {
+      qNo: "Q. 22(a)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "पश्चिमी घाट की तुलना में हिमालय में भूस्खलन की घटनाओं के प्रायः होते रहने के कारण बताइए। (100 शब्द)",
+      en: "Bring out the causes for more frequent occurrence of landslides in the Himalayas than in the Western Ghats. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>भारत में कुल भूस्खलन घटनाओं का एक बड़ा हिस्सा <b>हिमालय क्षेत्र</b> में घटित होता है, जो पश्चिमी घाट की तुलना में भूगर्भीय और जलवायविक दृष्टि से कहीं अधिक संवेदनशील है।</p>
+        <div class="ans-sec">प्रमुख तुलनात्मक कारण</div>
+        <ul>
+          <li><b>विवर्तनिक अस्थिरता (Tectonic Instability):</b> हिमालय एक युवा वलित पर्वत है जहाँ भारतीय प्लेट यूरेशियाई प्लेट के नीचे निरंतर खिसक रही है, जिससे यहाँ बार-बार <b>भूकंप</b> आते हैं; जबकि पश्चिमी घाट स्थिर प्रायद्वीपीय पठार का भाग है।</li>
+          <li><b>चट्टानों की प्रकृति व ढाल:</b> हिमालय की अवसादी एवं कायांतरित चट्टानें भुरभुरी व भ्रंशित हैं तथा ढाल अत्यंत तीव्र हैं; इसके विपरीत पश्चिमी घाट कठोर बेसाल्ट चट्टानों से निर्मित है।</li>
+          <li><b>हिमनद एवं बादल फटना:</b> हिमालय में तीव्र हिमगलन, ग्लेशियल झील विस्फोट (GLOF) और बादल फटने की घटनाएँ ढलानों को अस्थिर करती हैं।</li>
+          <li><b>मानवजनित दबाव:</b> नाजुक ढलानों पर अनियोजित सड़क चौड़ीकरण, सुरंग निर्माण और वनों की कटाई ने जोखिम को और बढ़ा दिया है।</li>
+        </ul>
+      `
+    },
+    {
+      qNo: "Q. 22(b)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "पश्चिमी घाट की नदियाँ डेल्टा नहीं बनातीं। क्यों? (100 शब्द)",
+      en: "There is no formation of deltas by rivers of the Western Ghats. Why? (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>पश्चिमी घाट से निकलकर अरब सागर में गिरने वाली नदियाँ (जैसे मांडवी, जुआरी, शरावती, पेरियार) डेल्टा के स्थान पर <b>ज्वारनदमुख (Estuary)</b> का निर्माण करती हैं।</p>
+        <div class="ans-sec">प्रमुख भौगोलिक कारण</div>
+        <ul>
+          <li><b>अल्प लंबाई एवं तीव्र ढाल:</b> पश्चिमी घाट और अरब सागर के बीच तटीय मैदान अत्यंत संकरा है; तीव्र ढाल से बहने के कारण नदियों का वेग बहुत अधिक होता है, जिससे मुहाने पर अवसाद जमा नहीं हो पाते।</li>
+          <li><b>कठोर चट्टानी मार्ग:</b> ये नदियाँ कठोर आग्नेय एवं रूपांतरित चट्टानों से होकर बहती हैं, अतः अपरदन कम होने से इनके पास गाद (Silt) की मात्रा अत्यंत कम होती है।</li>
+          <li><b>मग्नतट की गहराई एवं ज्वारीय धाराएँ:</b> पश्चिमी तटीय मग्नतट (Continental Shelf) का ढाल तीव्र है और तेज़ ज्वारीय लहरें बचे हुए अवसादों को गहरे समुद्र में बहा ले जाती हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>अवसादों की कमी और तीव्र प्रवाह वेग के कारण ही ये नदियाँ डेल्टा के बजाय प्राकृतिक बंदरगाहों के लिए अनुकूल एश्चुअरी बनाती हैं।</p>
+      `
+    },
+    {
+      qNo: "Q. 23(a)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "क्या आप इस बात से सहमत हैं कि भारत के दक्षिणी राज्यों में नई चीनी मिलें खोलने की प्रवृत्ति बढ़ रही है? न्यायसंगत विवेचन कीजिए। (100 शब्द)",
+      en: "Do you agree that there is a growing trend of opening new sugar mills in southern States of India? Discuss with justification. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>हाँ, यह पूर्णतः सत्य है कि भारतीय चीनी उद्योग का केंद्र पारंपरिक उत्तरी राज्यों (उत्तर प्रदेश, बिहार) से धीरे-धीरे <b>दक्षिणी एवं पश्चिमी राज्यों</b> (महाराष्ट्र, कर्नाटक, तमिलनाडु) की ओर स्थानांतरित हो रहा है।</p>
+        <div class="ans-sec">प्रमुख भौगोलिक एवं आर्थिक कारण</div>
+        <ul>
+          <li><b>अनुकूल उष्णकटिबंधीय जलवायु:</b> दक्षिण भारत की समशीतोष्ण समुद्री जलवायु पाला-मुक्त है, जिससे गन्ने की प्रति हेक्टेयर उपज अधिक होती है और उसमें <b>सुक्रोज़ (चीनी) की मात्रा</b> भी ज़्यादा पाई जाती है।</li>
+          <li><b>लंबा पेराई सत्र (Crushing Season):</b> उत्तर भारत के 4–5 महीनों की तुलना में दक्षिण भारत में पेराई सत्र 7–8 महीनों तक चलता है।</li>
+          <li><b>सहकारी प्रबंधन एवं आधुनिक मशीनरी:</b> महाराष्ट्र व कर्नाटक में सुव्यवस्थित सहकारी चीनी मिलों, आधुनिक तकनीक और बगास-आधारित सह-उत्पादन (बिजली व इथेनॉल) ने इसे अधिक लाभदायक बनाया है।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>हालांकि भूजल दोहन एक चुनौती है, किंतु उच्च उत्पादकता और बेहतर रिकवरी दर के कारण दक्षिण भारत चीनी उद्योग का प्रमुख केंद्र बन गया है।</p>
+      `
+    },
+    {
+      qNo: "Q. 23(b)",
+      subject: "भूगोल",
+      marks: "5 अंक · 100 शब्द",
+      hi: "भारत में अति-विकेन्द्रीकृत सूती कपड़ा उद्योग की स्थापना में कारकों का विश्लेषण कीजिए। (100 शब्द)",
+      en: "Analyze the factors for the highly decentralized cotton textile industry in India. (100 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>भारत का सूती वस्त्र उद्योग देश के विभिन्न भागों (महाराष्ट्र, गुजरात, तमिलनाडु, पंजाब, उ.प्र., प. बंगाल) में व्यापक रूप से विकेंद्रीकृत है।</p>
+        <div class="ans-sec">अति-विकेंद्रीकरण के प्रमुख कारक</div>
+        <ul>
+          <li><b>भार-ह्रासहीन कच्चा माल (Pure Raw Material):</b> कपास और तैयार सूती धागे के वजन में विशेष अंतर नहीं होता (लगभग 1:1 अनुपात), इसलिए परिवहन लागत के कारण मिलों को केवल कपास उत्पादक क्षेत्रों तक सीमित रखने की बाध्यता नहीं रहती।</li>
+          <li><b>बाज़ार-उन्मुख अवस्थिति:</b> भारत की विशाल जनसंख्या व उष्ण जलवायु के कारण देशभर में सूती वस्त्रों की वर्षभर माँग रहती है, जिससे मिलें उपभोग केंद्रों के पास स्थापित हुईं।</li>
+          <li><b>विद्युतीकरण एवं कृत्रिम आर्द्रता:</b> जलविद्युत/तापीय ऊर्जा की उपलब्धता और कारखानों में कृत्रिम नमी बनाए रखने की तकनीक ने तटीय जलवायु पर निर्भरता समाप्त कर दी।</li>
+          <li><b>हथकरघा व पावरलूम का विस्तार:</b> कोयंबटूर, तिरुपुर, भिवंडी, इचलकरंजी और लुधियाना जैसे विकेंद्रीकृत क्लस्टरों का विकास हुआ।</li>
+        </ul>
+      `
+    },
+    {
+      qNo: "Q. 24",
+      subject: "भूगोल",
+      marks: "10 अंक · 200 शब्द",
+      hi: "जीवाश्मी इंधन की बढ़ती हुई कमी के कारण भारत में परमाणु ऊर्जा का महत्त्व अधिकाधिक बढ़ रहा है। परमाणु ऊर्जा बनाने के लिए आवश्यक कच्चे माल की भारत व संसार में उपलब्धता की विवेचना कीजिए। (200 शब्द)",
+      en: "With growing scarcity of fossil fuels, the atomic energy is gaining more and more significance in India. Discuss the availability of raw material required for the generation of atomic energy in India and in the world. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p>कोयला व पेट्रोलियम के सीमित भंडारों और शुद्ध-शून्य कार्बन उत्सर्जन (Net-Zero 2070) के लक्ष्य को देखते हुए भारत में स्वच्छ व सतत <b>परमाणु ऊर्जा</b> का महत्त्व निरंतर बढ़ रहा है। परमाणु ऊर्जा उत्पादन के मुख्य कच्चे माल <b>यूरेनियम</b> और <b>थोरियम</b> हैं।</p>
+        <div class="ans-sec">भारत में परमाणु ईंधन की उपलब्धता</div>
+        <ul>
+          <li><b>यूरेनियम भंडार:</b> भारत में यूरेनियम के भंडार अपेक्षाकृत सीमित और निम्न ग्रेड के हैं। प्रमुख खनन क्षेत्र <b>जादुगुड़ा, तुरामडीह व नरवापहाड़</b> (सिंहभूम क्षेत्र, झारखंड), <b>तुम्मलापल्ले</b> (आंध्र प्रदेश — विश्व के बड़े भंडारों में से एक), <b>गोगी</b> (कर्नाटक) और <b>डोमियासियात</b> (मेघालय) हैं।</li>
+          <li><b>थोरियम का विशाल भंडार:</b> भारत के पास विश्व के कुल <b>थोरियम भंडारों का लगभग 25% हिस्सा</b> केरल, तमिलनाडु (मनावलकुरिची), ओडिशा (छतरपुर) और आंध्र प्रदेश की तटीय <b>मोनाजाइट रेत</b> में सुरक्षित है। इसी कारण डॉ. होमी भाभा ने <b>तीन-चरणीय परमाणु कार्यक्रम</b> तैयार किया।</li>
+        </ul>
+        <div class="ans-sec">विश्व में कच्चे माल की उपलब्धता</div>
+        <ul>
+          <li><b>यूरेनियम:</b> विश्व के सर्वाधिक भंडार <b>ऑस्ट्रेलिया (लगभग 28%), कज़ाख़िस्तान (विश्व का सबसे बड़ा उत्पादक), कनाडा (अथाबास्का बेसिन), रूस, नामीबिया और नाइजर</b> में स्थित हैं।</li>
+          <li><b>थोरियम:</b> भारत के अलावा <b>ब्राज़ील, ऑस्ट्रेलिया, अमेरिका, तुर्किये और मिस्र</b> में प्रमुख भंडार पाए जाते हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>आयातित यूरेनियम हेतु कज़ाख़िस्तान, कनाडा व ऑस्ट्रेलिया से दीर्घकालिक समझौतों के साथ-साथ स्वदेशी <b>थोरियम-आधारित रिएक्टर (AHWR)</b> तकनीक विकसित करना भारत की दीर्घकालिक ऊर्जा सुरक्षा की कुंजी है।</p>
+      `
+    },
+    {
+      qNo: "Q. 25",
+      subject: "भूगोल",
+      marks: "10 अंक · 200 शब्द",
+      hi: "यह कहा जाता है कि भारत में देश की 25 वर्ष की आवश्यकता पूर्ति के लिए शिला-तेल और गैस का पर्याप्त भण्डार है। तथापि, कार्यसूची में सम्पत्ति की निकासी उच्च स्थान पर नज़र नहीं आती। इसकी प्राप्यता तथा आवेष्टित समस्याओं की समालोचनात्मक विवेचना कीजिए। (200 शब्द)",
+      en: "It is said that India has substantial reserves of shale oil and gas, which can feed the needs of the country for quarter century. However, tapping of the resource does not appear to be high on the agenda. Discuss critically the availability and issues involved. (200 words)",
+      answer: `
+        <div class="ans-sec">परिचय</div>
+        <p><b>शिला-तेल और गैस (Shale Oil & Gas)</b> सूक्ष्म छिद्रयुक्त अवसादी शैल परतों (Shale Formations) के भीतर फँसे अपरंपरागत हाइड्रोकार्बन हैं, जिन्हें क्षैतिज ड्रिलिंग और <b>हाइड्रोलिक फ्रैक्चरिंग (Fracking)</b> तकनीक से निकाला जाता है।</p>
+        <div class="ans-sec">भारत में शेल गैस एवं तेल की प्राप्यता</div>
+        <ul>
+          <li>अमेरिकी ऊर्जा सूचना प्रशासन (EIA) और ONGC के आकलन के अनुसार भारत के छह प्रमुख अवसादी बेसिनों—<b>कैम्बे (गुजरात), कृष्णा-गोदावरी (KG), कावेरी, असम-अराकान, दामोदर घाटी (गोंडवाना)</b> और <b>इंडो-गंगा बेसिन</b> में लगभग 96 TCF (ट्रिलियन क्यूबिक फीट) शेल गैस के तकनीकी रूप से निकालने योग्य भंडार हैं।</li>
+        </ul>
+        <div class="ans-sec">निकासी में धीमी प्रगति एवं प्रमुख समस्याएँ</div>
+        <ul>
+          <li><b>अत्यधिक जल की आवश्यकता:</b> फ्रैकिंग प्रक्रिया में प्रति कुआँ लाखों गैलन ताजे पानी की आवश्यकता होती है, जबकि भारत के अधिकांश शेल बेसिन पहले से ही <b>जल-संकट (Water-Stressed)</b> से जूझ रहे हैं।</li>
+          <li><b>भूजल प्रदूषण और भूकंपीय जोखिम:</b> फ्रैकिंग में प्रयुक्त रासायनिक द्रवों से पेयजल स्रोतों के दूषित होने और सूक्ष्म भूकंपों का खतरा रहता है।</li>
+          <li><b>भूमि अधिग्रहण और उच्च जनसंख्या घनत्व:</b> अमेरिका के विरल क्षेत्रों के विपरीत भारत के शेल बेसिन घनी आबादी और उपजाऊ कृषि भूमि के नीचे स्थित हैं, जिससे भूमि अधिग्रहण कठिन है।</li>
+          <li><b>तकनीकी एवं आर्थिक लागत:</b> गहरी शैल परतों हेतु महँगी विदेशी तकनीक और पर्यावरणीय मंज़ूरी की जटिलताएँ निवेश को हतोत्साहित करती हैं।</li>
+        </ul>
+        <div class="ans-sec">निष्कर्ष</div>
+        <p>अतः भारत शेल गैस की पूर्ण व्यावसायिक निकासी के बजाय संतुलित अन्वेषण के साथ-साथ <b>नवीकरणीय ऊर्जा, बायो-CNG और ग्रीन हाइड्रोजन</b> जैसे स्वच्छ विकल्पों को अधिक प्राथमिकता दे रहा है।</p>
+      `
+    }
   ];
 
   let wmStep = 0;
+  let allAnswersOpen = false;
   const wmClasses = ["wm-red", "wm-blue", "wm-pink"];
 
-  function buildPrintSheet() {
+  function renderQuestions(subjectFilter = "ALL") {
+    const container = document.getElementById("questions-render");
+    container.innerHTML = "";
+    const filtered = subjectFilter === "ALL"
+      ? gs1Questions
+      : gs1Questions.filter(item => item.subject === subjectFilter);
+
+    filtered.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+      card.innerHTML = `
+        <div class="q-head">
+          <span class="q-badge">${item.qNo}</span>
+          <span class="sub-badge">${item.subject}</span>
+          <span class="marks-badge">${item.marks}</span>
+        </div>
+        <div class="q-hi">${item.hi}</div>
+        <div class="q-en">${item.en}</div>
+        <button class="ans-toggle-btn ${allAnswersOpen ? 'open' : ''}" onclick="toggleSingleAns(${index}, this)">
+          <span>💡 मॉडल उत्तर देखें (परिचय, मुख्य भाग एवं निष्कर्ष)</span>
+          <span class="arrow-txt">${allAnswersOpen ? '▲' : '▼'}</span>
+        </button>
+        <div class="model-answer ${allAnswersOpen ? 'show' : ''}" id="ans-box-${index}">
+          ${item.answer}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function toggleSingleAns(idx, btn) {
+    const box = document.getElementById(`ans-box-${idx}`);
+    const isOpen = box.classList.toggle("show");
+    btn.classList.toggle("open", isOpen);
+    btn.querySelector(".arrow-txt").innerText = isOpen ? "▲" : "▼";
+  }
+
+  function toggleAllAnswers() {
+    allAnswersOpen = !allAnswersOpen;
+    document.querySelectorAll(".model-answer").forEach(el => el.classList.toggle("show", allAnswersOpen));
+    document.querySelectorAll(".ans-toggle-btn").forEach(btn => {
+      btn.classList.toggle("open", allAnswersOpen);
+      btn.querySelector(".arrow-txt").innerText = allAnswersOpen ? "▲" : "▼";
+    });
+  }
+
+  function filterBySubject(subject, chipEl) {
+    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    chipEl.classList.add("active");
+    renderQuestions(subject);
+  }
+
+  function buildPrintSheet(withSolutions = true) {
     let printHtml = `
       <div class="print-header-box">
         <h2>UPSC सिविल सेवा मुख्य परीक्षा 2013</h2>
         <h3>सामान्य अध्ययन (प्रश्न-पत्र-I) — GENERAL STUDIES (PAPER-I)</h3>
-        <p>समय : 3 घंटे | पूर्णांक : 250 अंक | कुल प्रश्न : 25 (सभी अनिवार्य)</p>
-      </div>
-      <div class="print-inst">
-        निर्देश: प्रश्नों के उत्तर कोष्ठक में विनिर्दिष्ट शब्द सीमा से अधिक न हों। प्रत्येक प्रश्न/भाग के नियत अंक सामने दिए गए हैं।
+        <p>${withSolutions ? 'संपूर्ण मॉडल उत्तर सहित (Complete Solved Paper)' : 'केवल प्रश्न-पत्र (Question Paper Only)'} | समय : 3 घंटे | पूर्णांक : 250 अंक</p>
       </div>
     `;
 
@@ -453,11 +1208,12 @@
       printHtml += `
         <div class="print-q-box">
           <div class="print-q-head">
-            <span>${item.qNo}</span>
+            <span>${item.qNo} [${item.subject}]</span>
             <span class="print-q-marks">${item.marks}</span>
           </div>
           <div class="print-q-text">${item.hi}</div>
           <div class="print-q-en">${item.en}</div>
+          ${withSolutions ? `<div class="print-ans-box">${item.answer}</div>` : ''}
           <div class="page-footer-credit">
             <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
             <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
@@ -477,9 +1233,11 @@
     document.getElementById("print-content").innerHTML = printHtml;
   }
 
-  function runGS1Print() {
-    document.title = "SACHIN SHARMA - UPSC Mains GS Paper 1 2013 - SACHIN SHARMA";
-    buildPrintSheet();
+  function runGS1Print(withSolutions) {
+    document.title = withSolutions
+      ? "SACHIN SHARMA - UPSC Mains GS Paper 1 2013 Solved - SACHIN SHARMA"
+      : "SACHIN SHARMA - UPSC Mains GS Paper 1 2013 - SACHIN SHARMA";
+    buildPrintSheet(withSolutions);
     const wm = document.getElementById("printWatermark");
     if (wm) {
       wm.classList.remove("wm-red", "wm-blue", "wm-pink");
@@ -489,7 +1247,7 @@
     window.print();
   }
 
-  buildPrintSheet();
+  renderQuestions("ALL");
 </script>
 </body>
 </html>
