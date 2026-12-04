@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>UPSC CSE Mains 2026 - GS Paper 1 (Solved) | SACHIN SHARMA</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-dark: #151b2b;
+            --primary: #f59e0b;
+            --secondary: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --correct: #10b981;
+            --accent-red: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-dark); color: var(--text-main); display: flex; justify-content: center; min-height: 100vh; }
+
+        .app-container { width: 100%; max-width: 680px; background-color: var(--bg-dark); padding: 14px; }
+        #print-container { display: none; }
+
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+        .back-btn { background: rgba(255,255,255,0.08); color: #fef3c7; border: 1px solid rgba(245,158,11,0.55); padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+        .tg-top-btn { background: #0088cc; color: #fff; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; text-decoration: none; }
+
+        .paper-header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 14px;
+            padding: 16px 14px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+        }
+        .paper-header h1 { color: var(--primary); font-size: 20px; font-weight: 900; letter-spacing: 0.6px; margin-bottom: 4px; }
+        .paper-header p { color: #e2e8f0; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+        .meta-box { background: #0b0f19; border: 1px solid var(--border-color); border-radius: 8px; padding: 7px 4px; }
+        .meta-val { color: var(--primary); font-size: 13.5px; font-weight: 900; }
+        .meta-lbl { color: #cbd5e1; font-size: 9.5px; font-weight: 700; text-transform: uppercase; }
+
+        .action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .act-btn {
+            padding: 10px 8px; border-radius: 8px; border: none; font-size: 12px; font-weight: 800;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn-print-q { background: var(--secondary); color: #fff; }
+        .btn-print-sol { background: var(--correct); color: #fff; }
+        .btn-toggle-all { background: var(--card-dark); color: var(--primary); border: 1px solid var(--primary); grid-column: span 2; }
+
+        .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+        .filter-chip {
+            background: var(--card-dark); color: #cbd5e1; border: 1px solid var(--border-color);
+            padding: 6px 11px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
+        }
+        .filter-chip.active { background: var(--primary); color: #000; border-color: var(--primary); }
+
+        .q-card {
+            background: var(--card-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 13px;
+            margin-bottom: 12px;
+        }
+        .q-top-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+        .q-num-badge { background: rgba(245, 158, 11, 0.16); color: var(--primary); padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 900; }
+        .q-sub-badge { background: var(--primary); color: #000; padding: 3px 9px; border-radius: 12px; font-size: 10.5px; font-weight: 800; }
+        .q-marks-badge { background: #0b0f19; color: #38bdf8; border: 1px solid #1e3a8a; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; }
+
+        .q-hi { font-size: 14px; font-weight: 700; color: #ffffff; line-height: 1.6; margin-bottom: 6px; }
+        .q-en { font-size: 12.5px; font-weight: 500; color: #94a3b8; line-height: 1.5; font-style: italic; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #334155; }
+
+        .ans-toggle-btn {
+            width: 100%; padding: 9px 12px; border-radius: 8px;
+            background: rgba(16, 185, 129, 0.12); color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: left;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .ans-toggle-btn.open { background: #10b981; color: #052e16; border-color: #10b981; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+        .model-answer {
+            display: none;
+            background: #0b0f19;
+            border: 1px solid #10b981;
+            border-top: none;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #e2e8f0;
+        }
+        .model-answer.show { display: block; }
+        .ans-sec-title {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 12.5px;
+            margin: 10px 0 4px;
+            text-transform: uppercase;
+            border-left: 3px solid var(--primary);
+            padding-left: 7px;
+        }
+        .ans-sec-title:first-child { margin-top: 0; }
+        .model-answer ul { padding-left: 18px; margin: 4px 0 8px; }
+        .model-answer li { margin-bottom: 5px; }
+        .model-answer b { color: #fef3c7; }
+
+        .visual-box {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
+            padding: 8px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        .visual-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+        .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 11.8px; color: #0f172a; }
+        .cmp-tbl th, .cmp-tbl td { border: 1px solid #334155; padding: 6px 7px; text-align: left; vertical-align: top; }
+        .cmp-tbl th { background: #fef3c7; font-weight: 900; color: #0f172a; }
+
+        .footer-credit { text-align: center; font-size: 11px; color: var(--text-muted); padding: 16px 0 8px; border-top: 1px solid var(--border-color); margin-top: 14px; font-weight: 700; }
+
+        /* PRINT PDF STYLING */
+        @media print {
+            @page { size: A4 portrait; margin: 12mm 12mm 16mm 12mm; }
+            body { background: #ffffff !important; color: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; display: block !important; }
+            .app-container { display: none !important; }
+            #print-container { display: block !important; width: 100%; max-width: 950px; margin: 0 auto; }
+
+            .watermark-print {
+                position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg);
+                font-size: 72px; font-weight: 900; color: #dc2626 !important; opacity: 0.15 !important;
+                z-index: 9999 !important; white-space: nowrap; pointer-events: none;
+            }
+
+            .print-header {
+                border: 2px solid #000; padding: 12px 16px; border-radius: 6px;
+                margin-bottom: 14px; text-align: center; background: #f8fafc !important;
+            }
+            .print-header h2 { font-size: 18px; font-weight: 900; color: #000; margin-bottom: 3px; }
+            .print-header h3 { font-size: 13.5px; font-weight: 800; color: #b91c1c; margin-bottom: 4px; }
+            .print-header p { font-size: 11px; font-weight: 700; color: #334155; }
+
+            .print-q-block {
+                border-bottom: 1.5px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 12px;
+                page-break-inside: avoid !important;
+            }
+            .print-q-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 4px; color: #92400e; }
+            .print-q-hi { font-size: 12.5px; font-weight: 800; color: #000; line-height: 1.5; margin-bottom: 3px; }
+            .print-q-en { font-size: 11px; font-style: italic; color: #334155; line-height: 1.4; margin-bottom: 6px; }
+
+            .print-ans-box {
+                background: #fffbeb !important; border-left: 3.5px solid #dc2626 !important;
+                padding: 8px 10px !important; font-size: 11.5px; line-height: 1.55; color: #0f172a !important;
+            }
+            .print-ans-box .ans-sec-title { color: #b91c1c !important; border-left-color: #b91c1c !important; font-size: 11px; }
+            .print-ans-box b { color: #000 !important; }
+            .print-ans-box ul { padding-left: 16px; margin: 3px 0 6px; }
+
+            .page-footer-credit {
+                display: flex; justify-content: space-between; align-items: center;
+                border-top: 1px solid #ef4444; padding-top: 4px; margin-top: 8px;
+                font-size: 10px; font-weight: bold;
+            }
+            .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+            .page-footer-credit .pink-tag { color: #db2777; }
+            .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+            .final-telegram-banner {
+                margin-top: 22px; padding: 16px; border: 3px solid #dc2626;
+                border-radius: 8px; text-align: center; background: #fff5f5 !important;
+                page-break-inside: avoid !important;
+            }
+            .final-telegram-banner h1 { font-size: 24px; font-weight: 900; color: #dc2626; margin-bottom: 5px; }
+            .final-telegram-banner a {
+                display: inline-block; font-size: 18px; font-weight: 900; color: #ffffff !important;
+                background: #dc2626 !important; padding: 7px 16px; border-radius: 6px;
+                text-decoration: none; margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="print-container">
+        <div class="watermark-print">SACHIN SHARMA</div>
+        <div id="print-content"></div>
+    </div>
+
+    <div class="app-container">
+        <div class="top-nav">
+            <a href="../index.html" class="back-btn">← वापस पोर्टल पर जाएं</a>
+            <a href="https://t.me/Avigat1210" target="_blank" class="tg-top-btn">✈️ @Avigat1210</a>
+        </div>
+
+        <div class="paper-header">
+            <h1>UPSC CSE MAINS 2026 — GS PAPER I</h1>
+            <p>भारतीय विरासत व संस्कृति, विश्व एवं भारत का इतिहास और भूगोल तथा भारतीय समाज (Code: KVMS-G-GSA)</p>
+
+            <div class="meta-grid">
+                <div class="meta-box"><div class="meta-val">20</div><div class="meta-lbl">अनिवार्य प्रश्न</div></div>
+                <div class="meta-box"><div class="meta-val">250</div><div class="meta-lbl">अधिकतम अंक</div></div>
+                <div class="meta-box"><div class="meta-val">3 घंटे</div><div class="meta-lbl">समयावधि</div></div>
+                <div class="meta-box"><div class="meta-val">150 / 250</div><div class="meta-lbl">शब्द सीमा</div></div>
+            </div>
+
+            <div class="action-bar">
+                <button class="act-btn btn-print-q" onclick="printPaper(false)">📄 केवल प्रश्न-पत्र PDF</button>
+                <button class="act-btn btn-print-sol" onclick="printPaper(true)">🖨️ Solved मॉडल उत्तर PDF</button>
+                <button class="act-btn btn-toggle-all" id="toggle-all-btn" onclick="toggleAllAnswers()">👁️ सभी मॉडल उत्तर खोलें / बंद करें</button>
+            </div>
+        </div>
+
+        <div class="filter-row">
+            <button class="filter-chip active" onclick="filterQuestions('ALL', this)">सभी प्रश्न (20)</button>
+            <button class="filter-chip" onclick="filterQuestions('इतिहास एवं संस्कृति', this)">इतिहास एवं संस्कृति</button>
+            <button class="filter-chip" onclick="filterQuestions('भूगोल', this)">भूगोल</button>
+            <button class="filter-chip" onclick="filterQuestions('भारतीय समाज', this)">भारतीय समाज</button>
+        </div>
+
+        <div id="questions-container"></div>
+
+        <div class="footer-credit">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀 | Telegram: @Avigat1210</div>
+    </div>
+
+    <script>
+        const mainsQuestions = [
+            {
+                num: 1,
+                subject: "इतिहास एवं संस्कृति",
+                marks: 10,
+                words: 150,
+                hi: "मौर्य इतिहास के पुनर्निर्माण के लिए अशोक के अभिलेखों के महत्त्व का विश्लेषण कीजिए।",
+                en: "Analyze the importance of Ashokan inscriptions for reconstructing Mauryan history.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>सम्राट अशोक (268–232 ई.पू.) के अभिलेख प्राचीन भारतीय इतिहास लेखन के सर्वाधिक प्रामाणिक समकालीन अभिलेखीय स्रोत हैं। जेम्स प्रिंसेप द्वारा 1837 में ब्राह्मी लिपि के उद्विवाचन ने मौर्य साम्राज्य के राजनीतिक, प्रशासनिक एवं नैतिक इतिहास को पुनर्जीवित किया।</p>
+                    <div class="ans-sec-title">मौर्य इतिहास के पुनर्निर्माण में योगदान</div>
+                    <ul>
+                        <li><b>साम्राज्यिक विस्तार का प्रमाण:</b> उत्तर-पश्चिम में शाहबाज़गढ़ी व मानसेहरा (खरोष्ठी लिपि), कंधार (ग्रीक-अरामाइक) से लेकर दक्षिण में मास्की व ब्रह्मगिरि और पूर्व में धौली व जौगढ़ तक प्राप्त अभिलेख अशोक के विशाल भू-भाग को प्रमाणित करते हैं।</li>
+                        <li><b>प्रशासनिक संरचना की जानकारी:</b> शिलालेखों में <b>राजुक, प्रादेशिक, युक्त</b> तथा <b>धम्म महामात्र</b> (5वाँ शिलालेख) जैसे अधिकारियों के कार्य-दायित्वों एवं प्रांतीय केंद्रों (तक्षशिला, उज्जैन, तोसली) का स्पष्ट उल्लेख मिलता है।</li>
+                        <li><b>विदेश नीति एवं कूटनीति:</b> 13वें शिलालेख से कलिंग युद्ध के बाद <b>'भेरीघोष' से 'धम्मघोष'</b> की ओर परिवर्तन तथा सीरिया (अंतियोक), मिस्र (तुलमय) और मकदूनिया के शासकों के साथ राजनयिक संबंधों का ज्ञान होता है।</li>
+                        <li><b>सामाजिक-धार्मिक नीति:</b> 7वें और 12वें शिलालेख में सभी संप्रदायों के प्रति धार्मिक सहिष्णुता, पशु-हिंसा निषेध (1ला शिलालेख) और लोककल्याणकारी कार्यों (चिकित्सा, कुएँ, वृक्षारोपण — 2रा शिलालेख) का विवरण है।</li>
+                        <li><b>आर्थिक व कराधान व्यवस्था:</b> रुम्मिनदेई स्तंभलेख से लुम्बिनी में <b>'बलि'</b> कर की माफी तथा <b>'भाग'</b> को घटाकर 1/8 करने की नीति ज्ञात होती है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>यद्यपि अशोक के अभिलेखों में व्यक्तिगत आदर्शवादी दृष्टिकोण की झलक मिलती है, फिर भी कौटिल्य के अर्थशास्त्र व मेगस्थनीज के विवरणों के साथ मिलकर ये मौर्यकालीन राज्य-व्यवस्था के पुनर्निर्माण का सबसे ठोस आधार प्रदान करते हैं।</p>
+                `
+            },
+            {
+                num: 2,
+                subject: "इतिहास एवं संस्कृति",
+                marks: 10,
+                words: 150,
+                hi: "भारत में औपनिवेशिक प्रशासन और शिक्षा पर मैकाले मिनट के प्रभाव की विवेचना कीजिए।",
+                en: "Discuss the impact of Macaulay's Minute on colonial administration and education in India.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>2 फरवरी 1835 को लॉर्ड थॉमस बैबिंगटन मैकाले द्वारा प्रस्तुत <b>'शिक्षा पर स्मरण-पत्र (Macaulay's Minute)'</b> ने आंग्ल-प्राच्य विवाद का पटाक्षेप करते हुए भारत में आधुनिक औपनिवेशिक शिक्षा नीति की आधारशिला रखी, जिसे लॉर्ड विलियम बेंटिंक ने स्वीकृति दी।</p>
+                    <div class="ans-sec-title">औपनिवेशिक प्रशासन पर प्रभाव</div>
+                    <ul>
+                        <li><b>अंग्रेज़ी राजभाषा बनी:</b> फ़ारसी के स्थान पर अंग्रेज़ी को प्रशासन और उच्च न्यायालयों की भाषा बनाया गया, जिससे संपूर्ण भारत में प्रशासनिक एकरूपता स्थापित हुई।</li>
+                        <li><b>सस्ते क्लर्क वर्ग का निर्माण:</b> मैकाले के शब्दों में <i>"रक्त और रंग से भारतीय, किंतु रुचि, विचार, नैतिकता और बुद्धि से अंग्रेज़"</i> मध्यस्थ वर्ग तैयार हुआ, जिसने निचले स्तर पर ब्रिटिश नौकरशाही को मज़बूत किया।</li>
+                        <li><b>सांस्कृतिक वर्चस्व:</b> पाश्चात्य ज्ञान की श्रेष्ठता स्थापित कर औपनिवेशिक शासन को वैचारिक वैधता प्रदान की गई।</li>
+                    </ul>
+                    <div class="ans-sec-title">शिक्षा प्रणाली पर प्रभाव</div>
+                    <ul>
+                        <li><b>अधोमुखी निस्यंदन सिद्धांत (Downward Filtration Theory):</b> सीमित संसाधनों के कारण शिक्षा केवल उच्च व मध्यम वर्ग तक सीमित रही, जिससे जनसामान्य की शिक्षा की उपेक्षा हुई।</li>
+                        <li><b>देशज शिक्षा का पतन:</b> संस्कृत पाठशालाओं, मदरसों और ग्रामीण देशी विद्यालयों को सरकारी अनुदान बंद होने से पारंपरिक शिक्षा व्यवस्था कमजोर हुई।</li>
+                        <li><b>आधुनिक चेतना का अप्रत्याशित उदय:</b> अंग्रेज़ी शिक्षा ने भारतीयों को उदारवाद, लोकतंत्र व राष्ट्रवाद के विचारों से परिचित कराया, जो आगे चलकर स्वतंत्रता आंदोलन का वैचारिक आधार बना।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>मैकाले मिनट ने एक ओर जहाँ देशज ज्ञान परंपरा को आघात पहुँचाया और औपनिवेशिक नौकरशाही को सुदृढ़ किया, वहीं अनजाने में आधुनिक भारतीय बुद्धिजीवी वर्ग और राष्ट्रीय नवजागरण का मार्ग भी प्रशस्त किया।</p>
+                `
+            },
+            {
+                num: 3,
+                subject: "इतिहास एवं संस्कृति",
+                marks: 10,
+                words: 150,
+                hi: "गाँधीवादी आंदोलनों का महत्त्व उनके द्वारा संगठित जनसमूहों में निहित था। स्पष्ट कीजिए।",
+                en: "The significance of the Gandhian movements lay in the masses they mobilized. Elucidate.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>महात्मा गाँधी के आगमन से पूर्व भारतीय राष्ट्रीय आंदोलन मुख्यतः शहरी शिक्षित अभिजात वर्ग तक सीमित था। गाँधीजी ने सत्य, अहिंसा और सत्याग्रह के माध्यम से स्वतंत्रता संग्राम को वास्तविक अर्थों में एक <b>जन-आंदोलन (Mass Movement)</b> में रूपांतरित किया।</p>
+                    <div class="ans-sec-title">विभिन्न वर्गों की अभूतपूर्व जन-भागीदारी</div>
+                    <ul>
+                        <li><b>किसानों का जुड़ाव:</b> चंपारण (1917), खेड़ा (1918) और बारदोली सत्याग्रह के माध्यम से गाँधीजी ने कृषक समस्याओं को राष्ट्रीय राजनीति से जोड़ा, जिससे असहयोग और सविनय अवज्ञा आंदोलनों में ग्रामीण भारत की व्यापक भागीदारी हुई।</li>
+                        <li><b>महिलाओं का सशक्तीकरण:</b> नमक सत्याग्रह (1930) में सरोजिनी नायडू व कमलादेवी चट्टोपाध्याय के नेतृत्व में हजारों महिलाओं ने शराब की दुकानों पर धरना दिया और पहली बार सार्वजनिक व राजनीतिक जीवन में अग्रणी भूमिका निभाई।</li>
+                        <li><b>श्रमिक एवं छात्र वर्ग:</b> अहमदाबाद मिल हड़ताल (1918) ने मज़दूरों को संगठित किया, वहीं स्वदेशी और विदेशी वस्त्र बहिष्कार ने युवाओं व विद्यार्थियों को आंदोलन की रीढ़ बनाया।</li>
+                        <li><b>दलित एवं हाशिए का समाज:</b> अस्पृश्यता निवारण अभियान और रचनात्मक कार्यक्रमों (चरखा, खादी) ने समाज के अंतिम व्यक्ति को स्वराज की अवधारणा से जोड़ा।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>गाँधीवादी आंदोलनों की सबसे बड़ी शक्ति यही जन-सैलाब था, जिसने ब्रिटिश शासन के भय को समाप्त किया, राष्ट्रीय एकता का निर्माण किया और स्वतंत्रता संग्राम को अजेय नैतिक शक्ति प्रदान की।</p>
+                `
+            },
+            {
+                num: 4,
+                subject: "भूगोल",
+                marks: 10,
+                words: 150,
+                hi: "फुजिह्वारा प्रभाव क्या है? उष्णकटिबन्धीय चक्रवातों के संचलन तथा तीव्रता पर पड़ने वाले इसके प्रभाव को समझाइए।",
+                en: "What is the Fujiwhara effect? Explain its impact on the movement and intensity of tropical cyclones.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p><b>फुजिह्वारा प्रभाव (Fujiwhara Effect)</b> एक वायुमंडलीय परिघटना है, जिसका सर्वप्रथम वर्णन जापानी मौसम विज्ञानी <b>साकुहेई फुजिह्वारा</b> ने 1921 में किया। जब दो उष्णकटिबंधीय चक्रवात एक-दूसरे से लगभग <b>1,400 किलोमीटर</b> के दायरे में आ जाते हैं, तो वे एक उभयनिष्ठ केंद्र के चारों ओर परिक्रमा करने लगते हैं।</p>
+                    <div class="ans-sec-title">चक्रवातों के संचलन (पथ) पर प्रभाव</div>
+                    <ul>
+                        <li><b>परस्पर परिक्रमा:</b> उत्तरी गोलार्ध में दोनों चक्रवात एक-दूसरे के चारों ओर <b>वामावर्त (Anticlockwise)</b> दिशा में घूमने लगते हैं (दक्षिणी गोलार्ध में दक्षिणावर्त)।</li>
+                        <li><b>पथ में अनिश्चितता (Erratic Track):</b> दोनों प्रणालियों के परस्पर खिंचाव के कारण चक्रवात अपने सामान्य पश्चिमोत्तर मार्ग से भटककर अचानक लूप बना सकते हैं या तट से टकराने की दिशा बदल सकते हैं, जिससे पूर्वानुमान कठिन हो जाता है।</li>
+                    </ul>
+                    <div class="ans-sec-title">चक्रवातों की तीव्रता पर प्रभाव</div>
+                    <ul>
+                        <li><b>विलय और महा-चक्रवात का निर्माण:</b> यदि एक चक्रवात अधिक शक्तिशाली हो, तो वह छोटे चक्रवात को अपने भीतर समाहित (Capture/Merge) कर और अधिक विशाल व विनाशकारी बन सकता है (जैसे 2023 में चक्रवात 'फ्रेडी' व 'गैब्रिएल' के दौरान देखा गया)।</li>
+                        <li><b>अपरूपण (Wind Shear) से क्षीण होना:</b> यदि दोनों चक्रवात समान तीव्रता के हों, तो उनकी बाहरी पवन-पट्टियाँ एक-दूसरे की नमी आपूर्ति को बाधित कर सकती हैं, जिससे एक या दोनों चक्रवात कमजोर भी पड़ सकते हैं।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>जलवायु परिवर्तन के कारण महासागरों के गर्म होने से एक साथ बनने वाले चक्रवातों की आवृत्ति बढ़ रही है, अतः तटीय आपदा प्रबंधन हेतु फुजिह्वारा प्रभाव की सटीक निगरानी अत्यंत आवश्यक है।</p>
+                `
+            },
+            {
+                num: 5,
+                subject: "भूगोल",
+                marks: 10,
+                words: 150,
+                hi: "\"टुन्ड्रा प्रदेश पारिस्थितिक दृष्टि से नाजुक लेकिन आर्थिक दृष्टि से महत्त्वपूर्ण हैं।\" इस कथन का आलोचनात्मक परीक्षण कीजिए।",
+                en: "\"Tundra regions are ecologically fragile but economically important.\" Examine this statement critically.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>टुन्ड्रा प्रदेश आर्कटिक वृत्त के उत्तर तथा उच्च पर्वतीय (अल्पाइन) क्षेत्रों में विस्तृत वृक्षविहीन बायोम है, जो स्थायी रूप से जमी हुई मृदा <b>(पर्माफ्रॉस्ट)</b> और अत्यधिक शीत जलवायु के लिए जाना जाता है।</p>
+                    <div class="ans-sec-title">पारिस्थितिक नाजुकता (Ecological Fragility)</div>
+                    <ul>
+                        <li><b>पर्माफ्रॉस्ट का पिघलना:</b> वैश्विक तापन (आर्कटिक प्रवर्धन) के कारण पर्माफ्रॉस्ट तेजी से पिघल रहा है, जिससे भू-धँसाव और विशाल मात्रा में <b>मीथेन (CH₄)</b> व CO₂ का उत्सर्जन हो रहा है।</li>
+                        <li><b>धीमी पुनर्जनन क्षमता:</b> अत्यंत कम तापमान व अल्प वृद्धि-काल के कारण लाइकेन, मॉस और स्थानीय वनस्पतियों को किसी भी मानवीय क्षति से उबरने में दशकों लग जाते हैं।</li>
+                        <li><b>संकटग्रस्त जैव-विविधता:</b> ध्रुवीय भालू, कैरिबू व प्रवासी पक्षियों के आवास सिकुड़ रहे हैं।</li>
+                    </ul>
+                    <div class="ans-sec-title">आर्थिक महत्त्व (Economic Importance)</div>
+                    <ul>
+                        <li><b>ऊर्जा व खनिज भंडार:</b> आर्कटिक टुन्ड्रा में विश्व के अज्ञात तेल व प्राकृतिक गैस भंडारों का बड़ा हिस्सा (जैसे प्रुधो बे, यमाल प्रायद्वीप) तथा निकेल, कोबाल्ट व दुर्लभ मृदा तत्व (REE) मौजूद हैं।</li>
+                        <li><b>नवीन समुद्री व्यापार मार्ग:</b> बर्फ पिघलने से <b>उत्तरी समुद्री मार्ग (Northern Sea Route)</b> खुल रहा है, जो एशिया और यूरोप के बीच परिवहन दूरी लगभग 40% तक कम करता है।</li>
+                        <li><b>पारंपरिक आजीविका:</b> इनुइट व सामी जैसी देशज जनजातियाँ रेनडियर पालन और मत्स्यन पर निर्भर हैं।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>टुन्ड्रा में अनियंत्रित संसाधन दोहन वैश्विक जलवायु संतुलन को भंग कर सकता है। अतः आर्कटिक परिषद (Arctic Council) के माध्यम से कठोर पर्यावरणीय मानकों और सतत विकास के बीच संतुलन अनिवार्य है।</p>
+                `
+            },
+            {
+                num: 6,
+                subject: "भूगोल",
+                marks: 10,
+                words: 150,
+                hi: "मरुस्थलीकरण और भूमि अवनयन में वायुजनित प्रक्रियाओं की भूमिका की विवेचना कीजिए।",
+                en: "Discuss the role of aeolian processes in desertification and land degradation.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>शुष्क और अर्ध-शुष्क क्षेत्रों में पवन द्वारा किए जाने वाले अपरदन, परिवहन और निक्षेपण की भू-आकृतिक क्रियाओं को <b>वायुजनित प्रक्रियाएँ (Aeolian Processes)</b> कहा जाता है। वनस्पति आवरण के ह्रास के साथ ये प्रक्रियाएँ भूमि अवनयन और मरुस्थलीकरण को तीव्र करती हैं।</p>
+                    <div class="ans-sec-title">प्रमुख वायुजनित क्रियाएँ एवं प्रभाव</div>
+                    <ul>
+                        <li><b>अपवाहन (Deflation):</b> तेज़ पवनें उपजाऊ उपरिमृदा के बारीक कणों (गाद व मृत्तिका) को उड़ा ले जाती हैं, जिससे पीछे केवल कंकड़-पत्थर युक्त अनुपजाऊ <b>मरुस्थलीय कुट्टिम (Desert Pavement)</b> शेष बचता है।</li>
+                        <li><b>अपघर्षण (Abrasion):</b> पवन के साथ उड़ने वाले रेत के कण चट्टानों और फसलों को घिसकर क्षति पहुँचाते हैं, जिससे कृषि उत्पादकता में भारी गिरावट आती है।</li>
+                        <li><b>बालुका स्तूपों का स्थानांतरण (Dune Encroachment):</b> उत्परिवर्तन (Saltation) व विसर्पण के माध्यम से गतिशील रेत के टीले समीपवर्ती उपजाऊ कृषि भूमि, नहरों और बस्तियों को ढक लेते हैं (जैसे थार मरुस्थल का पूर्वी विस्तार)।</li>
+                        <li><b>धूल भरी आँधियाँ (Dust Storms):</b> मृदा के जैविक तत्व व नमी नष्ट होने से भूमि की जल-धारण क्षमता समाप्त हो जाती है और वायु प्रदूषण बढ़ता है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>इसरो के 'मरुस्थलीकरण एटलस' के अनुसार भारत की लगभग 30% भूमि अवनयन से प्रभावित है। इसे रोकने हेतु <b>अरावली ग्रीन वॉल परियोजना</b>, शेल्टर बेल्ट वृक्षारोपण और सैंड-ड्यून स्थिरीकरण अत्यंत प्रभावी उपाय हैं।</p>
+                `
+            },
+            {
+                num: 7,
+                subject: "भूगोल",
+                marks: 10,
+                words: 150,
+                hi: "\"दक्षिणी एशिया में जल संसाधन, सम्पत्ति और विवाद का स्रोत दोनों हैं।\" उदाहरण देते हुए इस कथन का परीक्षण कीजिए।",
+                en: "\"Water resources are both an asset and a source of conflict in South Asia.\" Examine this statement giving examples.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>हिमालय से निकलने वाली सिंधु, गंगा और ब्रह्मपुत्र जैसी सीमा-पार नदियाँ दक्षिण एशिया की लगभग 1.8 अरब आबादी की जीवनरेखा हैं, जो एक ओर आर्थिक समृद्धि की सम्पत्ति हैं तो दूसरी ओर भू-राजनीतिक विवादों का केंद्र भी बनी हुई हैं।</p>
+                    <div class="ans-sec-title">सम्पत्ति के रूप में जल संसाधन</div>
+                    <ul>
+                        <li><b>कृषि एवं खाद्य सुरक्षा:</b> सिंधु और गंगा-ब्रह्मपुत्र के जलोढ़ मैदान विश्व के सर्वाधिक उपजाऊ कृषि क्षेत्रों में से हैं, जो पूरे उपमहाद्वीप को खाद्यान्न सुरक्षा प्रदान करते हैं।</li>
+                        <li><b>जलविद्युत व स्वच्छ ऊर्जा:</b> भूटान और नेपाल की नदियों में अपार जलविद्युत क्षमता है—जैसे भारत-भूटान सहयोग से निर्मित <b>ताला, चूखा व मांगदेछु</b> जलविद्युत परियोजनाएँ दोनों देशों के लिए राजस्व व हरित ऊर्जा की सम्पत्ति हैं।</li>
+                        <li><b>अंतर्देशीय जलमार्ग:</b> भारत-बांग्लादेश प्रोटोकॉल मार्ग क्षेत्रीय व्यापार व संपर्कता को सुगम बनाते हैं।</li>
+                    </ul>
+                    <div class="ans-sec-title">विवाद के स्रोत के रूप में जल संसाधन</div>
+                    <ul>
+                        <li><b>भारत–पाकिस्तान:</b> 1960 की <b>सिंधु जल संधि</b> के बावजूद किशनगंगा व रातले जलविद्युत परियोजनाओं को लेकर निरंतर तनाव बना रहता है।</li>
+                        <li><b>भारत–बांग्लादेश:</b> <b>तीस्ता नदी जल बँटवारे</b> और फरक्का बैराज पर शुष्क मौसम में जल प्रवाह को लेकर मतभेद रहे हैं।</li>
+                        <li><b>भारत–नेपाल व चीन:</b> महाकाली व कोसी बांधों पर स्थानीय असंतोष तथा ब्रह्मपुत्र (यारलुंग त्सांगपो) पर चीन द्वारा विशाल बांध निर्माण निचले तटवर्ती देशों के लिए चिंता का विषय है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>जलवायु परिवर्तन और बढ़ते जल संकट के दौर में दक्षिण एशिया को <b>'बेसिन-स्तरीय संयुक्त प्रबंधन'</b>, पारदर्शी डेटा साझाकरण और पारिस्थितिक-संवेदनशील जल कूटनीति की ओर बढ़ना होगा।</p>
+                `
+            },
+            {
+                num: 8,
+                subject: "भारतीय समाज",
+                marks: 10,
+                words: 150,
+                hi: "साम्प्रदायिकता और क्षेत्रवाद की चुनौतियों के बावजूद विविधता में एकता भारतीय समाज की मुख्य विशेषता बनी हुई है। टिप्पणी कीजिए।",
+                en: "Unity in diversity remains the defining feature of Indian society despite the challenges from communalism and regionalism. Comment.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>भारत अनेक धर्मों, भाषाओं, नस्लों और सांस्कृतिक परंपराओं का संगम है। समय-समय पर साम्प्रदायिक ध्रुवीकरण और संकीर्ण क्षेत्रवाद की चुनौतियों के बावजूद भारतीय समाज की मूल आत्मा <b>'विविधता में एकता'</b> अक्षुण्ण बनी हुई है।</p>
+                    <div class="ans-sec-title">प्रमुख चुनौतियाँ</div>
+                    <ul>
+                        <li><b>साम्प्रदायिकता:</b> पहचान की राजनीति, सोशल मीडिया पर भ्रामक प्रचार और ऐतिहासिक पूर्वाग्रहों के कारण कई बार सामाजिक सद्भाव बाधित होता है।</li>
+                        <li><b>क्षेत्रवाद:</b> 'धरती पुत्र (Sons of the Soil)' की अवधारणा, अंतर-राज्यीय जल विवाद और संसाधनों के असमान वितरण से क्षेत्रीय तनाव उभरते हैं।</li>
+                    </ul>
+                    <div class="ans-sec-title">एकता को बनाए रखने वाले आधार-स्तंभ</div>
+                    <ul>
+                        <li><b>संवैधानिक ढाँचा:</b> पंथनिरपेक्षता, मौलिक अधिकार (अनुच्छेद 14–30), भाषाई अल्पसंख्यकों की सुरक्षा और सहकारी संघवाद सभी वर्गों को समान गरिमा प्रदान करते हैं।</li>
+                        <li><b>साझा संस्कृति (गंगा-जमुनी तहज़ीब):</b> सूफ़ी-भक्ति परंपराएँ, संयुक्त उत्सव (ईद, दिवाली, ओणम, पोंगल) और भारतीय सिनेमा व खेल (क्रिकेट) भावनात्मक एकता को सुदृढ़ करते हैं।</li>
+                        <li><b>आर्थिक अंतर-निर्भरता:</b> एकीकृत राष्ट्रीय बाज़ार (GST) और अंतर-राज्यीय श्रमिक-छात्र प्रवासन विभिन्न क्षेत्रों के लोगों को परस्पर जोड़ता है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>असमानताओं को दूर कर, 'एक भारत श्रेष्ठ भारत' जैसी पहलों और संवैधानिक नैतिकता को बढ़ावा देकर भारतीय समाज अपनी विविधता को राष्ट्रीय शक्ति में बदलता रहेगा।</p>
+                `
+            },
+            {
+                num: 9,
+                subject: "भारतीय समाज",
+                marks: 10,
+                words: 150,
+                hi: "अपंगता को आप किस प्रकार समझते हैं? इस विषय में भारत में समावेशी नीतिगत ढाँचे की आवश्यकता सिद्ध कीजिए।",
+                en: "How do you understand disability? Substantiate the need for inclusive policy framework in India in this regard.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>आधुनिक समाजशास्त्रीय दृष्टिकोण के अनुसार <b>दिव्यांगता (Disability)</b> केवल व्यक्ति की शारीरिक या मानसिक क्षति नहीं है, बल्कि यह व्यक्ति की क्षमताओं और समाज में मौजूद <b>भौतिक, सामाजिक व मनोवैज्ञानिक बाधाओं</b> के बीच की अंतःक्रिया का परिणाम है।</p>
+                    <div class="ans-sec-title">भारत में समावेशी नीतिगत ढाँचे की आवश्यकता</div>
+                    <ul>
+                        <li><b>विशाल जनसंख्या का समावेशन:</b> जनगणना 2011 के अनुसार भारत में लगभग <b>2.68 करोड़ (2.21%)</b> दिव्यांगजन हैं (विश्व बैंक के अनुसार वास्तविक संख्या इससे कहीं अधिक है)। इन्हें मुख्यधारा से बाहर रखना बड़े मानव संसाधन की क्षति है।</li>
+                        <li><b>अवरोध-मुक्त वातावरण (Accessibility):</b> सार्वजनिक भवनों, परिवहन और डिजिटल प्लेटफॉर्मों में सुगम्यता के अभाव के कारण दिव्यांगजन शिक्षा और स्वास्थ्य सेवाओं से वंचित रह जाते हैं।</li>
+                        <li><b>आर्थिक आत्मनिर्भरता:</b> रोज़गार के सीमित अवसरों के कारण दिव्यांगजन परिवार पर निर्भर रहते हैं; कौशल विकास और आरक्षण उन्हें गरिमापूर्ण आजीविका देता है।</li>
+                        <li><b>संवैधानिक एवं अंतर्राष्ट्रीय दायित्व:</b> अनुच्छेद 41 तथा <b>UNCRPD</b> के अनुरूप <b>दिव्यांगजन अधिकार अधिनियम (RPwD Act), 2016</b> (जिसमें दिव्यांगता श्रेणियाँ 7 से बढ़ाकर 21 की गईं) और <b>सुगम्य भारत अभियान</b> को जमीनी स्तर पर लागू करना आवश्यक है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>दिव्यांगता नीति को <i>'दया-आधारित दृष्टिकोण'</i> से बदलकर <i>'अधिकार एवं गरिमा-आधारित दृष्टिकोण'</i> में रूपांतरित करना ही एक सच्चे समावेशी समाज का निर्माण कर सकता है।</p>
+                `
+            },
+            {
+                num: 10,
+                subject: "भारतीय समाज",
+                marks: 10,
+                words: 150,
+                hi: "क्या आप ऐसा सोचते हैं कि अंकीय (डिजिटल) तकनीकी सामाजिक सशक्तता को बढ़ावा देती है? उदाहरणों के साथ समझाइए।",
+                en: "Do you think digital technology promotes social empowerment? Explain with examples.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>डिजिटल तकनीकी ने सूचना, वित्त और शासन तक आम नागरिक की सीधी पहुँच सुनिश्चित कर हाशिए पर खड़े वर्गों के <b>सामाजिक सशक्तीकरण (Social Empowerment)</b> में क्रांतिकारी भूमिका निभाई है।</p>
+                    <div class="ans-sec-title">सामाजिक सशक्तीकरण के प्रमुख आयाम</div>
+                    <ul>
+                        <li><b>वित्तीय समावेशन:</b> <b>जन-धन, आधार और मोबाइल (JAM ट्रिनिटी)</b> तथा <b>UPI</b> ने ग्रामीण महिलाओं और छोटे विक्रेताओं को औपचारिक बैंकिंग से जोड़ा है और DBT के माध्यम से बिचौलियों को समाप्त किया है।</li>
+                        <li><b>शिक्षा एवं कौशल का लोकतंत्रीकरण:</b> <b>DIKSHA, SWAYAM</b> और PM e-VIDYA जैसे मंचों ने दूरदराज के छात्रों को निःशुल्क गुणवत्तापूर्ण शिक्षा उपलब्ध कराई है।</li>
+                        <li><b>पारदर्शी शासन और शिकायत निवारण:</b> <b>UMANG, DigiLocker</b> और CPGRAMS पोर्टल ने सरकारी सेवाओं को पारदर्शी व जवाबदेह बनाया है।</li>
+                        <li><b>स्वास्थ्य और महिला सुरक्षा:</b> <b>e-Sanjeevani</b> टेलीमेडिसिन ने ग्रामीण क्षेत्रों में विशेषज्ञ चिकित्सा पहुँचाई है, जबकि सोशल मीडिया ने नागरिक आवाज़ को सशक्त किया है।</li>
+                    </ul>
+                    <div class="ans-sec-title">चुनौतियाँ (डिजिटल विभाजन)</div>
+                    <p>यद्यपि ग्रामीण-शहरी और लैंगिक डिजिटल अंतर (डिजिटल साक्षरता व स्मार्टफोन स्वामित्व में असमानता) तथा साइबर अपराध अभी भी प्रमुख बाधाएँ हैं।</p>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>भारतनेट के विस्तार और डिजिटल साक्षरता अभियानों के माध्यम से डिजिटल विभाजन को पाटकर तकनीकी को सर्वसमावेशी सामाजिक परिवर्तन का सशक्त माध्यम बनाया जा सकता है।</p>
+                `
+            },
+            {
+                num: 11,
+                subject: "इतिहास एवं संस्कृति",
+                marks: 15,
+                words: 250,
+                hi: "विजयनगर वास्तुकला अतीत की परंपराओं और समकालीन प्रथाओं के सम्मिलन का उदाहरण प्रस्तुत करती है। उदाहरणों के साथ स्पष्ट कीजिए।",
+                en: "Vijayanagara architecture exemplifies the amalgamation of past traditions with contemporary practices. Elucidate with examples.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>14वीं से 16वीं शताब्दी के मध्य विकसित <b>विजयनगर वास्तुकला</b> (विशेषतः हम्पी के स्मारक) दक्षिण भारतीय मंदिर निर्माण की प्राचीन परंपराओं तथा समकालीन दक्कनी-इस्लामी स्थापत्य शैलियों के अद्वितीय संश्लेषण का प्रतिनिधित्व करती है।</p>
+                    <div class="ans-sec-title">अतीत की शास्त्रीय परंपराओं का समावेश</div>
+                    <ul>
+                        <li><b>द्रविड़ शैली का पुनरुत्थान:</b> चोल और पांड्य परंपराओं के अनुरूप विशाल <b>रायगोपुरम</b> (प्रवेश द्वार) तथा अलंकृत <b>कल्याण मंडप</b> का निर्माण हुआ, जैसे—<b>विरूपाक्ष मंदिर</b> और <b>विट्ठल मंदिर</b>।</li>
+                        <li><b>चालुक्य व होयसल प्रभाव:</b> स्तंभों पर सूक्ष्म नक्काशी, संगीतमय स्तंभ (Musical Pillars — विट्ठल मंदिर) और पौराणिक कथाओं (रामायण-महाभारत) का अंकन होयसल व चालुक्य शिल्प की निरंतरता दर्शाता है, जैसा <b>हज़ार राम मंदिर</b> में दिखता है।</li>
+                        <li><b>प्रोयगा शैली:</b> स्थानीय कठोर ग्रेनाइट पत्थर के साथ ईंट व चूने के गारे का समन्वित उपयोग किया गया।</li>
+                    </ul>
+                    <div class="ans-sec-title">समकालीन प्रथाओं एवं इस्लामी शैली का सम्मिलन</div>
+                    <ul>
+                        <li><b>इंडो-इस्लामिक धर्मनिरपेक्ष स्थापत्य:</b> बहमनी सल्तनत के साथ संपर्क के फलस्वरूप शाही केंद्र (Royal Centre) की धर्मनिरपेक्ष इमारतों में नुकीले मेहराब (Pointed Arches), गुंबद और चूने के प्लास्टर का प्रयोग हुआ।</li>
+                        <li><b>प्रमुख उदाहरण:</b> <b>लोटस महल (कमल महल)</b> में बहु-पत्रित मेहराबों के ऊपर पिरामिडनुमा शिखर हैं; <b>हाथीशाला (Elephant Stables)</b> में 11 गुंबददार कक्ष हैं; तथा <b>महानवमी डिब्बा</b> समकालीन शाही उत्सवों व सैन्य परेड का केंद्र था।</li>
+                        <li><b>उन्नत जल अभियांत्रिकी:</b> पुष्करिणी (सीढ़ीदार तालाब), नहरें और जलसेतु (Aqueducts) समकालीन शहरी नियोजन का उत्कृष्ट उदाहरण हैं।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>इस प्रकार विजयनगर वास्तुकला ने अतीत की धार्मिक-शास्त्रीय विरासत को संरक्षित रखते हुए समकालीन इंडो-इस्लामिक तकनीकों को आत्मसात कर एक मौलिक <b>'प्रोयगा शैली'</b> को जन्म दिया।</p>
+                `
+            },
+            {
+                num: 12,
+                subject: "इतिहास एवं संस्कृति",
+                marks: 15,
+                words: 250,
+                hi: "भारतीय राज्यों का भाषाई पुनर्गठन नीचे से उठे जन-दबाव द्वारा संचालित था। टिप्पणी कीजिए।",
+                en: "Linguistic reorganization of Indian States was driven by popular pressure from below. Comment.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>स्वतंत्रता प्राप्ति के पश्चात् राष्ट्रीय नेतृत्व को आशंका थी कि भाषा के आधार पर राज्यों का गठन देश की एकता को कमजोर कर सकता है। किंतु विभिन्न क्षेत्रों से उठे तीव्र <b>जन-आंदोलनों और लोकतांत्रिक दबाव</b> ने सरकार को भाषाई पुनर्गठन के लिए बाध्य किया।</p>
+                    <div class="ans-sec-title">प्रारंभिक सरकारी हिचकिचाहट</div>
+                    <ul>
+                        <li><b>धर आयोग (1948) और JVP समिति (1949):</b> दोनों ने भाषा के बजाय प्रशासनिक सुविधा और राष्ट्रीय सुरक्षा को प्राथमिकता देते हुए भाषाई राज्यों की माँग को अस्वीकार कर दिया।</li>
+                    </ul>
+                    <div class="ans-sec-title">नीचे से उठे जन-दबाव की निर्णायक भूमिका</div>
+                    <ul>
+                        <li><b>विशालांध्र आंदोलन और पोट्टी श्रीरामुलु का बलिदान:</b> मद्रास प्रांत के तेलुगु भाषी क्षेत्रों को अलग करने की माँग को लेकर <b>पोट्टी श्रीरामुलु</b> के 56 दिनों के आमरण अनशन और मृत्यु (दिसंबर 1952) के बाद हुए व्यापक जन-विद्रोह ने सरकार को अक्टूबर 1953 में पहला भाषाई राज्य <b>आंध्र प्रदेश</b> बनाने पर विवश किया।</li>
+                        <li><b>राज्य पुनर्गठन आयोग (1953) एवं अधिनियम (1956):</b> फ़ज़ल अली आयोग की सिफारिशों पर देश में 14 राज्यों और 6 केंद्रशासित प्रदेशों का गठन हुआ।</li>
+                        <li><b>संयुक्त महाराष्ट्र और महागुजरात आंदोलन (1956–60):</b> जन-दबाव के चलते द्विभाषी बंबई राज्य का विभाजन कर <b>महाराष्ट्र और गुजरात</b> बनाए गए।</li>
+                        <li><b>पंजाबी सूबा आंदोलन (1966):</b> अकाली दल व जन-आंदोलनों के परिणामस्वरूप पंजाब से हरियाणा व हिमाचल क्षेत्र अलग हुए।</li>
+                    </ul>
+                    <div class="ans-sec-title">आलोचनात्मक मूल्यांकन एवं निष्कर्ष</div>
+                    <p>यद्यपि प्रारंभ में इसे राष्ट्रीय एकता के लिए खतरा माना गया, किंतु व्यवहार में भाषाई पुनर्गठन ने स्थानीय भाषाओं में प्रशासन और शिक्षा को सुगम बनाकर <b>भारतीय संघवाद को अधिक सुदृढ़ और समावेशी</b> बनाया।</p>
+                `
+            },
+            {
+                num: 13,
+                subject: "इतिहास एवं संस्कृति",
+                marks: 15,
+                words: 250,
+                hi: "भारत में योजनाबद्ध अर्थव्यवस्था का मॉडल अपनाया गया ताकि औपनिवेशिक शासन द्वारा छोड़े गए क्षेत्रीय असंतुलनों को मिटाया जा सके। टिप्पणी कीजिए।",
+                en: "The model of planned economy was adopted in India to address the regional imbalances left behind by colonial rule. Comment.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>दो शताब्दियों के औपनिवेशिक शासन ने भारत को गहरे <b>क्षेत्रीय असंतुलनों</b> के साथ छोड़ा, जहाँ विकास केवल बंदरगाह शहरों (बंबई, कलकत्ता, मद्रास) तक सीमित था और भीतरी कृषि क्षेत्र अत्यंत पिछड़े थे। इसे दूर करने हेतु 1950 में योजना आयोग की स्थापना के साथ <b>मिश्रित एवं योजनाबद्ध अर्थव्यवस्था</b> अपनाई गई।</p>
+                    <div class="ans-sec-title">क्षेत्रीय संतुलन हेतु नियोजित अर्थव्यवस्था के कदम</div>
+                    <ul>
+                        <li><b>पिछड़े क्षेत्रों में सार्वजनिक उपक्रम (PSUs):</b> द्वितीय पंचवर्षीय योजना (महालनोबिस मॉडल) के तहत खनिज-समृद्ध किंतु पिछड़े क्षेत्रों में भारी उद्योग लगाए गए—जैसे <b>भिलाई (छत्तीसगढ़), राउरकेला (ओडिशा) और बोकारो (झारखंड)</b> इस्पात संयंत्र।</li>
+                        <li><b>हरित क्रांति एवं सिंचाई परियोजनाएँ:</b> भाखड़ा-नांगल, दामोदर घाटी और हीराकुंड जैसी बहुउद्देशीय परियोजनाओं ने कृषि पिछड़ेपन को दूर किया।</li>
+                        <li><b>औद्योगिक लाइसेंसिंग नीति (1956):</b> निजी उद्योगों को पिछड़े जिलों में स्थापित करने के लिए कर-छूट और परिवहन सब्सिडी दी गई।</li>
+                        <li><b>विशेष क्षेत्र विकास कार्यक्रम:</b> सूखा प्रवण क्षेत्र कार्यक्रम (DPAP), पर्वतीय क्षेत्र विकास कार्यक्रम और जनजातीय उप-योजना चलाए गए।</li>
+                    </ul>
+                    <div class="ans-sec-title">आलोचनात्मक सीमाएँ</div>
+                    <ul>
+                        <li>हरित क्रांति का लाभ प्रारंभ में पंजाब, हरियाणा और पश्चिमी उत्तर प्रदेश तक सीमित रहा, जबकि पूर्वी भारत (बिहार, ओडिशा) पीछे रह गया।</li>
+                        <li><b>मालभाड़ा समानीकरण नीति (Freight Equalization Policy, 1952)</b> ने खनिज-समृद्ध पूर्वी राज्यों के तुलनात्मक लाभ को कम कर दिया।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>योजनाबद्ध अर्थव्यवस्था ने पिछड़े क्षेत्रों में बुनियादी औद्योगिक ढाँचा खड़ा करने में महत्त्वपूर्ण भूमिका निभाई, जिसे वर्तमान में <b>नीति आयोग के आकांक्षी जिला कार्यक्रम (Aspirational Districts Programme)</b> के माध्यम से नई गति दी जा रही है।</p>
+                `
+            },
+            {
+                num: 14,
+                subject: "भूगोल",
+                marks: 15,
+                words: 250,
+                hi: "लू, चिनूक और फॉन हवाओं की, उनके पाये जाने वाले क्षेत्र, उनकी प्रकृति और जलवायविक प्रभावों के आधार पर, तुलना कीजिए।",
+                en: "Compare the Loo, Chinook and Foehn winds with respect to their regions of prevalence, their nature and climatic impacts.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p><b>लू (Loo), चिनूक (Chinook) और फॉन (Foehn)</b> तीनों उष्ण एवं शुष्क स्थानीय पवनें हैं, किंतु इनकी उत्पत्ति-प्रक्रिया, भौगोलिक क्षेत्र और पारिस्थितिक-आर्थिक प्रभावों में स्पष्ट भिन्नता पाई जाती है।</p>
+                    <div class="visual-box">
+                        <table class="cmp-tbl">
+                            <tr>
+                                <th>तुलना का आधार</th>
+                                <th>लू (Loo)</th>
+                                <th>चिनूक (Chinook)</th>
+                                <th>फॉन (Foehn)</th>
+                            </tr>
+                            <tr>
+                                <td><b>प्रचलन क्षेत्र</b></td>
+                                <td>उत्तर भारत के मैदानी भाग (राजस्थान, हरियाणा, पंजाब, उ.प्र., बिहार) व पाकिस्तान।</td>
+                                <td>उत्तरी अमेरिका में रॉकी पर्वत के पूर्वी ढाल (अल्बर्टा, मोंटाना, व्योमिंग)।</td>
+                                <td>यूरोप में आल्प्स पर्वत के उत्तरी ढाल (स्विट्ज़रलैंड, ऑस्ट्रिया, द. जर्मनी)।</td>
+                            </tr>
+                            <tr>
+                                <td><b>उत्पत्ति एवं प्रकृति</b></td>
+                                <td>अत्यधिक तापजनित निम्न दाब के कारण चलने वाली <b>अत्यंत गर्म, शुष्क व धूल भरी</b> संवहनीय पवन (मई–जून, तापमान 45°C–50°C)।</td>
+                                <td>पर्वतीय अवरोध से उतरते समय <b>रुद्धोष्म तापन (Adiabatic Heating)</b> से बनी गर्म व शुष्क अवरोही (Katabatic) पवन (शीत व वसंत ऋतु)।</td>
+                                <td>भूमध्यसागरीय आर्द्र वायु के आल्प्स पार कर उत्तरी ढाल पर उतरने से रुद्धोष्म तापन द्वारा बनी <b>गर्म व शुष्क</b> पवन (शरद व वसंत)।</td>
+                            </tr>
+                            <tr>
+                                <td><b>जलवायविक एवं आर्थिक प्रभाव</b></td>
+                                <td>• हीटवेव व लू लगना (घातक)।<br>• फसलों व वनस्पतियों का झुलसना।<br>• हालाँकि, यह तीव्र निम्न दाब बनाकर दक्षिण-पश्चिम मानसून को आकर्षित करने में सहायक होती है।</td>
+                                <td>• इसे <b>'हिमभक्षी (Snow-Eater)'</b> कहा जाता है क्योंकि यह कुछ घंटों में तापमान 15–20°C बढ़ाकर बर्फ पिघला देती है।<br>• पशुपालन हेतु चरागाह खुल जाते हैं।</td>
+                                <td>• बर्फ को शीघ्र पिघलाकर वसंत का आगमन जल्दी कराती है।<br>• अंगूर की खेती (Viticulture) को पकने में मदद करती है, परंतु हिमस्खलन (Avalanche) व वनाग्नि का जोखिम बढ़ाती है।</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>संक्षेप में, जहाँ चिनूक और फॉन पर्वतीय ढालों से उतरने वाली समशीतोष्ण अवरोही पवनें हैं जो शीतल क्षेत्रों में राहत लाती हैं, वहीं लू उष्णकटिबंधीय-उपोष्ण मैदानी क्षेत्र की ग्रीष्मकालीन तापीय पवन है जो मानसून तंत्र के लिए एक आवश्यक ऊष्मीय प्रेरक का कार्य करती है।</p>
+                `
+            },
+            {
+                num: 15,
+                subject: "भूगोल",
+                marks: 15,
+                words: 250,
+                hi: "भारत में जलवायु-अनुकूल (क्लाइमेट स्मार्ट) कृषि एवं खाद्य सुरक्षा को हासिल करने में उपग्रह-आधारित तकनीकियों की भूमिका का विश्लेषण कीजिए।",
+                en: "Analyze the role of satellite-based technologies in achieving climate-smart agriculture and food security in India.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>अनियमित मानसून, सूखा, बाढ़ और तापमान वृद्धि से जूझ रही भारतीय कृषि को <b>जलवायु-अनुकूल (Climate-Smart Agriculture)</b> बनाने तथा 1.4 अरब आबादी की खाद्य सुरक्षा सुनिश्चित करने में <b>इसरो (ISRO)</b> की उपग्रह-आधारित तकनीकें आधारस्तंभ बन गई हैं।</p>
+                    <div class="ans-sec-title">प्रमुख भूमिकाएँ एवं अनुप्रयोग</div>
+                    <ul>
+                        <li><b>फसल पूर्वानुमान और उपज आकलन:</b> <b>FASAL</b> परियोजना तथा <b>रिसोर्ससैट (Resourcesat)</b> और <b>रडारसैट/RISAT</b> उपग्रहों द्वारा बुवाई क्षेत्र व उपज का अग्रिम आकलन किया जाता है, जिससे खाद्यान्न भंडारण, निर्यात-आयात और मूल्य स्थिरीकरण में मदद मिलती है।</li>
+                        <li><b>सूखा निगरानी एवं जल प्रबंधन:</b> <b>NADAMS</b> (राष्ट्रीय कृषि सूखा आकलन एवं निगरानी प्रणाली) और <b>भुवन (Bhuvan)</b> पोर्टल मृदा नमी, जलाशय स्तर व भूजल पुनर्भरण का सटीक मानचित्रण कर सूखा-रोधी फसल चयन में सहायता करते हैं।</li>
+                        <li><b>सटीक कृषि (Precision Farming):</b> <b>NavIC</b> (IRNSS) और हाइपरस्पेक्ट्रल रिमोट सेंसिंग से उर्वरकों, सिंचाई और कीटनाशकों के लक्षित उपयोग से इनपुट लागत व ग्रीनहाउस गैस उत्सर्जन कम होता है।</li>
+                        <li><b>आपदा पूर्व चेतावनी व फसल बीमा:</b> <b>INSAT-3D/3DR</b> उपग्रहों से ओलावृष्टि, चक्रवात व बाढ़ की पूर्व चेतावनी मिलती है तथा <b>PM फसल बीमा योजना (PMFBY)</b> में फसल क्षति के त्वरित और पारदर्शी आकलन हेतु उपग्रह डेटा का उपयोग होता है।</li>
+                        <li><b>मत्स्य एवं तटीय कृषि:</b> संभावित मत्स्यन क्षेत्र (PFZ) की सलाह मछुआरों की आय बढ़ाती है और ईंधन बचाती है।</li>
+                    </ul>
+                    <div class="ans-sec-title">चुनौतियाँ व निष्कर्ष</div>
+                    <p>छोटे जोत आकार, अंतिम छोर के किसानों तक स्थानीय भाषा में सलाह पहुँचाने और उच्च-रिज़ॉल्यूशन डेटा की लागत जैसी चुनौतियों को <b>कृषि-डीएसएस (Krishi-DSS)</b> व ग्राम-स्तरीय डिजिटल विस्तार से दूर कर उपग्रह तकनीक भारतीय कृषि को जलवायु-सक्षम बना सकती है।</p>
+                `
+            },
+            {
+                num: 16,
+                subject: "भूगोल",
+                marks: 15,
+                words: 250,
+                hi: "\"वैश्विक व्यापार का केन्द्र अटलांटिक प्रदेश से हिन्द-प्रशान्त (इंडो-पैसिफिक) प्रदेश की ओर धीरे-धीरे स्थानान्तरित हो रहा है।\" इस कथन का परीक्षण कीजिए।",
+                en: "\"The centre of global trade is gradually shifting from the Atlantic region to the Indo-Pacific region.\" Examine this statement.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>20वीं शताब्दी तक विश्व व्यापार और आर्थिक शक्ति का केंद्र उत्तरी अमेरिका व पश्चिमी यूरोप के मध्य स्थित <b>अटलांटिक प्रदेश</b> था। किंतु 21वीं शताब्दी में एशियाई अर्थव्यवस्थाओं के उदय के साथ वैश्विक व्यापार का गुरुत्व केंद्र तेजी से <b>हिन्द-प्रशान्त (Indo-Pacific)</b> क्षेत्र की ओर स्थानांतरित हो रहा है।</p>
+                    <div class="visual-box">
+                        <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="8" y="8" width="444" height="139" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+                            <text x="230" y="25" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">वैश्विक व्यापार गुरुत्व केंद्र का स्थानांतरण (Atlantic → Indo-Pacific)</text>
+                            <!-- Atlantic Box -->
+                            <rect x="24" y="42" width="145" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+                            <text x="96" y="62" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">अटलांटिक प्रदेश</text>
+                            <text x="96" y="79" text-anchor="middle" font-size="9.5" fill="#1e293b">• उत्तरी अमेरिका व प. यूरोप</text>
+                            <text x="96" y="94" text-anchor="middle" font-size="9.5" fill="#1e293b">• वृद्ध होती जनसंख्या</text>
+                            <text x="96" y="109" text-anchor="middle" font-size="9.5" fill="#1e293b">• धीमी संवृद्धि दर</text>
+                            <!-- Shift Arrow -->
+                            <line x1="178" y1="83" x2="262" y2="83" stroke="#dc2626" stroke-width="3"/>
+                            <polygon points="262,77 274,83 262,89" fill="#dc2626"/>
+                            <text x="224" y="73" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">व्यापार व शक्ति</text>
+                            <text x="224" y="98" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#dc2626">का स्थानांतरण</text>
+                            <!-- Indo-Pacific Box -->
+                            <rect x="282" y="42" width="156" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                            <text x="360" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">हिन्द-प्रशान्त प्रदेश</text>
+                            <text x="360" y="77" text-anchor="middle" font-size="9.5" fill="#0f172a">• 60%+ वैश्विक GDP व आबादी</text>
+                            <text x="360" y="92" text-anchor="middle" font-size="9.5" fill="#0f172a">• मलक्का, हॉर्मुज़, बाब-अल-मंदेब</text>
+                            <text x="360" y="107" text-anchor="middle" font-size="9.5" fill="#0f172a">• विनिर्माण व डिजिटल हब</text>
+                        </svg>
+                    </div>
+                    <div class="ans-sec-title">स्थानांतरण के प्रमुख कारण</div>
+                    <ul>
+                        <li><b>आर्थिक व जनसांख्यिकीय भार:</b> हिन्द-प्रशान्त क्षेत्र में विश्व की लगभग <b>65% जनसंख्या</b> निवास करती है और यह वैश्विक GDP में <b>60% से अधिक</b> तथा वैश्विक आर्थिक वृद्धि में लगभग दो-तिहाई योगदान देता है (भारत, चीन, आसियान, जापान, ऑस्ट्रेलिया)।</li>
+                        <li><b>वैश्विक विनिर्माण एवं आपूर्ति श्रृंखला का केंद्र:</b> 'चाइना प्लस वन' रणनीति के तहत भारत, वियतनाम और इंडोनेशिया वैश्विक विनिर्माण व सेमीकंडक्टर आपूर्ति श्रृंखला के नए केंद्र बन रहे हैं।</li>
+                        <li><b>महत्त्वपूर्ण समुद्री चोक-पॉइंट्स (SLOCs):</b> विश्व के लगभग 60% समुद्री व्यापार और 80% तेल परिवहन का आवागमन <b>मलक्का जलडमरूमध्य, हॉर्मुज़, बाब-अल-मंदेब और दक्षिण चीन सागर</b> से होता है।</li>
+                        <li><b>क्षेत्रीय व्यापार समझौते:</b> <b>RCEP, CPTPP</b> और <b>IPEF</b> (इंडो-पैसिफिक इकोनॉमिक फ्रेमवर्क) ने अंतर-क्षेत्रीय व्यापार को नई ऊँचाई दी है।</li>
+                    </ul>
+                    <div class="ans-sec-title">चुनौतियाँ व निष्कर्ष</div>
+                    <p>दक्षिण चीन सागर में भू-राजनीतिक तनाव, लाल सागर संकट और समुद्री डकैती जैसी चुनौतियों के बावजूद, <b>SAGAR, IMEC</b> और <b>QUAD</b> जैसी पहलों के साथ हिन्द-प्रशान्त प्रदेश 21वीं सदी की वैश्विक अर्थव्यवस्था का निर्विवाद केंद्र बन चुका है।</p>
+                `
+            },
+            {
+                num: 17,
+                subject: "भूगोल",
+                marks: 15,
+                words: 250,
+                hi: "भारत में मानवजन्य भूमि-उपयोग परिवर्तनों के प्रमुख कारकों और उनके भौगोलिक परिणामों का विश्लेषण कीजिए।",
+                en: "Analyze the major drivers of human-induced land-use changes in India and their geographical consequences.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p><b>भूमि-उपयोग परिवर्तन (Land-Use Change)</b> से तात्पर्य मानवीय आवश्यकताओं की पूर्ति हेतु वनों, आर्द्रभूमियों और चरागाहों को कृषि, शहरी या औद्योगिक भूमि में रूपांतरित करने से है। भारत में तीव्र आर्थिक व जनसांख्यिकीय बदलावों ने भूमि-उपयोग प्रतिरूप को गहराई से प्रभावित किया है।</p>
+                    <div class="ans-sec-title">मानवजन्य भूमि-उपयोग परिवर्तन के प्रमुख कारक</div>
+                    <ul>
+                        <li><b>तीव्र नगरीकरण और बुनियादी ढाँचा:</b> राजमार्गों, औद्योगिक गलियारों, स्मार्ट सिटीज़ और आवासीय विस्तार के कारण पेरी-अर्बन (उपनगरीय) क्षेत्रों की उपजाऊ कृषि भूमि व आर्द्रभूमियाँ कंक्रीट में बदल रही हैं।</li>
+                        <li><b>कृषि विस्तार एवं गहनता:</b> हरित क्रांति के बाद सिंचाई विस्तार से परती व बंजर भूमि को कृषि के अंतर्गत लाया गया, वहीं नकदी फसलों हेतु वन क्षेत्रों का अतिक्रमण हुआ।</li>
+                        <li><b>खनन व ऊर्जा परियोजनाएँ:</b> झारखंड, ओडिशा और छत्तीसगढ़ में कोयला व लौह अयस्क खनन तथा विशाल जलविद्युत बांधों के कारण सघन वन क्षेत्र प्रभावित हुए हैं।</li>
+                        <li><b>चरागाहों का ह्रास:</b> अति-चराई और अतिक्रमण से सामुदायिक चरागाह भूमि लगातार सिकुड़ रही है।</li>
+                    </ul>
+                    <div class="ans-sec-title">प्रमुख भौगोलिक एवं पारिस्थितिक परिणाम</div>
+                    <ul>
+                        <li><b>शहरी बाढ़ और ऊष्मा द्वीप (Urban Heat Island):</b> आर्द्रभूमियों व झीलों पर अतिक्रमण से चेन्नई, बेंगलुरु और मुंबई में जल-निकासी अवरुद्ध हुई है तथा शहरी तापमान बढ़ा है।</li>
+                        <li><b>भूजल स्तर में गिरावट:</b> कंक्रीटीकरण से वर्षाजल का अंतःस्यंदन (Infiltration) रुकने और गहन सिंचाई के कारण उत्तर-पश्चिम भारत में भूजल संकट गहराया है।</li>
+                        <li><b>मृदा अपरदन व भूस्खलन:</b> हिमालय व पश्चिमी घाट में अनियोजित सड़क व निर्माण कार्यों से ढलान अस्थिरता और भूस्खलन बढ़ा है (जैसे जोशीमठ व वायनाड)।</li>
+                        <li><b>जैव-विविधता क्षति व मानव-वन्यजीव संघर्ष:</b> वन गलियारों के विखंडन से हाथियों व तेंदुओं का मानव बस्तियों में प्रवेश बढ़ा है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>पारिस्थितिक संवेदनशील क्षेत्रों (ESZ) के संरक्षण, ऊर्ध्वाधर (Vertical) शहरी विकास, आर्द्रभूमि पुनरुद्धार और वैज्ञानिक भूमि-उपयोग नियोजन के माध्यम से ही विकास और पर्यावरण संतुलन साधा जा सकता है।</p>
+                `
+            },
+            {
+                num: 18,
+                subject: "भारतीय समाज",
+                marks: 15,
+                words: 250,
+                hi: "क्या शहरी भारत में जाति लुप्त हो रही है? अपने उत्तर को उदाहरणों के साथ स्पष्ट कीजिए।",
+                en: "Is caste disappearing in urban India? Illustrate your answer with examples.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>आधुनिकीकरण सिद्धांतकारों का मानना था कि औद्योगीकरण, शिक्षा और शहरीकरण के साथ भारत में जाति व्यवस्था स्वतः समाप्त हो जाएगी। किंतु समकालीन समाजशास्त्रीय यथार्थ दर्शाता है कि शहरी भारत में जाति <b>लुप्त नहीं हुई है, बल्कि उसने अपना स्वरूप और कार्यक्षेत्र बदल लिया है</b>।</p>
+                    <div class="ans-sec-title">जाति की कठोरता कम होने के संकेत</div>
+                    <ul>
+                        <li><b>सार्वजनिक जीवन में सहभोज व संपर्क:</b> मेट्रो, कार्यालयों, शैक्षणिक संस्थानों और रेस्तरां में गुमनामी (Anonymity) के कारण छुआछूत और खानपान संबंधी पारंपरिक निषेध काफी हद तक कमजोर पड़े हैं।</li>
+                        <li><b>व्यवसाय का चयन:</b> जाति-आधारित पैतृक व्यवसायों का स्थान कौशल और योग्यता-आधारित आधुनिक नौकरियों ने ले लिया है।</li>
+                    </ul>
+                    <div class="ans-sec-title">शहरी भारत में जाति की निरंतरता व नए रूप</div>
+                    <ul>
+                        <li><b>वैवाहिक संबंधों में अंतर्विवाह (Endogamy):</b> आज भी शहरी भारत में 90% से अधिक विवाह अपनी ही जाति में होते हैं—अखबारों के वैवाहिक विज्ञापन और जाति-आधारित मैट्रिमोनियल वेबसाइटें इसका प्रत्यक्ष प्रमाण हैं।</li>
+                        <li><b>आवासीय पृथक्करण (Residential Segregation):</b> महानगरों में कई सोसायटियाँ व कॉलोनियाँ शाकाहार-मांसाहार या समुदाय के नाम पर अप्रत्यक्ष रूप से जातिगत बसावट को बढ़ावा देती हैं।</li>
+                        <li><b>राजनीतिक लामबंदी एवं जाति संघ:</b> शहरी क्षेत्रों में जातिगत छात्रावास, ट्रस्ट और जाति संघ (Caste Associations) चुनावी राजनीति और सामाजिक नेटवर्किंग के शक्तिशाली माध्यम बने हुए हैं (रूडोल्फ एवं रूडोल्फ द्वारा वर्णित जाति का आधुनिकीकरण)।</li>
+                        <li><b>डिजिटल व संस्थागत पूर्वाग्रह:</b> सोशल मीडिया पर जातिगत गौरव का प्रदर्शन और उच्च संस्थानों व निजी क्षेत्र में नेतृत्व पदों पर असमान प्रतिनिधित्व जाति के सूक्ष्म अस्तित्व को दर्शाता है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>समाजशास्त्री एम.एन. श्रीनिवास और आन्द्रे बेते के अनुसार, शहरी भारत में जाति का कर्मकांडी पक्ष भले ही कमजोर हुआ हो, किंतु सामाजिक पूँजी, विवाह और राजनीति में यह आज भी एक जीवंत संरचना के रूप में विद्यमान है।</p>
+                `
+            },
+            {
+                num: 19,
+                subject: "भारतीय समाज",
+                marks: 15,
+                words: 250,
+                hi: "समकालीन भारत में जनसांख्यिकीय संक्रमण की चुनौतियों का आलोचनात्मक परीक्षण कीजिए।",
+                en: "Critically examine the challenges of demographic transition in contemporary India.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>भारत वर्तमान में <b>जनसांख्यिकीय संक्रमण (Demographic Transition)</b> के तीसरे चरण से गुजर रहा है, जहाँ गिरती मृत्यु दर के साथ प्रजनन दर (TFR) भी घटकर प्रतिस्थापन स्तर <b>2.0</b> (NFHS-5) पर आ गई है। यह स्थिति जहाँ विशाल <b>जनसांख्यिकीय लाभांश (Demographic Dividend)</b> का अवसर देती है, वहीं कई जटिल चुनौतियाँ भी प्रस्तुत करती है।</p>
+                    <div class="ans-sec-title">प्रमुख चुनौतियाँ</div>
+                    <ul>
+                        <li><b>क्षेत्रीय जनसांख्यिकीय असंतुलन:</b> दक्षिणी राज्यों (केरल, तमिलनाडु) में TFR 1.5–1.6 तक गिरने से कार्यशील आबादी घट रही है और वृद्धों की संख्या बढ़ रही है; जबकि उत्तरी राज्यों (बिहार 3.0, उ.प्र. 2.4) में युवा आबादी तेजी से बढ़ रही है। इससे परिसीमन (Delimitation) व राजकोषीय वितरण पर तनाव उत्पन्न हो सकता है।</li>
+                        <li><b>रोज़गार सृजन एवं कौशल अंतराल (Skill Deficit):</b> प्रतिवर्ष श्रम बल में जुड़ने वाले करोड़ों युवाओं के लिए गुणवत्तापूर्ण औपचारिक रोज़गार सृजित न होने पर जनसांख्यिकीय लाभांश <b>'जनसांख्यिकीय आपदा'</b> में बदल सकता है।</li>
+                        <li><b>महिला श्रम बल भागीदारी में कमी:</b> शिक्षित होने के बावजूद महिलाओं की औपचारिक श्रम बल में कम भागीदारी आर्थिक क्षमता का पूर्ण उपयोग रोकती है।</li>
+                        <li><b>तीव्र वृद्धावस्था (Ageing Population):</b> UNFPA के अनुसार 2050 तक भारत की 20% से अधिक आबादी बुजुर्ग होगी, जिसके लिए पेंशन, जराचिकित्सा (Geriatric Care) और सामाजिक सुरक्षा ढाँचे का भारी अभाव है।</li>
+                        <li><b>अव्यवस्थित प्रवासन व शहरी दबाव:</b> युवा-बहुल राज्यों से दक्षिणी-पश्चिमी राज्यों की ओर प्रवासन से मलिन बस्तियों और बुनियादी सेवाओं पर दबाव बढ़ रहा है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>शिक्षा, स्वास्थ्य, व्यावसायिक कौशल (PMKVY), महिला सशक्तीकरण में निवेश तथा वृद्धजनों हेतु सार्वभौमिक सामाजिक सुरक्षा नीतियाँ बनाकर ही भारत अपने जनसांख्यिकीय संक्रमण को समावेशी समृद्धि में बदल सकता है।</p>
+                `
+            },
+            {
+                num: 20,
+                subject: "भारतीय समाज",
+                marks: 15,
+                words: 250,
+                hi: "सामाजिक, राजनैतिक, आर्थिक एवं सांस्कृतिक क्षेत्रों के संदर्भ में भारतीय युवाओं पर वैश्वीकरण के प्रभाव का मूल्यांकन कीजिए।",
+                en: "Evaluate the impact of globalization on Indian youths with reference to social, political, economic and cultural spheres.",
+                answer: `
+                    <div class="ans-sec-title">परिचय</div>
+                    <p>1991 के आर्थिक सुधारों और डिजिटल क्रांति के बाद <b>वैश्वीकरण</b> ने विश्व की सबसे बड़ी युवा आबादी वाले देश भारत के युवाओं की जीवनशैली, आकांक्षाओं और विश्व-दृष्टिकोण को बहुआयामी रूप से प्रभावित किया है।</p>
+                    <div class="ans-sec-title">विभिन्न क्षेत्रों में प्रभाव का मूल्यांकन</div>
+                    <ul>
+                        <li><b>आर्थिक क्षेत्र:</b> IT, BPO, स्टार्टअप संस्कृति और गिग इकोनॉमी ने वैश्विक स्तर के रोज़गार व उद्यमिता के अवसर दिए हैं; किंतु साथ ही स्वचालन (AI), अनौपचारिक रोज़गार, कार्य-अस्थिरता और उपभोक्तावादी ऋण-संस्कृति की चुनौतियाँ भी बढ़ी हैं।</li>
+                        <li><b>सामाजिक क्षेत्र:</b> युवाओं में लैंगिक समानता, व्यक्तिगत स्वतंत्रता, अंतर-जातीय विवाह और एकल परिवार के प्रति झुकाव बढ़ा है। हालांकि, संयुक्त परिवारों के विघटन से बुजुर्गों के प्रति संवेदनशीलता में कमी और मानसिक तनाव जैसी समस्याएँ भी उभरी हैं।</li>
+                        <li><b>राजनैतिक क्षेत्र:</b> वैश्विक लोकतांत्रिक मूल्यों व सोशल मीडिया के माध्यम से युवा पर्यावरण संरक्षण, मानवाधिकार और भ्रष्टाचार-विरोधी अभियानों में अधिक मुखर हुए हैं। दूसरी ओर, फेक न्यूज़ और डिजिटल ध्रुवीकरण के प्रति संवेदनशीलता भी बढ़ी है।</li>
+                        <li><b>सांस्कृतिक क्षेत्र:</b> पाश्चात्य खानपान (फास्ट फूड), पहनावे और अंग्रेज़ी भाषा के वर्चस्व से पारंपरिक कलाओं व मातृभाषाओं की उपेक्षा देखी गई है। इसके समानांतर, भारतीय युवाओं ने <b>योग, आयुर्वेद, शास्त्रीय संगीत और भारतीय सिनेमा</b> को वैश्विक मंच पर लोकप्रिय बनाकर सांस्कृतिक संश्लेषण (Glocalization) भी किया है।</li>
+                    </ul>
+                    <div class="ans-sec-title">निष्कर्ष</div>
+                    <p>वैश्वीकरण ने भारतीय युवाओं को वैश्विक नागरिक बनने के पंख दिए हैं; आवश्यकता इस बात की है कि वे आधुनिक तकनीकी और आर्थिक अवसरों को अपनाते हुए अपनी सांस्कृतिक जड़ों और नैतिक मूल्यों से जुड़े रहें।</p>
+                `
+            }
+        ];
+
+        const container = document.getElementById('questions-container');
+        let allOpen = false;
+
+        function renderQuestions(filter = 'ALL') {
+            container.innerHTML = '';
+            const list = filter === 'ALL' ? mainsQuestions : mainsQuestions.filter(q => q.subject === filter);
+
+            list.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'q-card';
+                card.innerHTML = `
+                    <div class="q-top-meta">
+                        <span class="q-num-badge">प्रश्न ${q.num} / 20</span>
+                        <span class="q-sub-badge">${q.subject}</span>
+                        <span class="q-marks-badge">${q.marks} अंक · ${q.words} शब्द</span>
+                    </div>
+                    <div class="q-hi">${q.num}. ${q.hi}</div>
+                    <div class="q-en">${q.en}</div>
+                    <button class="ans-toggle-btn ${allOpen ? 'open' : ''}" onclick="toggleSingleAnswer(${q.num}, this)">
+                        <span>💡 मॉडल उत्तर देखें (परिचय, मुख्य भाग एवं निष्कर्ष)</span>
+                        <span class="arrow-icon">${allOpen ? '▲' : '▼'}</span>
+                    </button>
+                    <div class="model-answer ${allOpen ? 'show' : ''}" id="ans-${q.num}">
+                        ${q.answer}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleSingleAnswer(num, btn) {
+            const box = document.getElementById(`ans-${num}`);
+            const isOpen = box.classList.toggle('show');
+            btn.classList.toggle('open', isOpen);
+            btn.querySelector('.arrow-icon').innerText = isOpen ? '▲' : '▼';
+        }
+
+        function toggleAllAnswers() {
+            allOpen = !allOpen;
+            document.querySelectorAll('.model-answer').forEach(el => el.classList.toggle('show', allOpen));
+            document.querySelectorAll('.ans-toggle-btn').forEach(btn => {
+                btn.classList.toggle('open', allOpen);
+                btn.querySelector('.arrow-icon').innerText = allOpen ? '▲' : '▼';
+            });
+        }
+
+        function filterQuestions(subject, chipEl) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            chipEl.classList.add('active');
+            renderQuestions(subject);
+        }
+
+        function printPaper(withSolutions) {
+            document.title = withSolutions
+                ? "SACHIN SHARMA - UPSC Mains 2026 GS1 Solved - SACHIN SHARMA"
+                : "SACHIN SHARMA - UPSC Mains 2026 GS1 Paper - SACHIN SHARMA";
+
+            let html = `
+                <div class="print-header">
+                    <h2>UPSC CIVIL SERVICES (MAIN) EXAMINATION 2026</h2>
+                    <h3>सामान्य अध्ययन प्रश्न-पत्र - I (GENERAL STUDIES PAPER - I · KVMS-G-GSA)</h3>
+                    <p>${withSolutions ? 'संपूर्ण मॉडल उत्तर सहित (Complete Solved Paper)' : 'केवल प्रश्न-पत्र (Question Paper Only)'} | पूर्णांक: 250 | समय: 3 घंटे</p>
+                </div>
+            `;
+
+            mainsQuestions.forEach(q => {
+                html += `
+                    <div class="print-q-block">
+                        <div class="print-q-meta">
+                            <span>प्रश्न ${q.num} [${q.subject}]</span>
+                            <span>${q.marks} अंक | शब्द-सीमा: ${q.words} शब्द</span>
+                        </div>
+                        <div class="print-q-hi">${q.num}. ${q.hi}</div>
+                        <div class="print-q-en">${q.en}</div>
+                        ${withSolutions ? `<div class="print-ans-box">${q.answer}</div>` : ''}
+                        <div class="page-footer-credit">
+                            <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+                            <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="final-telegram-banner">
+                    <h1>TELEGRAM ID @Avigat1210</h1>
+                    <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Prelims, Mains & Optional Solved Papers Portal</p>
+                    <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+                </div>
+            `;
+
+            document.getElementById('print-content').innerHTML = html;
+            window.print();
+        }
+
+        renderQuestions('ALL');
+    </script>
+</body>
+</html>
