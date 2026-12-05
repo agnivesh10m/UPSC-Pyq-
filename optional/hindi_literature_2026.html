@@ -16,6 +16,8 @@
     --text-muted: #94a3b8;
     --border-color: #1e293b;
     --correct: #10b981;
+    --hl-red: #f87171;
+    --hl-pink: #f472b6;
   }
 
   * {
@@ -24,6 +26,7 @@
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     -webkit-tap-highlight-color: transparent;
+    text-decoration: none !important;
   }
   body {
     background-color: var(--bg-dark);
@@ -32,7 +35,7 @@
     line-height: 1.65;
   }
   .wrap {
-    max-width: 840px;
+    max-width: 860px;
     margin: 0 auto;
   }
   #print-container {
@@ -55,7 +58,6 @@
     border-radius: 8px;
     font-size: 12.5px;
     font-weight: 800;
-    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -67,7 +69,6 @@
     border-radius: 8px;
     font-size: 12.5px;
     font-weight: 800;
-    text-decoration: none;
   }
 
   .sheet {
@@ -142,31 +143,60 @@
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
   }
 
-  .action-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  /* PRINT & PDF PANEL */
+  .pdf-panel {
+    background: var(--bg-dark);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 10px;
     margin-bottom: 12px;
   }
+  .pdf-panel-title {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #f59e0b;
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: 0.4px;
+  }
+  .pdf-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+  @media (max-width: 600px) {
+    .pdf-btn-grid {
+      grid-template-columns: 1fr;
+    }
+  }
   .act-btn {
-    padding: 10px 8px;
+    padding: 9px 8px;
     border-radius: 8px;
     border: none;
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
+    text-align: center;
   }
-  .btn-print-q { background: var(--secondary); color: #ffffff; }
-  .btn-print-sol { background: var(--correct); color: #ffffff; }
+  .btn-p1 { background: #2563eb; color: #ffffff; }
+  .btn-p2 { background: #db2777; color: #ffffff; }
+  .btn-both { background: #dc2626; color: #ffffff; }
+  .btn-q-only { background: #334155; color: #f8fafc; border: 1px solid #475569; }
   .btn-toggle-all {
-    background: var(--bg-dark);
+    width: 100%;
+    margin-top: 8px;
+    background: #151b2b;
     color: var(--primary);
     border: 1.5px solid var(--primary);
-    grid-column: span 2;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
   }
 
   .filter-row {
@@ -239,8 +269,8 @@
     font-weight: 900;
   }
   .sub-badge {
-    background: rgba(59, 130, 246, 0.18);
-    color: #93c5fd;
+    background: rgba(236, 72, 153, 0.18);
+    color: #f472b6;
     padding: 3px 9px;
     border-radius: 10px;
     font-size: 10.5px;
@@ -313,12 +343,12 @@
     display: block;
   }
   .ans-sec {
-    color: var(--primary);
+    color: #f472b6;
     font-weight: 900;
     font-size: 12px;
     margin: 10px 0 4px;
     text-transform: uppercase;
-    border-left: 3px solid var(--primary);
+    border-left: 3px solid #ec4899;
     padding-left: 7px;
   }
   .ans-sec:first-child {
@@ -331,16 +361,22 @@
   .model-answer li {
     margin-bottom: 5px;
   }
-  .model-answer b {
-    color: #fef3c7;
+  /* लाल और गुलाबी रंग में हाईलाइट (बिना किसी अंडरलाइन के) */
+  .model-answer b, .hl-red {
+    color: #f87171;
+    font-weight: 800;
+  }
+  .model-answer i, .hl-pink {
+    color: #f472b6;
+    font-style: normal;
+    font-weight: 700;
   }
   .verse-quote {
-    background: rgba(245, 158, 11, 0.08);
-    border-left: 3px solid #f59e0b;
+    background: rgba(236, 72, 153, 0.09);
+    border-left: 3px solid #ec4899;
     padding: 6px 10px;
     margin: 6px 0;
-    font-style: italic;
-    color: #fde68a;
+    color: #fbcfe8;
     font-weight: 700;
     border-radius: 4px;
   }
@@ -355,6 +391,7 @@
     border-top: 1px solid var(--border-color);
   }
 
+  /* ================= PRINT PDF STYLING ================= */
   @media print {
     @page {
       size: A4 portrait;
@@ -386,40 +423,89 @@
       transform: translate(-50%, -50%) rotate(-45deg);
       font-size: 68px;
       font-weight: 900;
-      opacity: 0.18 !important;
+      opacity: 0.16 !important;
       z-index: 9999 !important;
       white-space: nowrap;
       pointer-events: none;
     }
     .wm-red { color: #dc2626 !important; }
-    .wm-blue { color: #2563eb !important; }
     .wm-pink { color: #db2777 !important; }
 
-    .print-header-box {
-      border: 2px solid #000000;
-      padding: 12px 16px;
-      border-radius: 6px;
+    /* पेपर-1 और पेपर-2 दोनों के लिए एक जैसा मोटा मुख्य बॉक्स */
+    .print-paper-banner {
+      border: 2.5px solid #000000;
+      border-radius: 8px;
+      padding: 14px 16px;
       margin-bottom: 14px;
+      background: #fff1f2 !important;
+      page-break-inside: avoid !important;
+    }
+    .print-paper-banner.page-start-break {
+      page-break-before: always !important;
+      margin-top: 0 !important;
+    }
+    .print-banner-top {
       text-align: center;
-      background: #f8fafc !important;
+      border-bottom: 1.5px dashed #dc2626;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
     }
-    .print-header-box h2 {
-      font-size: 18px;
-      color: #000000;
-      margin-bottom: 3px;
-      font-weight: 900;
-    }
-    .print-header-box h3 {
-      font-size: 13.5px;
-      color: #b91c1c;
-      margin-bottom: 5px;
-      font-weight: 800;
-    }
-    .print-header-box p {
+    .print-banner-pill {
+      display: inline-block;
+      background: #dc2626 !important;
+      color: #ffffff !important;
       font-size: 11px;
-      color: #334155;
-      font-weight: 800;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 12px;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
     }
+    .print-banner-top h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: #000000 !important;
+      margin-bottom: 3px;
+    }
+    .print-banner-top h3 {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #db2777 !important;
+    }
+    .print-meta-cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .print-meta-col-box {
+      background: #ffffff !important;
+      border: 1.2px solid #000000;
+      border-radius: 5px;
+      padding: 5px 4px;
+    }
+    .print-meta-col-box .val {
+      font-size: 12px;
+      font-weight: 900;
+      color: #dc2626 !important;
+    }
+    .print-meta-col-box .lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #334155 !important;
+    }
+
+    .print-sec-heading {
+      background: #fce7f3 !important;
+      border-left: 4px solid #db2777 !important;
+      padding: 6px 10px;
+      margin: 12px 0 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #9d174d !important;
+      page-break-after: avoid !important;
+    }
+
     .print-q-box {
       margin-bottom: 12px !important;
       padding-bottom: 8px;
@@ -433,13 +519,14 @@
       margin-bottom: 4px;
       font-weight: 900;
       font-size: 11.5px;
+      color: #dc2626 !important;
     }
     .print-q-marks {
-      background: #f59e0b !important;
-      color: #000000 !important;
-      padding: 2px 7px;
+      background: #fce7f3 !important;
+      color: #db2777 !important;
+      padding: 2px 8px;
       font-size: 10px;
-      border: 1px solid #000000 !important;
+      border: 1px solid #db2777 !important;
       border-radius: 10px;
       font-weight: 900 !important;
     }
@@ -451,30 +538,37 @@
       white-space: pre-line;
     }
     .poem-extract {
-      background: #fef3c7 !important;
-      color: #000000 !important;
-      border-left: 3px solid #d97706 !important;
+      background: #fff1f2 !important;
+      color: #881337 !important;
+      border-left: 3px solid #db2777 !important;
+      font-weight: 800 !important;
     }
     .print-ans-box {
-      background: #fffbeb !important;
+      background: #fffafa !important;
       border-left: 3.5px solid #dc2626 !important;
       padding: 8px 10px !important;
       font-size: 11.5px;
       line-height: 1.55;
-      color: #0f172a !important;
+      color: #1e293b !important;
     }
     .print-ans-box .ans-sec {
-      color: #b91c1c !important;
-      border-left-color: #b91c1c !important;
+      color: #db2777 !important;
+      border-left-color: #db2777 !important;
       font-size: 11px;
     }
-    .print-ans-box b {
-      color: #000000 !important;
+    .print-ans-box b, .print-ans-box .hl-red {
+      color: #dc2626 !important;
+      font-weight: 900 !important;
+    }
+    .print-ans-box i, .print-ans-box .hl-pink {
+      color: #db2777 !important;
+      font-style: normal !important;
+      font-weight: 800 !important;
     }
     .print-ans-box .verse-quote {
-      background: #fef3c7 !important;
-      color: #78350f !important;
-      border-left-color: #b45309 !important;
+      background: #fce7f3 !important;
+      color: #9d174d !important;
+      border-left-color: #db2777 !important;
     }
     .print-ans-box ul {
       padding-left: 16px;
@@ -492,7 +586,7 @@
     }
     .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
     .page-footer-credit .pink-tag { color: #db2777; }
-    .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+    .page-footer-credit a { color: #dc2626; font-weight: 800; }
 
     .final-telegram-banner {
       margin-top: 22px;
@@ -500,7 +594,7 @@
       border: 3px solid #dc2626;
       border-radius: 8px;
       text-align: center;
-      background: #fff5f5 !important;
+      background: #fff1f2 !important;
       page-break-inside: avoid !important;
     }
     .final-telegram-banner h1 {
@@ -514,10 +608,9 @@
       font-size: 18px;
       font-weight: 900;
       color: #ffffff !important;
-      background: #dc2626 !important;
+      background: #db2777 !important;
       padding: 8px 18px;
       border-radius: 6px;
-      text-decoration: none;
       margin-top: 6px;
     }
   }
@@ -550,10 +643,18 @@
       <button class="paper-tab-btn" id="tab-paper2" onclick="switchPaper('paper2')">📗 प्रश्न-पत्र - II (Paper-2)</button>
     </div>
 
-    <div class="action-grid">
-      <button class="act-btn btn-print-q" onclick="runHindiPrint(false)">📄 केवल प्रश्न-पत्र PDF</button>
-      <button class="act-btn btn-print-sol" onclick="runHindiPrint(true)">🖨️ Solved मॉडल उत्तर PDF</button>
-      <button class="act-btn btn-toggle-all" onclick="toggleAllAnswers()">👁️ सभी मॉडल उत्तर खोलें / बंद करें</button>
+    <!-- PDF डाउनलोड / प्रिंट विकल्प पैनल -->
+    <div class="pdf-panel">
+      <div class="pdf-panel-title">🖨️ PDF डाउनलोड एवं प्रिंट विकल्प (मॉडल उत्तर सहित व केवल प्रश्न-पत्र)</div>
+      <div class="pdf-btn-grid">
+        <button class="act-btn btn-p1" onclick="runHindiPrint('paper1', true)">📘 Paper-1 Solved PDF</button>
+        <button class="act-btn btn-p2" onclick="runHindiPrint('paper2', true)">📗 Paper-2 Solved PDF</button>
+        <button class="act-btn btn-both" onclick="runHindiPrint('both', true)">📚 Paper 1 + 2 एक साथ PDF</button>
+        <button class="act-btn btn-q-only" onclick="runHindiPrint('paper1', false)">📄 Paper-1 केवल प्रश्न</button>
+        <button class="act-btn btn-q-only" onclick="runHindiPrint('paper2', false)">📄 Paper-2 केवल प्रश्न</button>
+        <button class="act-btn btn-q-only" onclick="runHindiPrint('both', false)">📑 दोनों केवल प्रश्न PDF</button>
+      </div>
+      <button class="btn-toggle-all" onclick="toggleAllAnswers()">👁️ स्क्रीन पर सभी मॉडल उत्तर खोलें / बंद करें</button>
     </div>
 
     <div class="filter-row">
@@ -590,7 +691,7 @@
             <li><b>ध्वनिगत विशेषताएँ:</b> अपभ्रंश की द्वित्व व्यंजन प्रवृत्ति का लोप हुआ और क्षतिपूरक दीर्घीकरण (जैसे <i>कम्म → काम, हत्थ → हाथ</i>) प्रारंभ हुआ। नए स्वर <b>'ऐ'</b> और <b>'औ'</b> का विकास हुआ।</li>
             <li><b>व्याकरणिक संरचना:</b> संयोगात्मकता से <b>वियोगात्मकता</b> की ओर स्पष्ट झुकाव बढ़ा—कारक विभक्तियों के स्थान पर स्वतंत्र परसर्गों (ने, को, से, में) का प्रयोग होने लगा।</li>
             <li><b>शब्द-भंडार:</b> तद्भव शब्दों की प्रधानता के साथ-साथ देशज शब्दों तथा अरबी-फ़ारसी आगत ध्वनियों (ख़ुसरो के काव्य में) का समावेश हुआ।</li>
-            <li><b>साहित्यिक अभिव्यक्ति:</b> सिद्ध-नाथ साहित्य, रासो काव्य (पृथ्वीराज रासो), विद्यापति की पदावली और अमीर ख़ुसरो की पहेलियों में इसका जीवंत रूप दिखता है।</li>
+            <li><b>साहित्यिक अभिव्यक्ति:</b> सिद्ध-नाथ साहित्य, रासो काव्य (पृथ्वीराज रासो), <i>विद्यापति की पदावली</i> और <i>अमीर ख़ुसरो की पहेलियों</i> में इसका जीवंत रूप दिखता है।</li>
           </ul>
         `
       },
@@ -620,9 +721,9 @@
         hi: "दक्खिनी हिन्दी का क्षेत्र एवं भाषा-स्वरूप (टिप्पणी लिखिए)",
         answer: `
           <div class="ans-sec">परिचय</div>
-          <p>14वीं से 18वीं शताब्दी के मध्य दक्षिण भारत के बहमनी, बीजापुर (आदिलशाही) और गोलकुंडा (कुतुबशाही) राज्यों में विकसित हिंदी के साहित्यिक रूप को <b>दक्खिनी हिंदी</b> (हिंदवी / गूजरी) कहा जाता है।</p>
+          <p>14वीं से 18वीं शताब्दी के मध्य दक्षिण भारत के बहमनी, बीजापुर (आदिलशाही) और गोलकुंडा (कुतुबशाही) राज्यों में विकसित हिंदी के साहित्यिक रूप को <b>दक्खिनी हिंदी</b> (<i>हिंदवी / गूजरी</i>) कहा जाता है।</p>
           <div class="ans-sec">क्षेत्र एवं प्रसार</div>
-          <p>इसका विस्तार महाराष्ट्र (अहमदनगर, बीजापुर), कर्नाटक (गुलबर्गा, बीदर) और तेलंगाना (हैदराबाद, गोलकुंडा) तक रहा, जहाँ दिल्ली से गए सैनिकों, व्यापारियों और सूफ़ी संतों (ख़्वाजा बंदानवाज़ गेसूदराज़) ने इसे जनभाषा बनाया।</p>
+          <p>इसका विस्तार महाराष्ट्र (अहमदनगर, बीजापुर), कर्नाटक (गुलबर्गा, बीदर) और तेलंगाना (हैदराबाद, गोलकुंडा) तक रहा, जहाँ दिल्ली से गए सैनिकों, व्यापारियों और सूफ़ी संतों (<i>ख़्वाजा बंदानवाज़ गेसूदराज़</i>) ने इसे जनभाषा बनाया।</p>
           <div class="ans-sec">भाषा-स्वरूप की विशेषताएँ</div>
           <ul>
             <li><b>खड़ी बोली व हरियाणवी का आधार:</b> इसमें खड़ी बोली और हरियाणवी के प्राचीन रूप सुरक्षित हैं—जैसे <i>मेरे को, तेरे को</i> तथा बहुवचन में <b>'-आँ'</b> प्रत्यय (<i>किताबां, बातें → बातां</i>)।</li>
@@ -642,9 +743,9 @@
           <p><b>हिंदी</b> किसी एक बोली का नाम न होकर 5 उपभाषाओं (पश्चिमी हिंदी, पूर्वी हिंदी, राजस्थानी, बिहारी, पहाड़ी) और 17 प्रमुख बोलियों का एक विशाल भाषिक परिवार है, जिसका मानक केंद्र <b>खड़ी बोली (कौरवी)</b> है।</p>
           <div class="ans-sec">अंतर्संबंध के प्रमुख आयाम</div>
           <ul>
-            <li><b>पोषक एवं पूरक संबंध:</b> मानक हिंदी अपनी बोलियों से शब्द-भंडार, मुहावरे और लोक-संवेदना ग्रहण कर समृद्ध होती है (जैसे रेणु के उपन्यासों में मैथिली-भोजपुरी और प्रेमचंद में अवधी-भोजपुरी की शब्दावली)।</li>
-            <li><b>साहित्यिक विरासत का आधार:</b> मध्यकालीन हिंदी साहित्य का स्वर्णयुग ब्रज (सूरदास), अवधी (तुलसी, जायसी) और मैथिली (विद्यापति) की नींव पर ही खड़ा है।</li>
-            <li><b>संपर्क भाषा की भूमिका:</b> विभिन्न बोलियों के भाषियों के मध्य परस्पर संवाद हेतु मानक हिंदी एक सेतु (Lingua Franca) का कार्य करती है।</li>
+            <li><b>पोषक एवं पूरक संबंध:</b> मानक हिंदी अपनी बोलियों से शब्द-भंडार, मुहावरे और लोक-संवेदना ग्रहण कर समृद्ध होती है (जैसे <i>रेणु</i> के उपन्यासों में मैथिली-भोजपुरी और <i>प्रेमचंद</i> में अवधी-भोजपुरी की शब्दावली)।</li>
+            <li><b>साहित्यिक विरासत का आधार:</b> मध्यकालीन हिंदी साहित्य का स्वर्णयुग ब्रज (<i>सूरदास</i>), अवधी (<i>तुलसी, जायसी</i>) और मैथिली (<i>विद्यापति</i>) की नींव पर ही खड़ा है।</li>
+            <li><b>संपर्क भाषा की भूमिका:</b> विभिन्न बोलियों के भाषियों के मध्य परस्पर संवाद हेतु मानक हिंदी एक सेतु (<i>Lingua Franca</i>) का कार्य करती है।</li>
           </ul>
           <div class="ans-sec">निष्कर्ष</div>
           <p>मानक हिंदी और उसकी बोलियों का संबंध <b>'वृक्ष और उसकी जड़ों'</b> जैसा है—बोलियों के संरक्षण से ही हिंदी की जीवंतता अक्षुण्ण रह सकती है।</p>
@@ -662,7 +763,7 @@
           <div class="ans-sec">प्रमुख सुधार एवं संशोधन</div>
           <ul>
             <li><b>मात्राओं का स्थान:</b> 'इ' की मात्रा को व्यंजन से पहले रखने की परंपरा को वैज्ञानिक बहस के बाद यथावत रखा गया, किंतु शिरोरेखा के ऊपर लगने वाली मात्राओं को स्पष्ट किया गया।</li>
-            <li><b>अमानक वर्णों का बहिष्कार:</b> <i>अ, झ, ण, ख, ल, छ</i> के पुराने भ्रामक रूपों को हटाकर मानक रूप (जैसे अ, झ, ण, ख) स्वीकृत किए गए।</li>
+            <li><b>अमानक वर्णों का बहिष्कार:</b> <i>अ, झ, ण, ख, ल, छ</i> के पुराने भ्रामक रूपों को हटाकर मानक रूप स्वीकृत किए गए।</li>
             <li><b>संयुक्त व्यंजनों का सरलीकरण:</b> खड़ी पाई वाले व्यंजनों (क्, त्, न्) की पाई हटाकर संयुक्त रूप बनाना तथा ट, ठ, ड, ढ, द, ह के नीचे <b>हलंत (्)</b> लगाकर संयुक्त करना (जैसे <i>मिट्टी → मिट्टी</i>)।</li>
             <li><b>'र' के रूप और अनुस्वार:</b> रेफ व पदेन 'र' का मानकीकरण तथा पंचमाक्षर (ङ, ञ, ण, न, म) के स्थान पर <b>अनुस्वार (ं)</b> के प्रयोग को प्राथमिकता दी गई (जैसे <i>हिन्दी → हिंदी</i>)।</li>
           </ul>
@@ -679,9 +780,9 @@
           <p>14 सितंबर 1949 को संविधान सभा द्वारा हिंदी को भारत संघ की राजभाषा स्वीकार किया गया। भारतीय संविधान के <b>भाग-17 (अनुच्छेद 343 से 351)</b>, <b>अनुच्छेद 120, 210</b> तथा <b>आठवीं अनुसूची</b> में राजभाषा संबंधी विस्तृत संवैधानिक प्रावधान किए गए हैं।</p>
           <div class="ans-sec">प्रमुख संवैधानिक प्रावधान</div>
           <ul>
-            <li><b>संघ की राजभाषा (अनुच्छेद 343):</b> संघ की राजभाषा <b>हिंदी</b> और लिपि <b>देवनागरी</b> होगी तथा अंकों का रूप भारतीय अंकों का अंतरराष्ट्रीय रूप होगा। प्रारंभ में 15 वर्षों (1965 तक) के लिए अंग्रेज़ी के प्रयोग की व्यवस्था थी, जिसे बाद में राजभाषा अधिनियम, 1963 द्वारा अनिश्चितकाल के लिए बढ़ा दिया गया।</li>
-            <li><b>राजभाषा आयोग एवं संसदीय समिति (अनुच्छेद 344):</b> राष्ट्रपति को हर 5 व 10 वर्ष पर राजभाषा आयोग (प्रथम आयोग: 1955, बी.जी. खेर) गठित करने का अधिकार है, जिसकी सिफारिशों की समीक्षा 30 सदस्यीय संसदीय समिति करती है।</li>
-            <li><b>प्रादेशिक भाषाएँ (अनुच्छेद 345–347):</b> राज्य विधानमंडल अपनी प्रादेशिक भाषा या हिंदी को राजभाषा बना सकते हैं, तथा संघ और राज्यों के बीच पत्राचार (अनुच्छेद 346) की भाषा निर्धारित की गई है।</li>
+            <li><b>संघ की राजभाषा (अनुच्छेद 343):</b> संघ की राजभाषा <b>हिंदी</b> और लिपि <b>देवनागरी</b> होगी तथा अंकों का रूप भारतीय अंकों का अंतरराष्ट्रीय रूप होगा। प्रारंभ में 15 वर्षों (1965 तक) के लिए अंग्रेज़ी के प्रयोग की व्यवस्था थी, जिसे बाद में <i>राजभाषा अधिनियम, 1963</i> द्वारा अनिश्चितकाल के लिए बढ़ा दिया गया।</li>
+            <li><b>राजभाषा आयोग एवं संसदीय समिति (अनुच्छेद 344):</b> राष्ट्रपति को हर 5 व 10 वर्ष पर राजभाषा आयोग (प्रथम आयोग: 1955, <i>बी.जी. खेर</i>) गठित करने का अधिकार है, जिसकी सिफारिशों की समीक्षा 30 सदस्यीय संसदीय समिति करती है।</li>
+            <li><b>प्रादेशिक भाषाएँ (अनुच्छेद 345–347):</b> राज्य विधानमंडल अपनी प्रादेशिक भाषा या हिंदी को राजभाषा बना सकते हैं, तथा संघ और राज्यों के बीच पत्राचार (<i>अनुच्छेद 346</i>) की भाषा निर्धारित की गई है।</li>
             <li><b>न्यायालयों की भाषा (अनुच्छेद 348–349):</b> सर्वोच्च न्यायालय और उच्च न्यायालयों की कार्यवाही तथा विधेयकों की भाषा अंग्रेज़ी रहेगी, जब तक संसद अन्यथा प्रावधान न करे।</li>
             <li><b>भाषाई अल्पसंख्यकों के हित (अनुच्छेद 350, 350A, 350B):</b> प्राथमिक स्तर पर मातृभाषा में शिक्षा की सुविधा तथा भाषाई अल्पसंख्यकों हेतु विशेष अधिकारी की नियुक्ति।</li>
             <li><b>हिंदी के विकास हेतु निर्देश (अनुच्छेद 351):</b> संघ का यह कर्तव्य होगा कि वह हिंदी भाषा का प्रसार बढ़ाए ताकि वह भारत की <b>सामासिक संस्कृति (Composite Culture)</b> की अभिव्यक्ति का माध्यम बन सके, और इसके शब्द-भंडार के लिए मुख्यतः संस्कृत तथा अन्य भारतीय भाषाओं (आठवीं अनुसूची की 22 भाषाएँ) से शब्द ग्रहण करे।</li>
@@ -742,9 +843,9 @@
           <p>शौरसेनी अपभ्रंश से विकसित <b>ब्रजभाषा</b> का मूल क्षेत्र मथुरा-वृंदावन था, किंतु मध्यकाल (15वीं से 19वीं शताब्दी) में यह अपनी कोमलता, संगीतात्मकता और रागात्मकता के कारण संपूर्ण उत्तर भारत की सर्वप्रमुख काव्यभाषा बन गई।</p>
           <div class="ans-sec">मध्यकाल में ब्रजभाषा के विकास के प्रमुख चरण</div>
           <ul>
-            <li><b>भक्तिकाल (कृष्णभक्ति काव्य का स्वर्णयुग):</b> वल्लभाचार्य और <b>अष्टछाप कवियों</b> (विशेषतः <b>सूरदास, नंददास, परमानंददास</b>) ने ब्रजभाषा को वात्सल्य और शृंगार की सूक्ष्म अनुभूतियों की अभिव्यक्ति का चरम उत्कर्ष प्रदान किया। <i>सूरसागर</i> ने इसे अखिल भारतीय प्रतिष्ठा दिलाई।</li>
+            <li><b>भक्तिकाल (कृष्णभक्ति काव्य का स्वर्णयुग):</b> वल्लभाचार्य और <b>अष्टछाप कवियों</b> (विशेषतः <i>सूरदास, नंददास, परमानंददास</i>) ने ब्रजभाषा को वात्सल्य और शृंगार की सूक्ष्म अनुभूतियों की अभिव्यक्ति का चरम उत्कर्ष प्रदान किया। <i>सूरसागर</i> ने इसे अखिल भारतीय प्रतिष्ठा दिलाई।</li>
             <li><b>अन्य भक्ति धाराओं द्वारा अंगीकरण:</b> रामभक्त कवि <b>तुलसीदास</b> ने <i>विनयपत्रिका, कवितावली व गीतावली</i> की रचना ब्रजभाषा में की। मीराबाई, रसखान और रहीम ने भी इसे अपनी अभिव्यक्ति का माध्यम बनाया।</li>
-            <li><b>अखिल भारतीय विस्तार (असम से महाराष्ट्र तक):</b> असम के शंकरदेव (ब्रजावली), बंगाल के वैष्णव कवियों, पंजाब के गुरु गोविंद सिंह (<i>दशम ग्रंथ</i>) और महाराष्ट्र के संत नामदेव की रचनाओं में ब्रजभाषा का प्रभाव दिखता है।</li>
+            <li><b>अखिल भारतीय विस्तार (असम से महाराष्ट्र तक):</b> असम के शंकरदेव (<i>ब्रजावली</i>), बंगाल के वैष्णव कवियों, पंजाब के गुरु गोविंद सिंह (<i>दशम ग्रंथ</i>) और महाराष्ट्र के संत नामदेव की रचनाओं में ब्रजभाषा का प्रभाव दिखता है।</li>
             <li><b>रीतिकाल में शास्त्रीय परिष्कार:</b> केशवदास, बिहारी, देव, घनानंद और पद्माकर ने ब्रजभाषा को अलंकार, ध्वनि और लक्षणा-व्यंजना की सूक्ष्म शक्तियों से सुसज्जित कर दरबारी व कलात्मक रूप दिया।</li>
           </ul>
           <div class="ans-sec">निष्कर्ष</div>
@@ -1435,8 +1536,7 @@
           <div class="ans-sec">निष्कर्ष</div>
           <p>नागार्जुन की 'हरिजन गाथा' दलित पीड़ा के प्रति केवल सहानुभूति नहीं जगाती, बल्कि शोषित वर्ग के संगठित सशस्त्र-वैचारिक प्रतिरोध का उद्घोष करती है।</p>
         `
-      }
-    ],
+      },
       // ================= PAPER 2 : SECTION B =================
       {
         qNo: "Q. 5(a) [अनिवार्य]",
@@ -1732,7 +1832,7 @@
   let activeSecFilter = "ALL";
   let allAnswersOpen = false;
   let wmStep = 0;
-  const wmClasses = ["wm-red", "wm-blue", "wm-pink"];
+  const wmClasses = ["wm-red", "wm-pink"];
 
   function switchPaper(paperKey) {
     activePaper = paperKey;
@@ -1764,7 +1864,7 @@
   function renderQuestions() {
     const container = document.getElementById("questions-render");
     container.innerHTML = "";
-    const list = hindiOptionalData[activePaper];
+    const list = hindiOptionalData[activePaper] || [];
     const filtered = activeSecFilter === "ALL" ? list : list.filter(q => q.secCode === activeSecFilter);
 
     let lastSection = "";
@@ -1816,23 +1916,40 @@
     });
   }
 
-  function buildPrintSheet(withSolutions = true) {
-    const paperTitle = activePaper === "paper1"
-      ? "हिंदी साहित्य — प्रश्न-पत्र - I (भाषा विज्ञान एवं साहित्य का इतिहास)"
-      : "हिंदी साहित्य — प्रश्न-पत्र - II (पद्य एवं गद्य कृतियाँ — व्याख्या व समीक्षा)";
+  function buildSinglePaperPrintHTML(paperKey, withSolutions, isSecondInCombined) {
+    const isP1 = paperKey === "paper1";
+    const paperPill = isP1 ? "UPSC MAINS 2026 · प्रश्न-पत्र - I" : "UPSC MAINS 2026 · प्रश्न-पत्र - II";
+    const paperTitle = isP1
+      ? "हिंदी साहित्य वैकल्पिक विषय — प्रश्न-पत्र - I"
+      : "हिंदी साहित्य वैकल्पिक विषय — प्रश्न-पत्र - II";
+    const paperSub = isP1
+      ? "भाषा विज्ञान, देवनागरी लिपि एवं हिंदी साहित्य का इतिहास (खंड-क व खंड-ख)"
+      : "निर्धारित पद्य एवं गद्य कृतियों की सप्रसंग व्याख्या व समीक्षा (खंड-क व खंड-ख)";
 
-    let printHtml = `
-      <div class="print-header-box">
-        <h2>UPSC सिविल सेवा मुख्य परीक्षा 2026 — वैकल्पिक विषय</h2>
-        <h3>${paperTitle}</h3>
-        <p>${withSolutions ? 'संपूर्ण मॉडल उत्तर एवं सप्रसंग व्याख्या सहित (Complete Solved)' : 'केवल प्रश्न-पत्र (Question Paper Only)'} | समय : 3 घंटे | पूर्णांक : 250 अंक</p>
+    let html = `
+      <div class="print-paper-banner ${isSecondInCombined ? 'page-start-break' : ''}">
+        <div class="print-banner-top">
+          <div class="print-banner-pill">${paperPill}</div>
+          <h2>${paperTitle}</h2>
+          <h3>${paperSub}</h3>
+        </div>
+        <div class="print-meta-cols">
+          <div class="print-meta-col-box"><div class="val">250 अंक</div><div class="lbl">अधिकतम अंक</div></div>
+          <div class="print-meta-col-box"><div class="val">3 घंटे</div><div class="lbl">समयावधि</div></div>
+          <div class="print-meta-col-box"><div class="val">28 भाग</div><div class="lbl">Q.1 से Q.8 तक</div></div>
+          <div class="print-meta-col-box"><div class="val">${withSolutions ? 'SOLVED' : 'PAPER'}</div><div class="lbl">${withSolutions ? 'मॉडल उत्तर सहित' : 'केवल प्रश्न-पत्र'}</div></div>
+        </div>
       </div>
     `;
 
-    const list = hindiOptionalData[activePaper];
-    list.forEach((item) => {
+    let lastSec = "";
+    (hindiOptionalData[paperKey] || []).forEach((item) => {
+      if (item.secName !== lastSec) {
+        lastSec = item.secName;
+        html += `<div class="print-sec-heading">${paperPill} — ${item.secName}</div>`;
+      }
       const poemBlock = item.poem ? `<div class="poem-extract">${item.poem}</div>` : "";
-      printHtml += `
+      html += `
         <div class="print-q-box">
           <div class="print-q-head">
             <span>${item.qNo} [${item.secName}]</span>
@@ -1840,7 +1957,7 @@
           </div>
           <div class="print-q-text">${item.hi}</div>
           ${poemBlock}
-          ${withSolutions ? `<div class="print-ans-box">${item.answer}</div>` : ''}
+          ${withSolutions ? `<div class="print-ans-box">${item.answer}</div>` : ""}
           <div class="page-footer-credit">
             <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
             <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
@@ -1848,6 +1965,21 @@
         </div>
       `;
     });
+
+    return html;
+  }
+
+  function buildPrintSheet(mode, withSolutions) {
+    let printHtml = "";
+    if (mode === "paper1") {
+      printHtml = buildSinglePaperPrintHTML("paper1", withSolutions, false);
+    } else if (mode === "paper2") {
+      printHtml = buildSinglePaperPrintHTML("paper2", withSolutions, false);
+    } else {
+      printHtml =
+        buildSinglePaperPrintHTML("paper1", withSolutions, false) +
+        buildSinglePaperPrintHTML("paper2", withSolutions, true);
+    }
 
     printHtml += `
       <div class="final-telegram-banner">
@@ -1860,15 +1992,18 @@
     document.getElementById("print-content").innerHTML = printHtml;
   }
 
-  function runHindiPrint(withSolutions) {
-    const pName = activePaper === "paper1" ? "Paper-1" : "Paper-2";
+  function runHindiPrint(mode, withSolutions) {
+    const labelMap = { paper1: "Paper 1", paper2: "Paper 2", both: "Paper 1 + 2" };
+    const modeLabel = labelMap[mode] || "Paper 1 + 2";
     document.title = withSolutions
-      ? `SACHIN SHARMA - UPSC Hindi Literature 2026 ${pName} Solved - SACHIN SHARMA`
-      : `SACHIN SHARMA - UPSC Hindi Literature 2026 ${pName} - SACHIN SHARMA`;
-    buildPrintSheet(withSolutions);
+      ? `SACHIN SHARMA - UPSC Hindi Literature 2026 (${modeLabel} Solved) - SACHIN SHARMA`
+      : `SACHIN SHARMA - UPSC Hindi Literature 2026 (${modeLabel}) - SACHIN SHARMA`;
+
+    buildPrintSheet(mode, withSolutions);
+
     const wm = document.getElementById("printWatermark");
     if (wm) {
-      wm.classList.remove("wm-red", "wm-blue", "wm-pink");
+      wm.classList.remove("wm-red", "wm-pink");
       wm.classList.add(wmClasses[wmStep % wmClasses.length]);
       wmStep++;
     }
