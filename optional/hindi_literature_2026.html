@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="author" content="SACHIN SHARMA">
+<meta name="copyright" content="© 2026 SACHIN SHARMA. All rights reserved.">
+<title>SACHIN SHARMA - UPSC Mains Hindi Literature Optional 2026 (Paper 1 & 2 Solved) - SACHIN SHARMA</title>
+<style>
+  :root {
+    --bg-dark: #0b0f19;
+    --card-dark: #151b2b;
+    --primary: #f59e0b;
+    --secondary: #3b82f6;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #1e293b;
+    --correct: #10b981;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    padding: 16px 12px 60px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+  #print-container {
+    display: none;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .btn-back {
+    background: var(--card-dark);
+    color: #fef3c7;
+    border: 1.5px solid var(--primary);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-tg {
+    background: #0088cc;
+    color: #ffffff;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .sheet {
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px 15px;
+  }
+  .meta-box {
+    background: var(--bg-dark);
+    border: 1.5px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 12px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .meta-pill {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 7px;
+  }
+  .meta-box h1 {
+    font-size: 18.5px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 5px;
+  }
+  .meta-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  .brand-screen {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-color);
+  }
+
+  /* MAIN PAPER SWITCHER TABS */
+  .paper-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+    background: var(--bg-dark);
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+  .paper-tab-btn {
+    padding: 11px 8px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .paper-tab-btn.active {
+    background: var(--primary);
+    color: #0b0f19;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .act-btn {
+    padding: 10px 8px;
+    border-radius: 8px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-print-q { background: var(--secondary); color: #ffffff; }
+  .btn-print-sol { background: var(--correct); color: #ffffff; }
+  .btn-toggle-all {
+    background: var(--bg-dark);
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    grid-column: span 2;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--bg-dark);
+    color: #cbd5e1;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--primary);
+    color: #000000;
+    border-color: var(--primary);
+  }
+
+  .instruction-box {
+    background: var(--bg-dark);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+  }
+
+  .sec-divider {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.22) 0%, rgba(11, 15, 25, 0) 100%);
+    border-left: 4px solid var(--primary);
+    padding: 8px 12px;
+    margin: 16px 0 10px;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--primary);
+    border-radius: 4px;
+  }
+
+  .q-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--primary);
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 900;
+  }
+  .sub-badge {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93c5fd;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .marks-badge {
+    background: var(--primary);
+    color: #0b0f19;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .q-hi {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+  .poem-extract {
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid #f59e0b;
+    padding: 8px 12px;
+    margin: 6px 0 10px;
+    color: #fef3c7;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.7;
+    border-radius: 4px;
+    white-space: pre-line;
+  }
+
+  .ans-toggle-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ans-toggle-btn.open {
+    background: var(--correct);
+    color: #052e16;
+    border-color: var(--correct);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .model-answer {
+    display: none;
+    background: #111827;
+    border: 1px solid var(--correct);
+    border-top: none;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding: 13px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #e2e8f0;
+  }
+  .model-answer.show {
+    display: block;
+  }
+  .ans-sec {
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 12px;
+    margin: 10px 0 4px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--primary);
+    padding-left: 7px;
+  }
+  .ans-sec:first-child {
+    margin-top: 0;
+  }
+  .model-answer ul {
+    padding-left: 18px;
+    margin: 4px 0 7px;
+  }
+  .model-answer li {
+    margin-bottom: 5px;
+  }
+  .model-answer b {
+    color: #fef3c7;
+  }
+  .verse-quote {
+    background: rgba(245, 158, 11, 0.08);
+    border-left: 3px solid #f59e0b;
+    padding: 6px 10px;
+    margin: 6px 0;
+    font-style: italic;
+    color: #fde68a;
+    font-weight: 700;
+    border-radius: 4px;
+  }
+
+  .footer-screen {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm 12mm 18mm 12mm;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-family: Arial, sans-serif !important;
+    }
+    .wrap {
+      display: none !important;
+    }
+    #print-container {
+      display: block !important;
+      width: 100%;
+      max-width: 950px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .watermark-print {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 68px;
+      font-weight: 900;
+      opacity: 0.18 !important;
+      z-index: 9999 !important;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .wm-red { color: #dc2626 !important; }
+    .wm-blue { color: #2563eb !important; }
+    .wm-pink { color: #db2777 !important; }
+
+    .print-header-box {
+      border: 2px solid #000000;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      text-align: center;
+      background: #f8fafc !important;
+    }
+    .print-header-box h2 {
+      font-size: 18px;
+      color: #000000;
+      margin-bottom: 3px;
+      font-weight: 900;
+    }
+    .print-header-box h3 {
+      font-size: 13.5px;
+      color: #b91c1c;
+      margin-bottom: 5px;
+      font-weight: 800;
+    }
+    .print-header-box p {
+      font-size: 11px;
+      color: #334155;
+      font-weight: 800;
+    }
+    .print-q-box {
+      margin-bottom: 12px !important;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+      page-break-inside: avoid !important;
+    }
+    .print-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+      font-weight: 900;
+      font-size: 11.5px;
+    }
+    .print-q-marks {
+      background: #f59e0b !important;
+      color: #000000 !important;
+      padding: 2px 7px;
+      font-size: 10px;
+      border: 1px solid #000000 !important;
+      border-radius: 10px;
+      font-weight: 900 !important;
+    }
+    .print-q-text {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #000000 !important;
+      margin-bottom: 5px;
+      white-space: pre-line;
+    }
+    .poem-extract {
+      background: #fef3c7 !important;
+      color: #000000 !important;
+      border-left: 3px solid #d97706 !important;
+    }
+    .print-ans-box {
+      background: #fffbeb !important;
+      border-left: 3.5px solid #dc2626 !important;
+      padding: 8px 10px !important;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #0f172a !important;
+    }
+    .print-ans-box .ans-sec {
+      color: #b91c1c !important;
+      border-left-color: #b91c1c !important;
+      font-size: 11px;
+    }
+    .print-ans-box b {
+      color: #000000 !important;
+    }
+    .print-ans-box .verse-quote {
+      background: #fef3c7 !important;
+      color: #78350f !important;
+      border-left-color: #b45309 !important;
+    }
+    .print-ans-box ul {
+      padding-left: 16px;
+      margin: 3px 0 6px;
+    }
+    .page-footer-credit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ef4444;
+      padding-top: 4px;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .page-footer-credit .author-name { color: #dc2626; letter-spacing: 1px; }
+    .page-footer-credit .pink-tag { color: #db2777; }
+    .page-footer-credit a { color: #dc2626; text-decoration: none; font-weight: 800; }
+
+    .final-telegram-banner {
+      margin-top: 22px;
+      padding: 16px;
+      border: 3px solid #dc2626;
+      border-radius: 8px;
+      text-align: center;
+      background: #fff5f5 !important;
+      page-break-inside: avoid !important;
+    }
+    .final-telegram-banner h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #dc2626;
+      margin-bottom: 6px;
+    }
+    .final-telegram-banner a {
+      display: inline-block;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff !important;
+      background: #dc2626 !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 6px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="print-container">
+  <div class="watermark-print wm-red" id="printWatermark">SACHIN SHARMA</div>
+  <div id="print-content"></div>
+</div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a href="../index.html" class="btn-back">← वापस पोर्टल पर जाएं</a>
+    <a href="https://t.me/Avigat1210" target="_blank" class="btn-tg">✈️ @Avigat1210</a>
+  </div>
+
+  <div class="sheet">
+    <div class="meta-box">
+      <div class="meta-pill">UPSC Mains Optional (Solved) · हिंदी साहित्य (Paper-I & Paper-II) · वर्ष 2026</div>
+      <h1>UPSC मुख्य परीक्षा 2026 — हिंदी साहित्य वैकल्पिक विषय</h1>
+      <div class="meta-sub">प्रश्न-पत्र I (भाषा व साहित्येतिहास) एवं प्रश्न-पत्र II (पद्य व गद्य व्याख्या व समीक्षा) — दोनों एक ही पोर्टल में</div>
+      <div class="brand-screen">SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀</div>
+    </div>
+
+    <!-- पेपर चुनने के मुख्य टैब -->
+    <div class="paper-tabs">
+      <button class="paper-tab-btn active" id="tab-paper1" onclick="switchPaper('paper1')">📘 प्रश्न-पत्र - I (Paper-1)</button>
+      <button class="paper-tab-btn" id="tab-paper2" onclick="switchPaper('paper2')">📗 प्रश्न-पत्र - II (Paper-2)</button>
+    </div>
+
+    <div class="action-grid">
+      <button class="act-btn btn-print-q" onclick="runHindiPrint(false)">📄 केवल प्रश्न-पत्र PDF</button>
+      <button class="act-btn btn-print-sol" onclick="runHindiPrint(true)">🖨️ Solved मॉडल उत्तर PDF</button>
+      <button class="act-btn btn-toggle-all" onclick="toggleAllAnswers()">👁️ सभी मॉडल उत्तर खोलें / बंद करें</button>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-chip active" id="chip-ALL" onclick="filterBySection('ALL', this)">सभी प्रश्न (खंड-क एवं खंड-ख)</button>
+      <button class="filter-chip" id="chip-A" onclick="filterBySection('A', this)">खंड-क (Section A)</button>
+      <button class="filter-chip" id="chip-B" onclick="filterBySection('B', this)">खंड-ख (Section B)</button>
+    </div>
+
+    <div class="instruction-box" id="paper-instruction">
+      प्रश्न-पत्र I निर्देश: खंड 'क' (हिंदी भाषा और नागरी लिपि) और खंड 'ख' (हिंदी साहित्य का इतिहास) — प्रत्येक 250 अंक, समय 3 घंटे। सभी 28 प्रश्न-भागों के आदर्श उत्तर उपलब्ध हैं।
+    </div>
+
+    <div id="questions-render"></div>
+
+    <div class="footer-screen">© 2026 SACHIN SHARMA · 𝚾 𝚫 𝚬 𝚸 · ༎🥀 | Telegram: @Avigat1210</div>
+  </div>
+</div>
+
+<script>
+  const hindiOptionalData = {
+    paper1: [
+      // ================= PAPER 1 : SECTION A =================
+      {
+        qNo: "Q. 1(a) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "10 अंक · 150 शब्द",
+        hi: "आरम्भिक हिन्दी का वैशिष्ट्य (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>1000 ई. से 1500 ई. के मध्य का कालखंड <b>आरंभिक हिंदी (आदिकालीन हिंदी / अवहट्टोत्तर हिंदी)</b> कहलाता है, जो अपभ्रंश के गर्भ से आधुनिक भारतीय आर्यभाषाओं के उदय का संधिकाल है।</p>
+          <div class="ans-sec">प्रमुख भाषिक वैशिष्ट्य</div>
+          <ul>
+            <li><b>ध्वनिगत विशेषताएँ:</b> अपभ्रंश की द्वित्व व्यंजन प्रवृत्ति का लोप हुआ और क्षतिपूरक दीर्घीकरण (जैसे <i>कम्म → काम, हत्थ → हाथ</i>) प्रारंभ हुआ। नए स्वर <b>'ऐ'</b> और <b>'औ'</b> का विकास हुआ।</li>
+            <li><b>व्याकरणिक संरचना:</b> संयोगात्मकता से <b>वियोगात्मकता</b> की ओर स्पष्ट झुकाव बढ़ा—कारक विभक्तियों के स्थान पर स्वतंत्र परसर्गों (ने, को, से, में) का प्रयोग होने लगा।</li>
+            <li><b>शब्द-भंडार:</b> तद्भव शब्दों की प्रधानता के साथ-साथ देशज शब्दों तथा अरबी-फ़ारसी आगत ध्वनियों (ख़ुसरो के काव्य में) का समावेश हुआ।</li>
+            <li><b>साहित्यिक अभिव्यक्ति:</b> सिद्ध-नाथ साहित्य, रासो काव्य (पृथ्वीराज रासो), विद्यापति की पदावली और अमीर ख़ुसरो की पहेलियों में इसका जीवंत रूप दिखता है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(b) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "10 अंक · 150 शब्द",
+        hi: "अवधी का व्याकरणिक रूप (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>अवधी</b> अर्धमागधी अपभ्रंश से विकसित <b>पूर्वी हिंदी</b> की सर्वप्रमुख बोली है, जिसका केंद्र अयोध्या, लखनऊ, प्रयागराज, रायबरेली और सुल्तानपुर क्षेत्र है।</p>
+          <div class="ans-sec">अवधी की व्याकरणिक विशेषताएँ</div>
+          <ul>
+            <li><b>ध्वनि व्यवस्था:</b> 'ण' के स्थान पर 'न' (<i>गुण → गुन</i>), 'श/ष' के स्थान पर 'स' (<i>शेष → सेस</i>) और 'य' के स्थान पर 'ज' (<i>यमुना → जमुना</i>) की प्रवृत्ति प्रमुख है।</li>
+            <li><b>संज्ञा एवं कारक रूप:</b> संज्ञा के ह्रस्व और दीर्घ (<i>लरिका – लरिकवा</i>) रूप मिलते हैं। कर्ता कारक के <b>'ने' परसर्ग का पूर्ण अभाव</b> अवधी की सबसे बड़ी पहचान है (जैसे—<i>राम रोटी खाइस</i>)।</li>
+            <li><b>सर्वनाम रूप:</b> उत्तम पुरुष में <i>मैं/हम</i> (संबंध: मोर, हमार), मध्यम पुरुष में <i>तैं/तू</i> (तोर, तुम्हार) तथा अन्य पुरुष में <i>ई, ऊ</i> प्रयुक्त होते हैं।</li>
+            <li><b>क्रिया संरचना:</b> भूतकाल में <b>'-इस/-इनि'</b> प्रत्यय (<i>गइस, कहिस</i>) तथा भविष्यकाल में <b>'-ब'</b> प्रत्यय (<i>करब, जाब</i>) का प्रयोग होता है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(c) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "10 अंक · 150 शब्द",
+        hi: "दक्खिनी हिन्दी का क्षेत्र एवं भाषा-स्वरूप (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>14वीं से 18वीं शताब्दी के मध्य दक्षिण भारत के बहमनी, बीजापुर (आदिलशाही) और गोलकुंडा (कुतुबशाही) राज्यों में विकसित हिंदी के साहित्यिक रूप को <b>दक्खिनी हिंदी</b> (हिंदवी / गूजरी) कहा जाता है।</p>
+          <div class="ans-sec">क्षेत्र एवं प्रसार</div>
+          <p>इसका विस्तार महाराष्ट्र (अहमदनगर, बीजापुर), कर्नाटक (गुलबर्गा, बीदर) और तेलंगाना (हैदराबाद, गोलकुंडा) तक रहा, जहाँ दिल्ली से गए सैनिकों, व्यापारियों और सूफ़ी संतों (ख़्वाजा बंदानवाज़ गेसूदराज़) ने इसे जनभाषा बनाया।</p>
+          <div class="ans-sec">भाषा-स्वरूप की विशेषताएँ</div>
+          <ul>
+            <li><b>खड़ी बोली व हरियाणवी का आधार:</b> इसमें खड़ी बोली और हरियाणवी के प्राचीन रूप सुरक्षित हैं—जैसे <i>मेरे को, तेरे को</i> तथा बहुवचन में <b>'-आँ'</b> प्रत्यय (<i>किताबां, बातें → बातां</i>)।</li>
+            <li><b>दक्षिण भारतीय भाषाओं का प्रभाव:</b> मराठी, तेलुगु और कन्नड़ के शब्दों व वाक्य-विन्यास का स्वाभाविक मिश्रण मिलता है।</li>
+            <li><b>समृद्ध साहित्य:</b> मुल्ला वजही (<i>सबरस</i>) और कुली कुतुबशाह ने इसे उच्च साहित्यिक गरिमा दी।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(d) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "10 अंक · 150 शब्द",
+        hi: "हिन्दी और उसकी बोलियों का अंतर्सम्बन्ध (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>हिंदी</b> किसी एक बोली का नाम न होकर 5 उपभाषाओं (पश्चिमी हिंदी, पूर्वी हिंदी, राजस्थानी, बिहारी, पहाड़ी) और 17 प्रमुख बोलियों का एक विशाल भाषिक परिवार है, जिसका मानक केंद्र <b>खड़ी बोली (कौरवी)</b> है।</p>
+          <div class="ans-sec">अंतर्संबंध के प्रमुख आयाम</div>
+          <ul>
+            <li><b>पोषक एवं पूरक संबंध:</b> मानक हिंदी अपनी बोलियों से शब्द-भंडार, मुहावरे और लोक-संवेदना ग्रहण कर समृद्ध होती है (जैसे रेणु के उपन्यासों में मैथिली-भोजपुरी और प्रेमचंद में अवधी-भोजपुरी की शब्दावली)।</li>
+            <li><b>साहित्यिक विरासत का आधार:</b> मध्यकालीन हिंदी साहित्य का स्वर्णयुग ब्रज (सूरदास), अवधी (तुलसी, जायसी) और मैथिली (विद्यापति) की नींव पर ही खड़ा है।</li>
+            <li><b>संपर्क भाषा की भूमिका:</b> विभिन्न बोलियों के भाषियों के मध्य परस्पर संवाद हेतु मानक हिंदी एक सेतु (Lingua Franca) का कार्य करती है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>मानक हिंदी और उसकी बोलियों का संबंध <b>'वृक्ष और उसकी जड़ों'</b> जैसा है—बोलियों के संरक्षण से ही हिंदी की जीवंतता अक्षुण्ण रह सकती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 1(e) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "10 अंक · 150 शब्द",
+        hi: "देवनागरी लिपि में सुधार समिति द्वारा किए गए संशोधन (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>टंकण (Typing), मुद्रण (Printing) और वैज्ञानिक मानकीकरण की आवश्यकताओं को देखते हुए देवनागरी लिपि में सुधार हेतु 1935 (हिंदी साहित्य सम्मेलन), 1947 (<b>आचार्य नरेंद्र देव समिति, उ.प्र. सरकार</b>) तथा भारत सरकार के <b>केंद्रीय हिंदी निदेशालय (1966)</b> द्वारा महत्त्वपूर्ण संशोधन किए गए।</p>
+          <div class="ans-sec">प्रमुख सुधार एवं संशोधन</div>
+          <ul>
+            <li><b>मात्राओं का स्थान:</b> 'इ' की मात्रा को व्यंजन से पहले रखने की परंपरा को वैज्ञानिक बहस के बाद यथावत रखा गया, किंतु शिरोरेखा के ऊपर लगने वाली मात्राओं को स्पष्ट किया गया।</li>
+            <li><b>अमानक वर्णों का बहिष्कार:</b> <i>अ, झ, ण, ख, ल, छ</i> के पुराने भ्रामक रूपों को हटाकर मानक रूप (जैसे अ, झ, ण, ख) स्वीकृत किए गए।</li>
+            <li><b>संयुक्त व्यंजनों का सरलीकरण:</b> खड़ी पाई वाले व्यंजनों (क्, त्, न्) की पाई हटाकर संयुक्त रूप बनाना तथा ट, ठ, ड, ढ, द, ह के नीचे <b>हलंत (्)</b> लगाकर संयुक्त करना (जैसे <i>मिट्टी → मिट्टी</i>)।</li>
+            <li><b>'र' के रूप और अनुस्वार:</b> रेफ व पदेन 'र' का मानकीकरण तथा पंचमाक्षर (ङ, ञ, ण, न, म) के स्थान पर <b>अनुस्वार (ं)</b> के प्रयोग को प्राथमिकता दी गई (जैसे <i>हिन्दी → हिंदी</i>)।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 2(a)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "20 अंक · 250 शब्द",
+        hi: "संविधान में वर्णित राजभाषा-संबंधी प्रावधानों की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>14 सितंबर 1949 को संविधान सभा द्वारा हिंदी को भारत संघ की राजभाषा स्वीकार किया गया। भारतीय संविधान के <b>भाग-17 (अनुच्छेद 343 से 351)</b>, <b>अनुच्छेद 120, 210</b> तथा <b>आठवीं अनुसूची</b> में राजभाषा संबंधी विस्तृत संवैधानिक प्रावधान किए गए हैं।</p>
+          <div class="ans-sec">प्रमुख संवैधानिक प्रावधान</div>
+          <ul>
+            <li><b>संघ की राजभाषा (अनुच्छेद 343):</b> संघ की राजभाषा <b>हिंदी</b> और लिपि <b>देवनागरी</b> होगी तथा अंकों का रूप भारतीय अंकों का अंतरराष्ट्रीय रूप होगा। प्रारंभ में 15 वर्षों (1965 तक) के लिए अंग्रेज़ी के प्रयोग की व्यवस्था थी, जिसे बाद में राजभाषा अधिनियम, 1963 द्वारा अनिश्चितकाल के लिए बढ़ा दिया गया।</li>
+            <li><b>राजभाषा आयोग एवं संसदीय समिति (अनुच्छेद 344):</b> राष्ट्रपति को हर 5 व 10 वर्ष पर राजभाषा आयोग (प्रथम आयोग: 1955, बी.जी. खेर) गठित करने का अधिकार है, जिसकी सिफारिशों की समीक्षा 30 सदस्यीय संसदीय समिति करती है।</li>
+            <li><b>प्रादेशिक भाषाएँ (अनुच्छेद 345–347):</b> राज्य विधानमंडल अपनी प्रादेशिक भाषा या हिंदी को राजभाषा बना सकते हैं, तथा संघ और राज्यों के बीच पत्राचार (अनुच्छेद 346) की भाषा निर्धारित की गई है।</li>
+            <li><b>न्यायालयों की भाषा (अनुच्छेद 348–349):</b> सर्वोच्च न्यायालय और उच्च न्यायालयों की कार्यवाही तथा विधेयकों की भाषा अंग्रेज़ी रहेगी, जब तक संसद अन्यथा प्रावधान न करे।</li>
+            <li><b>भाषाई अल्पसंख्यकों के हित (अनुच्छेद 350, 350A, 350B):</b> प्राथमिक स्तर पर मातृभाषा में शिक्षा की सुविधा तथा भाषाई अल्पसंख्यकों हेतु विशेष अधिकारी की नियुक्ति।</li>
+            <li><b>हिंदी के विकास हेतु निर्देश (अनुच्छेद 351):</b> संघ का यह कर्तव्य होगा कि वह हिंदी भाषा का प्रसार बढ़ाए ताकि वह भारत की <b>सामासिक संस्कृति (Composite Culture)</b> की अभिव्यक्ति का माध्यम बन सके, और इसके शब्द-भंडार के लिए मुख्यतः संस्कृत तथा अन्य भारतीय भाषाओं (आठवीं अनुसूची की 22 भाषाएँ) से शब्द ग्रहण करे।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>संविधान के ये प्रावधान हिंदी को बिना किसी अन्य भारतीय भाषा पर थोपे, सह-अस्तित्व और राष्ट्रीय एकता की संपर्क भाषा के रूप में विकसित करने का संतुलित मार्ग प्रस्तुत करते हैं।</p>
+        `
+      },
+      {
+        qNo: "Q. 2(b)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "15 अंक · 200 शब्द",
+        hi: "रहीम की काव्यभाषा का सौन्दर्य स्पष्ट कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>अब्दुर्रहीम खानखाना <b>'रहीम'</b> अकबर के दरबार के नवरत्न होने के साथ-साथ भारतीय लोकजीवन में रचे-बसे बहुभाषाविद् कवि थे। उनकी काव्यभाषा में <b>ब्रज, अवधी, खड़ी बोली और संस्कृत</b> का अद्भुत समन्वय दिखाई देता है।</p>
+          <div class="ans-sec">रहीम की काव्यभाषा का वैशिष्ट्य</div>
+          <ul>
+            <li><b>ब्रज और अवधी पर समान अधिकार:</b> जहाँ उनके नीति के दोहे परिष्कृत <b>ब्रजभाषा</b> में हैं, वहीं <i>'बरवै नायिका भेद'</i> में कोमल और माधुर्यपूर्ण <b>अवधी</b> का प्रयोग हुआ है।</li>
+            <li><b>सूक्तिपरकता एवं गागर में सागर:</b> छोटे-छोटे दोहों में जीवन के गहन अनुभवों को सटीक दृष्टांतों द्वारा पिरोना उनकी भाषा की सबसे बड़ी शक्ति है—
+            <div class="verse-quote">"रहिमन धागा प्रेम का, मत तोड़ो चटकाय। टूटे से फिर ना जुड़े, जुड़े गाँठ परि जाय॥"</div></li>
+            <li><b>लोकप्रचलित शब्दावली एवं सहजता:</b> कृत्रिम आडंबर से दूर उन्होंने ग्रामीण जीवन के बिंबों (<i>मोती, मानुष, चून; कदली, सीप, भुजंग</i>) और सरल तद्भव शब्दों को अपनाया।</li>
+            <li><b>अलंकार एवं छंद कौशल:</b> श्लेष, दृष्टांत और अर्थांतरन्यास अलंकारों तथा दोहा, बरवै और कवित्त छंदों का अत्यंत सधा हुआ प्रयोग किया।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>यही कारण है कि रहीम की काव्यभाषा आज भी जनमानस की लोकोक्तियों और मुहावरों के रूप में जीवित है।</p>
+        `
+      },
+      {
+        qNo: "Q. 2(c)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "15 अंक · 200 शब्द",
+        hi: "वैज्ञानिक और तकनीकी क्षेत्र में हिन्दी भाषा के विकास का सर्वेक्षण कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>ज्ञान-विज्ञान के लोकतंत्रीकरण और आत्मनिर्भर भारत के निर्माण हेतु वैज्ञानिक एवं तकनीकी क्षेत्रों में हिंदी का विकास अत्यंत आवश्यक रहा है। स्वतंत्रता के बाद इस दिशा में संस्थागत और डिजिटल स्तर पर उल्लेखनीय प्रगति हुई है।</p>
+          <div class="ans-sec">विकास के प्रमुख चरण एवं उपलब्धियाँ</div>
+          <ul>
+            <li><b>पारिभाषिक शब्दावली का निर्माण:</b> 1961 में स्थापित <b>वैज्ञानिक तथा तकनीकी शब्दावली आयोग (CSTT)</b> ने इंजीनियरिंग, चिकित्सा, भौतिकी, कंप्यूटर व कृषि के 8 लाख से अधिक मानक तकनीकी शब्दों का निर्माण किया।</li>
+            <li><b>तकनीकी व चिकित्सा शिक्षा में हिंदी:</b> राष्ट्रीय शिक्षा नीति (NEP 2020) के बाद मध्य प्रदेश, उत्तर प्रदेश और राजस्थान जैसे राज्यों में <b>MBBS और इंजीनियरिंग (B.Tech)</b> के पाठ्यक्रम हिंदी में उपलब्ध कराए गए हैं।</li>
+            <li><b>डिजिटल एवं कृत्रिम बुद्धिमत्ता (AI) क्रांति:</b> यूनिकोड (Unicode) फॉन्ट, <b>भाषिणी (BHASHINI)</b> प्लेटफॉर्म, हिंदी वॉइस टाइपिंग, मशीनी अनुवाद और राजभाषा विभाग के <i>'कंठस्थ'</i> टूल ने तकनीकी कार्य को सरल बनाया है।</li>
+            <li><b>विज्ञान पत्रिकाएँ एवं अनुसंधान:</b> <i>विज्ञान प्रगति</i> (CSIR), <i>आविष्कार</i> और <i>खेती</i> जैसी पत्रिकाओं तथा ISRO-DRDO की हिंदी कार्यशालाओं ने वैज्ञानिक चेतना का प्रसार किया है।</li>
+          </ul>
+          <div class="ans-sec">चुनौतियाँ व निष्कर्ष</div>
+          <p>क्लिष्ट संस्कृतनिष्ठ अनुवाद से बचते हुए सहज व व्यवहारिक तकनीकी शब्दावली अपनाने तथा मौलिक शोध-ग्रंथों के लेखन को प्रोत्साहन देकर हिंदी को वैश्विक ज्ञान-विज्ञान की भाषा बनाया जा सकता है।</p>
+        `
+      },
+      {
+        qNo: "Q. 3(a)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "20 अंक · 250 शब्द",
+        hi: "मध्यकाल में साहित्यिक भाषा के रूप में ब्रजभाषा के विकास पर प्रकाश डालिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>शौरसेनी अपभ्रंश से विकसित <b>ब्रजभाषा</b> का मूल क्षेत्र मथुरा-वृंदावन था, किंतु मध्यकाल (15वीं से 19वीं शताब्दी) में यह अपनी कोमलता, संगीतात्मकता और रागात्मकता के कारण संपूर्ण उत्तर भारत की सर्वप्रमुख काव्यभाषा बन गई।</p>
+          <div class="ans-sec">मध्यकाल में ब्रजभाषा के विकास के प्रमुख चरण</div>
+          <ul>
+            <li><b>भक्तिकाल (कृष्णभक्ति काव्य का स्वर्णयुग):</b> वल्लभाचार्य और <b>अष्टछाप कवियों</b> (विशेषतः <b>सूरदास, नंददास, परमानंददास</b>) ने ब्रजभाषा को वात्सल्य और शृंगार की सूक्ष्म अनुभूतियों की अभिव्यक्ति का चरम उत्कर्ष प्रदान किया। <i>सूरसागर</i> ने इसे अखिल भारतीय प्रतिष्ठा दिलाई।</li>
+            <li><b>अन्य भक्ति धाराओं द्वारा अंगीकरण:</b> रामभक्त कवि <b>तुलसीदास</b> ने <i>विनयपत्रिका, कवितावली व गीतावली</i> की रचना ब्रजभाषा में की। मीराबाई, रसखान और रहीम ने भी इसे अपनी अभिव्यक्ति का माध्यम बनाया।</li>
+            <li><b>अखिल भारतीय विस्तार (असम से महाराष्ट्र तक):</b> असम के शंकरदेव (ब्रजावली), बंगाल के वैष्णव कवियों, पंजाब के गुरु गोविंद सिंह (<i>दशम ग्रंथ</i>) और महाराष्ट्र के संत नामदेव की रचनाओं में ब्रजभाषा का प्रभाव दिखता है।</li>
+            <li><b>रीतिकाल में शास्त्रीय परिष्कार:</b> केशवदास, बिहारी, देव, घनानंद और पद्माकर ने ब्रजभाषा को अलंकार, ध्वनि और लक्षणा-व्यंजना की सूक्ष्म शक्तियों से सुसज्जित कर दरबारी व कलात्मक रूप दिया।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>संगीतात्मक ध्वनि-संयोजन (ल-र-न की कोमल ध्वनियाँ) और सांस्कृतिक व्यापकता के कारण ब्रजभाषा लगभग चार सौ वर्षों तक भारतीय काव्य-संवेदना की पर्याय बनी रही।</p>
+        `
+      },
+      {
+        qNo: "Q. 3(b)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "15 अंक · 200 शब्द",
+        hi: "पहाड़ी हिन्दी की प्रमुख बोलियों की विशेषताएँ बताइए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>खस अपभ्रंश से विकसित <b>पहाड़ी हिंदी</b> का विस्तार हिमालय की तलहटी में उत्तराखंड और हिमाचल प्रदेश के पर्वतीय भू-भाग में है। डॉ. ग्रियर्सन ने इसे मुख्यतः <b>गढ़वाली, कुमाऊँनी</b> (मध्य पहाड़ी) और <b>हिमाचली/मण्डयाली</b> (पश्चिमी पहाड़ी) में वर्गीकृत किया है।</p>
+          <div class="ans-sec">प्रमुख बोलियों की भाषिक विशेषताएँ</div>
+          <ul>
+            <li><b>ध्वनिगत प्रवृत्तियाँ:</b> मूर्धन्य <b>'ण'</b> और <b>'ळ'</b> ध्वनियों की प्रचुरता (जैसे <i>पाणी, काळा</i>), शब्द के अंत में स्वर-लोप तथा अनुनासिकता का अधिक प्रयोग पाया जाता है।</li>
+            <li><b>कुमाऊँनी (अल्मोड़ा, नैनीताल, पिथौरागढ़):</b> इसमें भूतकाल की क्रिया में <b>'-ओ/-या'</b> (<i>गयो, करया</i>) और संबंध कारक में <b>'को/कि/का'</b> तथा संप्रदान में <b>'कणि'</b> का प्रयोग होता है।</li>
+            <li><b>गढ़वाली (टिहरी, पौड़ी, चमोली, उत्तरकाशी):</b> इसमें उत्तम पुरुष सर्वनाम <i>मैं/हम</i> तथा संबंध कारक में <b>'रो/री/रा'</b> (<i>मेरो, हमरो</i>) और भूतकाल में <b>'-ए'</b> (<i>गये, करे</i>) की प्रवृत्ति मिलती है।</li>
+            <li><b>शब्द-भंडार:</b> संस्कृत तत्सम शब्दों के साथ-साथ तिब्बती-बर्मी (भोटिया) और दारदी भाषाओं के आगत शब्दों का अनूठा मिश्रण दिखता है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 3(c)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "15 अंक · 200 शब्द",
+        hi: "नाथ-साहित्य में खड़ी बोली का आरंभिक स्वरूप स्पष्ट कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>10वीं से 13वीं शताब्दी के मध्य <b>गोरखनाथ</b> और उनके अनुयायी नाथपंथियों (चर्पटनाथ, गोपीचंद, भरथरी) ने उत्तर-पश्चिम भारत में भ्रमण करते हुए जनसामान्य को योग व सदाचार का उपदेश दिया, जिससे उनकी बानियों में <b>खड़ी बोली का आरंभिक रूप</b> मुखर हुआ।</p>
+          <div class="ans-sec">नाथ-साहित्य में खड़ी बोली के तत्त्व</div>
+          <ul>
+            <li><b>आकारांत संज्ञा व विशेषण:</b> अपभ्रंश की ओकारांत प्रवृत्ति को छोड़कर खड़ी बोली की <b>आकारांत</b> प्रवृत्ति स्पष्ट दिखती है—जैसे <i>अवधू ऐसा ग्यान बिचारा</i>।</li>
+            <li><b>वर्तमान व भूतकालिक क्रिया रूप:</b> खड़ी बोली के क्रिया रूपों <i>बोलता, चलता, आया, गया</i> का प्रारंभिक प्रयोग मिलता है—
+            <div class="verse-quote">"हँसिबा खेलिबा धरिबा ध्यानम्। अहनिंसि कथिबा ब्रह्म गियानम्॥"</div></li>
+            <li><b>विभक्ति और परसर्ग:</b> स्वतंत्र परसर्गों (<i>का, की, के, में, पर</i>) का प्रयोग प्रारंभ हो गया था।</li>
+            <li><b>सधुक्कड़ी भाषा की पूर्वपीठिका:</b> पंजाबी, राजस्थानी और खड़ी बोली के इस मिश्रित रूप ने आगे चलकर <b>कबीर की सधुक्कड़ी भाषा</b> के लिए सीधा आधार तैयार किया।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 4(a)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "20 अंक · 250 शब्द",
+        hi: "खड़ी बोली हिन्दी के विकास की रूपरेखा प्रस्तुत करते हुए उसके मानकीकरण पर प्रकाश डालिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>दिल्ली, मेरठ, बिजनौर और सहारनपुर के आसपास बोली जाने वाली <b>खड़ी बोली (कौरवी)</b> अपनी व्याकरणिक स्पष्टता और केंद्रवर्ती भौगोलिक स्थिति के कारण आधुनिक भारत की मानक राजभाषा और राष्ट्रभाषा के पद पर प्रतिष्ठित हुई।</p>
+          <div class="ans-sec">खड़ी बोली हिंदी के विकास की रूपरेखा</div>
+          <ul>
+            <li><b>आदिकाल व मध्यकाल:</b> अमीर ख़ुसरो की पहेलियों-मुकरियों, नाथ-संत साहित्य और दक्षिण भारत में <b>दक्खिनी हिंदी</b> के माध्यम से इसका प्रारंभिक साहित्यिक विकास हुआ।</li>
+            <li><b>19वीं शताब्दी (गद्य का उदय):</b> फोर्ट विलियम कॉलेज के लल्लू लाल (<i>प्रेमसागर</i>) और सदल मिश्र (<i>नासिकेतोपाख्यान</i>) तथा इंशाअल्ला खाँ (<i>रानी केतकी की कहानी</i>) ने इसके प्रारंभिक गद्य रूप गढ़े।</li>
+            <li><b>भारतेंदु एवं द्विवेदी युग:</b> भारतेंदु हरिश्चंद्र ने गद्य को खड़ी बोली में ढाला, जबकि <b>आचार्य महावीर प्रसाद द्विवेदी</b> ने <i>'सरस्वती'</i> पत्रिका (1903) के माध्यम से खड़ी बोली को काव्य की भी प्रमुख भाषा बनाकर इसका व्याकरणिक परिष्कार किया।</li>
+          </ul>
+          <div class="ans-sec">मानकीकरण (Standardization) की प्रक्रिया</div>
+          <ul>
+            <li><b>व्याकरणिक मानकीकरण:</b> कामताप्रसाद गुरु (<i>हिंदी व्याकरण</i>) और किशोरीदास वाजपेयी (<i>हिंदी शब्दानुशासन</i>) ने वर्तनी और वाक्य-संरचना के नियम निश्चित किए।</li>
+            <li><b>संस्थागत प्रयास:</b> नागरी प्रचारिणी सभा, हिंदी साहित्य सम्मेलन, केंद्रीय हिंदी निदेशालय (1966 की मानक वर्तनी नियमावली) और आकाशवाणी-दूरदर्शन ने उच्चारण, लिपि और शब्दावली में एकरूपता स्थापित की।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>इस सतत मानकीकरण ने खड़ी बोली को क्षेत्रीय बोली से उठाकर प्रशासन, शिक्षा, साहित्य और वैश्विक संचार की सक्षम आधुनिक भाषा बना दिया।</p>
+        `
+      },
+      {
+        qNo: "Q. 4(b)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "15 अंक · 200 शब्द",
+        hi: "हिन्दी-सूफी कवियों की लोकोन्मुखता को सोदाहरण निरूपित कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>भक्तिकाल की प्रेमाश्रयी शाखा के सूफ़ी कवियों—<b>मुल्ला दाऊद, कुतुबन, मंझन, मलिक मुहम्मद जायसी और उस्मान</b>—ने इस्लामी तसव्वुफ़ के रहस्यवाद को भारतीय लोकजीवन, लोकभाषा और लोककथाओं के माध्यम से अभिव्यक्त कर अद्वितीय <b>लोकोन्मुखता</b> का परिचय दिया।</p>
+          <div class="ans-sec">लोकोन्मुखता के प्रमुख प्रमाण</div>
+          <ul>
+            <li><b>लोकभाषा अवधी का चयन:</b> राजदरबार की फ़ारसी या शास्त्रीय संस्कृत के बजाय इन्होंने अवधी की ठेठ ग्रामीण शब्दावली, लोकोक्तियों और मुहावरों को अपनाया।</li>
+            <li><b>भारतीय लोककथाओं का आधार:</b> <i>चंदायन</i> (लोरिक-चंदा), <i>मृगावती, मधुमालती</i> और <i>पद्मावत</i> (रत्नसेन-पद्मावती) की कथाएँ लोकप्रचलित भारतीय आख्यानों पर आधारित हैं।</li>
+            <li><b>लोक-संस्कृति व बारहमासा वर्णन:</b> जायसी के <i>नागमती वियोग खंड</i> में भारतीय गृहस्थ जीवन, कृषि चक्र, तीज-त्योहारों और बारह महीनों के ऋतु-परिवर्तन का अत्यंत मार्मिक लोक-चित्रण है—
+            <div class="verse-quote">"पिउ सों कहेहु संदेसड़ा, हे भौंरा हे काग। सो धनि बिरहै जरि मुई, तेहिक धुआँ हम्ह लाग॥"</div></li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>सूफ़ी कवियों की इस लोकोन्मुखता ने हिंदू-मुस्लिम सांस्कृतिक समन्वय को गहरा किया और लोकमानस को प्रेम के सार्वभौम संदेश से जोड़ा।</p>
+        `
+      },
+      {
+        qNo: "Q. 4(c)",
+        secCode: "A",
+        secName: "खंड-क : हिंदी भाषा और नागरी लिपि",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"हिन्दी नई चाल में ढली।\" इस कथन की तर्कपूर्ण व्याख्या कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आधुनिक हिंदी गद्य के जनक <b>भारतेंदु हरिश्चंद्र</b> ने अपनी कृति <i>'कालचक्र'</i> (1873) में ऐतिहासिक टिप्पणी करते हुए लिखा था—<b>"हिंदी नई चाल में ढली सन् 1873 ई."</b>। यह कथन हिंदी भाषा और साहित्य के आधुनिक युग में प्रवेश का घोषणा-पत्र है।</p>
+          <div class="ans-sec">कथन की तर्कपूर्ण व्याख्या</div>
+          <ul>
+            <li><b>गद्य विधाओं का विस्फोट:</b> रीतिकालीन दरबारी पद्य की जकड़न से निकलकर हिंदी ने नाटक, निबंध, उपन्यास, आलोचना और पत्रकारिता जैसी आधुनिक गद्य विधाओं को अपनाया।</li>
+            <li><b>यथार्थवादी व जनोन्मुखी चेतना:</b> साहित्य का विषय नायिका-भेद के स्थान पर <b>नवजागरण, स्वदेशी, आर्थिक शोषण</b> (<i>भारत दुर्दशा, अंधेर नगरी</i>) और समाज सुधार बन गया।</li>
+            <li><b>संतुलित एवं जीवंत भाषा-शैली:</b> भारतेंदु ने राजा शिवप्रसाद 'सितारेहिंद' की उर्दू-बहुल और राजा लक्ष्मण सिंह की अति-संस्कृतनिष्ठ शैलियों के बीच एक ऐसा सहज, मुहावरेदार और स्वाभाविक मध्यम मार्ग निकाला जो शिक्षित और आम जन दोनों के लिए बोधगम्य था।</li>
+            <li><b>पत्रकारिता का योगदान:</b> <i>कविवचन सुधा, हरिश्चंद्र मैगज़ीन</i> और <i>बालाबोधिनी</i> ने भाषा को वैचारिक गद्य की नई भंगिमा प्रदान की।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>अतः यह कथन हिंदी भाषा के मध्यकालीन रूढ़ियों से मुक्त होकर आधुनिक राष्ट्रीय चेतना और व्यावहारिक गद्य की संवाहिका बनने की युगांतकारी घटना को रेखांकित करता है।</p>
+        `
+      },
+      // ================= PAPER 1 : SECTION B =================
+      {
+        qNo: "Q. 5(a) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "10 अंक · 150 शब्द",
+        hi: "तुलसी का समन्वयवाद (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आचार्य हजारीप्रसाद द्विवेदी के शब्दों में, <i>"लोकनायक वही हो सकता है जो समन्वय कर सके—तुलसीदास का सारा काव्य समन्वय की विराट चेष्टा है।"</i> मध्यकालीन भारतीय समाज में व्याप्त धार्मिक, दार्शनिक, सामाजिक और साहित्यिक अंतर्विरोधों को पाटकर तुलसी ने युगान्तरकारी सांस्कृतिक एकता स्थापित की।</p>
+          <div class="ans-sec">तुलसी के समन्वयवाद के प्रमुख आयाम</div>
+          <ul>
+            <li><b>धार्मिक एवं सांप्रदायिक समन्वय:</b> शैव और वैष्णव विवाद को समाप्त करने हेतु राम के मुख से कहलवाया—<i>"शिव द्रोही मम दास कहावा। सो नर सपनेहुँ मोहि न पावा॥"</i></li>
+            <li><b>दार्शनिक समन्वय:</b> सगुण और निर्गुण ब्रह्म की एकता सिद्ध करते हुए लिखा—<i>"सगुनहि अगुनहि नहिं कछु भेदा।"</i> ज्ञान, भक्ति और कर्म का संतुलन साधा।</li>
+            <li><b>सामाजिक एवं पारिवारिक समन्वय:</b> राजा-प्रजा, गुरु-शिष्य, माता-पिता, भाई-भाई और केवट-निषादराज तथा शबरी के माध्यम से वर्णाश्रम और लोक-मर्यादा का सामंजस्य स्थापित किया।</li>
+            <li><b>साहित्यिक समन्वय:</b> अवधी व ब्रजभाषा, प्रबंध व मुक्तक शैली तथा संस्कृत शास्त्रीयता व लोकछंदों (दोहा, चौपाई, सोहर, कवित्त) का अद्भुत मेल किया।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(b) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "10 अंक · 150 शब्द",
+        hi: "शुक्लोत्तर साहित्येतिहास-लेखन की प्रमुख विशेषताएँ (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आचार्य रामचंद्र शुक्ल के <i>'हिंदी साहित्य का इतिहास'</i> (1929) के पश्चात् <b>आचार्य हजारीप्रसाद द्विवेदी, डॉ. नगेंद्र, डॉ. रामस्वरूप चतुर्वेदी, डॉ. बच्चन सिंह और डॉ. नामवर सिंह</b> आदि विद्वानों ने साहित्येतिहास-लेखन को नई वैज्ञानिक, समाजशास्त्रीय और सांस्कृतिक दृष्टियाँ प्रदान कीं।</p>
+          <div class="ans-sec">प्रमुख विशेषताएँ</div>
+          <ul>
+            <li><b>सांस्कृतिक एवं परंपरावादी दृष्टि:</b> हजारीप्रसाद द्विवेदी ने भक्तिकाल को 'इस्लामी आक्रमण की प्रतिक्रिया' मानने के शुक्ल-मत का खंडन करते हुए इसे भारतीय चिंताधारा का स्वाभाविक विकास सिद्ध किया।</li>
+            <li><b>अन्वेषण एवं नवीन सामग्री का समावेश:</b> नाथ-सिद्ध साहित्य, अपभ्रंश काव्य और सूफ़ी प्रेमाख्यानों पर गहन शोध से आदिकाल व भक्तिकाल की कई भ्रांतियाँ दूर हुईं।</li>
+            <li><b>संवेदना और शिल्प का संतुलित विवेचन:</b> रामस्वरूप चतुर्वेदी (<i>हिंदी साहित्य और संवेदना का विकास</i>) ने भाषा, संवेदना और युगबोध के अंतर्संबंधों का विश्लेषण किया।</li>
+            <li><b>विविध वैचारिक दृष्टिकोण:</b> मार्क्सवादी (रामविलास शर्मा), मनोवैज्ञानिक और स्त्री-दलित विमर्शों की दृष्टियों से साहित्य का पुनर्मूल्यांकन हुआ।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(c) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "10 अंक · 150 शब्द",
+        hi: "जयशंकर प्रसाद के काव्य में मानवीय भूमि (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>छायावाद के प्रवर्तक <b>जयशंकर प्रसाद</b> का काव्य केवल वायवीय कल्पना या रहस्यवाद तक सीमित नहीं है, बल्कि वह गहन <b>मानवीय संवेदना, करुणा और विश्व-मानवतावाद</b> की ठोस भूमि पर प्रतिष्ठित है।</p>
+          <div class="ans-sec">मानवीय भूमि के प्रमुख स्वर</div>
+          <ul>
+            <li><b>करुणा और दुखवाद से मुक्ति:</b> <i>'आँसू'</i> की व्यक्तिगत पीड़ा विश्व-वेदना में रूपांतरित होकर मानव मात्र के कल्याण की कामना बन जाती है।</li>
+            <li><b>कामायनी का समरसता दर्शन:</b> यांत्रिक बुद्धिवाद (इड़ा) के संकट से त्रस्त मानवता को हृदय (श्रद्धा) के साथ जोड़कर प्रसाद ने <b>आनंदवाद और समरसता</b> का संदेश दिया—
+            <div class="verse-quote">"शक्ति के विद्युत्कण, जो व्यस्त विकल बिखरे हैं, हो निरुपाय। समन्वय उसका करे समस्त विजयिनी मानवता हो जाय॥"</div></li>
+            <li><b>नारी गरिमा की प्रतिष्ठा:</b> श्रद्धा, इड़ा और देवसेना के माध्यम से नारी को त्याग, करुणा और आत्मसम्मान की मूर्ति के रूप में चित्रित किया।</li>
+            <li><b>विश्व-बंधुत्व:</b> राष्ट्रीय गौरव के साथ-साथ संपूर्ण वसुधा को एक परिवार मानने की उदार दृष्टि उनकी कविता में मुखर है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(d) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "10 अंक · 150 शब्द",
+        hi: "हजारीप्रसाद द्विवेदी की आलोचना-दृष्टि का सांस्कृतिक पक्ष (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>आचार्य हजारीप्रसाद द्विवेदी</b> ने हिंदी आलोचना को शुक्लजी की रूपवादी-नैतिक सीमाओं से आगे बढ़ाकर <b>ऐतिहासिक, समाजशास्त्रीय और सांस्कृतिक मानवतावाद</b> की व्यापक भूमि प्रदान की।</p>
+          <div class="ans-sec">आलोचना-दृष्टि का सांस्कृतिक पक्ष</div>
+          <ul>
+            <li><b>लोक-संस्कृति और लोकचिंता की प्रतिष्ठा:</b> द्विवेदीजी के अनुसार साहित्य की कसौटी <b>'मनुष्य'</b> है। उन्होंने शास्त्रीय अभिजात्यवाद के विरुद्ध लोकजीवन और लोकभाषा की रचनात्मक ऊर्जा को महत्व दिया।</li>
+            <li><b>कबीर का पुनर्मूल्यांकन:</b> <i>'कबीर'</i> (1942) नामक ग्रंथ में उन्होंने कबीर की विद्रोही चेतना, फक्कड़पन और <i>'वाणी के डिक्टेटर'</i> स्वरूप को भारतीय संत परंपरा के केंद्र में स्थापित किया।</li>
+            <li><b>सामासिक एवं जीवंत संस्कृति की अवधारणा:</b> <i>'अशोक के फूल'</i> और <i>'हिंदी साहित्य की भूमिका'</i> में उन्होंने स्पष्ट किया कि भारतीय संस्कृति अनेक जातियों, धर्मों और लोक-परंपराओं के आदान-प्रदान से निर्मित एक गतिशील प्रवाह है।</li>
+            <li><b>रचनात्मक एवं ललित शैली:</b> उनकी आलोचना में पांडित्य और सहृदयता का दुर्लभ संगम दिखाई देता है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(e) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "10 अंक · 150 शब्द",
+        hi: "आधुनिक हिन्दी रंगमंच की चुनौतियाँ (टिप्पणी लिखिए)",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>भारतेंदु हरिश्चंद्र, जयशंकर प्रसाद और मोहन राकेश से लेकर राष्ट्रीय नाट्य विद्यालय (NSD), हबीब तनवीर और इब्राहिम अल्काज़ी तक हिंदी रंगमंच ने समृद्ध यात्रा तय की है, किंतु समकालीन दौर में यह अनेक जटिल चुनौतियों से जूझ रहा है।</p>
+          <div class="ans-sec">प्रमुख चुनौतियाँ</div>
+          <ul>
+            <li><b>मौलिक हिंदी नाटकों का अभाव:</b> समकालीन रंगमंच पर मौलिक मंचीय नाटकों के स्थान पर कहानियों-उपन्यासों के नाट्य-रूपांतरण और अनूदित नाटकों की अधिकता देखी जा रही है।</li>
+            <li><b>व्यावसायिकता एवं आर्थिक संकट:</b> मराठी, गुजराती और बांग्ला रंगमंच की तुलना में हिंदी रंगमंच को टिकट खरीदने वाले नियमित दर्शकों और कॉर्पोरेट प्रायोजन की कमी का सामना करना पड़ता है।</li>
+            <li><b>सिनेमा, टीवी और OTT का दबाव:</b> डिजिटल मनोरंजन माध्यमों के विस्तार ने युवा दर्शकों और प्रतिभाशाली रंगकर्मियों को रंगमंच से दूर किया है।</li>
+            <li><b>अवसंरचना व सरकारी नीतियों की कमी:</b> छोटे शहरों और कस्बों में आधुनिक प्रेक्षागृहों (Auditoriums) और स्थायी रंगमंडलों का नितांत अभाव है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>नुक्कड़ नाटकों, लोकनाट्य शैलियों (नौटंकी, माच, विदेशिया) के पुनर्नवा प्रयोग और विद्यालय-विश्वविद्यालय स्तर पर रंग-शिक्षा को जोड़कर हिंदी रंगमंच को पुनः जन-आंदोलन बनाया जा सकता है।</p>
+        `
+      },
+      {
+        qNo: "Q. 6(a)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "20 अंक · 250 शब्द",
+        hi: "\"भारतेन्दु के नाटक सामाजिक और राजनीतिक परिवर्तन के औजार थे।\" इस कथन की तर्कसम्मत व्याख्या कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आधुनिक हिंदी नाटक और रंगमंच के जनक <b>भारतेंदु हरिश्चंद्र</b> ने नाटक को केवल मनोरंजन की वस्तु न मानकर नवजागरण, सामाजिक सुधार और राष्ट्रीय चेतना के प्रसार का सबसे सशक्त जनमाध्यम बनाया।</p>
+          <div class="ans-sec">राजनीतिक परिवर्तन एवं राष्ट्रवाद का औज़ार</div>
+          <ul>
+            <li><b>औपनिवेशिक आर्थिक शोषण का पर्दाफ़ाश:</b> <i>'भारत दुर्दशा'</i> (1880) में भारतेंदु ने अंग्रेज़ी राज की शोषक नीतियों, अकाल, महँगाई और देश की दुर्दशा का मार्मिक चित्रण करते हुए लिखा—<i>"अंग्रेज राज सुख साज सजे सब भारी। पै धन विदेश चलि जात यहै अति ख्वारी॥"</i></li>
+            <li><b>निरंकुश सत्ता पर व्यंग्य:</b> <i>'अंधेर नगरी'</i> (1881) में चौपट राजा के माध्यम से विवेकहीन ब्रिटिश प्रशासन और न्याय व्यवस्था पर तीखा प्रहार किया।</li>
+            <li><b>स्वदेशी और आत्मगौरव का आह्वान:</b> <i>'नीलदेवी'</i> और <i>'भारत जननी'</i> के माध्यम से देशवासियों में स्वाभिमान और एकजुटता का संचार किया।</li>
+          </ul>
+          <div class="ans-sec">सामाजिक परिवर्तन एवं सुधार का माध्यम</div>
+          <ul>
+            <li><b>सामाजिक कुरीतियों का विरोध:</b> <i>'वैदिकी हिंसा हिंसा न भवति'</i> में पाखंड और पशु-बलि पर प्रहार किया, तो <i>'प्रेमयोगिनी'</i> में तीर्थस्थलों के पाखंड को उजागर किया।</li>
+            <li><b>नारी शिक्षा व जाति-प्रथा सुधार:</b> बाल-विवाह विरोध, विधवा-विवाह समर्थन और अस्पृश्यता निवारण को अपने नाटकों व पत्रिकाओं में प्रमुख स्थान दिया।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>स्वयं रंगमंच पर अभिनय करते हुए भारतेंदु ने नाटकों को जनसामान्य की भाषा में ढालकर उन्हें 19वीं सदी के भारतीय पुनर्जागरण का जीवंत राजनीतिक-सामाजिक हथियार बना दिया।</p>
+        `
+      },
+      {
+        qNo: "Q. 6(b)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "15 अंक · 200 शब्द",
+        hi: "रीतिमुक्त काव्यधारा में अभिव्यक्त वैयक्तिकता की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>रीतिकाल की दरबारी परिपाटी और लक्षण-ग्रंथों के शास्त्रीय बंधनों से मुक्त होकर <b>घनानंद, आलम, बोधा, ठाकुर और द्विजदेव</b> ने स्वानुभूति और स्वच्छंद प्रेम की जिस धारा का प्रवर्तन किया, उसे <b>रीतिमुक्त काव्यधारा</b> कहा जाता है।</p>
+          <div class="ans-sec">रीतिमुक्त काव्य में वैयक्तिकता के आयाम</div>
+          <ul>
+            <li><b>सच्ची स्वानुभूति (आत्मपरक प्रेम):</b> रीतिबद्ध कवियों के काल्पनिक 'राधा-कृष्ण' के स्थान पर रीतिमुक्त कवियों ने अपने निजी जीवन की प्रेम-पीड़ा को अभिव्यक्त किया—जैसे घनानंद का <b>सुजान</b> के प्रति और बोधा का <b>सुभान</b> के प्रति एकनिष्ठ प्रेम।</li>
+            <li><b>विरह की तीव्रता और आत्म-बलिदान:</b> इनके काव्य में वासना के बजाय प्रेम की पीर और समर्पण प्रधान है—
+            <div class="verse-quote">"अति सूधो सनेह को मारग है, जहाँ नेकु सयानप बाँक नहीं।" — घनानंद</div></li>
+            <li><b>शास्त्रीय रूढ़ियों का विद्रोह:</b> ठाकुर ने पारंपरिक कवित्त बनाने वालों पर व्यंग्य करते हुए कहा—<i>"लोगन कवित्त कीबो खेल करि जानो है।"</i></li>
+            <li><b>लाक्षणिक व वक्र अभिव्यक्ति:</b> रामचंद्र शुक्ल ने घनानंद को <i>'प्रेम की पीर'</i> और <i>'लाक्षणिक मूर्तिमत्ता'</i> का अद्वितीय कवि माना है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>रीतिमुक्त कवियों की यह वैयक्तिकता और स्वच्छंदतावाद आगे चलकर आधुनिक छायावादी काव्य की पूर्वपीठिका सिद्ध हुई।</p>
+        `
+      },
+      {
+        qNo: "Q. 6(c)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"अज्ञेय के काव्य में व्यक्ति और समाज का द्वंद्व है।\" इस कथन को स्पष्ट कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>प्रयोगवाद और नई कविता के शलाका पुरुष <b>सच्चिदानंद हीरानंद वात्स्यायन 'अज्ञेय'</b> के काव्य में आधुनिक व्यक्ति की अस्मिता, निजता और उसके सामाजिक उत्तरदायित्व के बीच गहरा वैचारिक द्वंद्व एवं समाहार दिखाई देता है।</p>
+          <div class="ans-sec">व्यक्ति और समाज के द्वंद्व के प्रमुख पक्ष</div>
+          <ul>
+            <li><b>व्यक्ति-सत्य और निजता की खोज:</b> भीड़ और यांत्रिक सभ्यता में अपनी मौलिक पहचान खोते व्यक्ति की पीड़ा अज्ञेय के यहाँ मुखर है—<i>"यह दीप अकेला स्नेह भरा, है गर्व भरा मदमाता..."</i>।</li>
+            <li><b>व्यष्टि का समष्टि में विसर्जन:</b> अज्ञेय का व्यक्तिवाद अहंवादी अलगाव नहीं है; वे उस 'अकेले दीप' को अंततः समाज की पंक्ति को समर्पित कर देते हैं—<i>"पर इसको भी पंक्ति को दे दो"</i>।</li>
+            <li><b>अहं का विसर्जन (असाध्य वीणा):</b> प्रियंवद तभी वीणा बजा पाता है जब वह अपने अहं को विसर्जित कर प्रकृति और लोक-समुदाय के साथ एकाकार हो जाता है।</li>
+            <li><b>भाषा और संवेदना का नया शिल्प:</b> <i>'कलगी बाजरे की'</i> और <i>'नदी के द्वीप'</i> जैसी कविताओं में वे स्पष्ट करते हैं कि द्वीप (व्यक्ति) की पहचान नदी (समाज/परंपरा) के बिना संभव नहीं है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>इस प्रकार अज्ञेय के काव्य में व्यक्ति और समाज विरोधी ध्रुव न रहकर एक-दूसरे के पूरक और सृजनात्मक सहयात्री बन जाते हैं।</p>
+        `
+      },
+      {
+        qNo: "Q. 7(a)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "20 अंक · 250 शब्द",
+        hi: "हिन्दी की मनोविश्लेषणवादी आलोचना का विकास निरूपित कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>20वीं शताब्दी में पाश्चात्य मनोवैज्ञानिकों—<b>सिगमंड फ्रायड, अल्फ्रेड एडलर और कार्ल युंग</b>—के अचेतन मन, दमित कामनाओं, अहं और मनोग्रंथियों के सिद्धांतों से प्रेरित होकर हिंदी में <b>मनोविश्लेषणवादी आलोचना</b> का विकास हुआ।</p>
+          <div class="ans-sec">प्रमुख आलोचक एवं विकास यात्रा</div>
+          <ul>
+            <li><b>इलाचंद्र जोशी:</b> हिंदी में मनोविश्लेषणवादी आलोचना के प्रवर्तक माने जाते हैं। <i>'साहित्य सर्जना'</i> और <i>'विवेचना'</i> में उन्होंने फ्रायड के सिद्धांतों के आधार पर साहित्यकार के अचेतन मन की ग्रंथियों का विश्लेषण किया।</li>
+            <li><b>अज्ञेय:</b> <i>'त्रिशंकु'</i> और <i>'आत्मनेपद'</i> में उन्होंने रचनाकार के अंतर्मन, अहं के विसर्जन और आधुनिक व्यक्ति की मानसिक जटिलताओं को मनोवैज्ञानिक दृष्टि से परखा।</li>
+            <li><b>डॉ. देवराज उपाध्याय:</b> <i>'आधुनिक हिंदी कथा-साहित्य और मनोविज्ञान'</i> में उन्होंने प्रेमचंद, जैनेन्द्र और अज्ञेय के पात्रों का अत्यंत संतुलित मनोवैज्ञानिक अध्ययन प्रस्तुत किया।</li>
+            <li><b>डॉ. नगेंद्र:</b> यद्यपि वे मूलतः रसवादी आलोचक थे, किंतु <i>'सुमित्रानंदन पंत'</i> और <i>'कामायनी के अध्ययन की समस्याएँ'</i> में उन्होंने रचनाकार की कुंठाओं व व्यक्तित्व के विश्लेषण में मनोविज्ञान का सर्जनात्मक उपयोग किया।</li>
+          </ul>
+          <div class="ans-sec">आलोचनात्मक मूल्यांकन एवं निष्कर्ष</div>
+          <p>यद्यपि इस आलोचना पर साहित्य को केवल 'रोग-निदान' (Pathological) तक सीमित करने और सामाजिक यथार्थ की उपेक्षा करने के आरोप लगे, तथापि इसने हिंदी आलोचना को पात्रों के अंतर्मन और रचना-प्रक्रिया की सूक्ष्म गहराइयों तक पहुँचने की नई दृष्टि दी।</p>
+        `
+      },
+      {
+        qNo: "Q. 7(b)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "15 अंक · 200 शब्द",
+        hi: "भीष्म साहनी के उपन्यासों में साम्प्रदायिकता के यथार्थ का चित्रण कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>प्रगतिशील कथाकार <b>भीष्म साहनी</b> ने भारत-विभाजन की त्रासदी को स्वयं भोगा था। उनके उपन्यासों—विशेषतः कालजयी कृति <b>'तमस' (1973)</b> तथा <i>'झरोखे'</i> और <i>'बसंती'</i>—में साम्प्रदायिकता के राजनीतिक, आर्थिक और मनोवैज्ञानिक यथार्थ का अत्यंत निर्मम व मानवीय चित्रण हुआ है।</p>
+          <div class="ans-sec">साम्प्रदायिकता के यथार्थ के प्रमुख आयाम</div>
+          <ul>
+            <li><b>राजनीतिक व औपनिवेशिक षड्यंत्र:</b> <i>'तमस'</i> में मुराद अली द्वारा नत्थू चमार से सूअर मरवाकर मस्जिद की सीढ़ियों पर फिंकवाना सिद्ध करता है कि दंगे स्वतः नहीं भड़कते, बल्कि निहित स्वार्थों और अंग्रेज़ी 'फूट डालो और राज करो' नीति द्वारा भड़काए जाते हैं।</li>
+            <li><b>धर्मांधता और अमानवीकरण:</b> दंगों के उन्माद में पड़ोसी ही पड़ोसी का शत्रु बन जाता है—मास्टर देवव्रत जैसे लोग किशोरों (रणवीर) को घृणा का प्रशिक्षण देते हैं।</li>
+            <li><b>सामाजिक-आर्थिक मार:</b> साम्प्रदायिक हिंसा का सबसे बड़ा शिकार नत्थू, हयातुल्लाह और हरनाम सिंह जैसे गरीब श्रमजीवी वर्ग बनते हैं, जबकि दंगा कराने वाले नेता शांति समिति की जीपों में साथ घूमते हैं।</li>
+            <li><b>मानवीयता की जीवित लौ:</b> भीषण हिंसा के बीच भी करीम खान और एहसान अली जैसे पात्र मानवता और भाईचारे की रक्षा करते हैं।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>भीष्म साहनी बिना किसी पक्षपात के साम्प्रदायिकता को एक वर्गीय और राजनीतिक त्रासदी के रूप में बेनकाब करते हैं।</p>
+        `
+      },
+      {
+        qNo: "Q. 7(c)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"भक्तिकाल साहित्यिक उत्कृष्टता का काल है।\" स्पष्ट कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>हिंदी साहित्य के इतिहास में 1375 से 1700 वि. के मध्य का कालखंड <b>भक्तिकाल</b> अपनी दार्शनिक गहराई, लोकमंगल की भावना और कलात्मक उत्कर्ष के कारण निर्विवाद रूप से हिंदी साहित्य का <b>'स्वर्णयुग'</b> कहलाता है।</p>
+          <div class="ans-sec">साहित्यिक उत्कृष्टता के आधार</div>
+          <ul>
+            <li><b>भाव और विचार की उदात्तता:</b> कबीर की क्रांतिकारी सामाजिक चेतना, जायसी का लोकप्रेम, सूरदास का वात्सल्य-माधुर्य और तुलसीदास का लोकमंगलकारी समन्वय विश्व साहित्य की अमूल्य निधि हैं।</li>
+            <li><b>काव्य रूपों और विधाओं का चरम विकास:</b> इस काल में महाकाव्य (<i>रामचरितमानस, पद्मावत</i>), गीति-काव्य (<i>सूरसागर, विनयपत्रिका, मीरा की पदावली</i>) और मुक्तक काव्य (<i>कबीर ग्रंथावली, रहीम के दोहे</i>) सभी अपनी पराकाष्ठा पर पहुँचे।</li>
+            <li><b>लोकभाषाओं की प्रतिष्ठा:</b> संस्कृत के एकाधिकार को तोड़कर <b>अवधी, ब्रज, सधुक्कड़ी और राजस्थानी</b> में कालजयी साहित्य रचा गया।</li>
+            <li><b>संगीत और रस का अद्वितीय संगम:</b> अष्टछाप कवियों और मीरा के पदों ने शास्त्रीय रागों और लोकधुनों के साथ मिलकर काव्य को जन-जन के कंठ का हार बना दिया।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>अतः भाव-सौंदर्य, लोक-संवेदना और शिल्प-वैभव की दृष्टि से भक्तिकाल जैसा सर्वतोमुखी उत्कर्ष हिंदी साहित्य के किसी अन्य युग में दुर्लभ है।</p>
+        `
+      },
+      {
+        qNo: "Q. 8(a)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "20 अंक · 250 शब्द",
+        hi: "\"पुनर्जागरण भारत में नई मानवता के जन्म का आंदोलन है।\" इस कथन की व्याख्या कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>19वीं शताब्दी का <b>भारतीय पुनर्जागरण (Indian Renaissance)</b> केवल प्राचीन अतीत का पुनरुत्थान नहीं था, बल्कि औपनिवेशिक आधुनिकता और भारतीय सांस्कृतिक चेतना के मंथन से उत्पन्न एक <b>नई मानवता के जन्म का आंदोलन</b> था, जिसने मनुष्य को धर्म और रूढ़ियों के बंधन से मुक्त कर विवेक के केंद्र में स्थापित किया।</p>
+          <div class="ans-sec">नई मानवता के जन्म के प्रमुख आयाम</div>
+          <ul>
+            <li><b>बुद्धिवाद और वैज्ञानिक दृष्टिकोण:</b> राजा राममोहन राय ने सती प्रथा व मूर्तिपूजा की रूढ़ियों पर तर्क और मानवता की कसौटी से प्रहार किया।</li>
+            <li><b>सामाजिक समता और दलितोद्धार:</b> ज्योतिबा फुले, सावित्रीबाई फुले, स्वामी दयानंद सरस्वती और डॉ. अंबेडकर ने जन्म-आधारित जातिगत ऊँच-नीच को नकारकर प्रत्येक मनुष्य की समान गरिमा का उद्घोष किया।</li>
+            <li><b>नारी मुक्ति एवं सम्मान:</b> विधवा पुनर्विवाह (ईश्वरचंद्र विद्यासागर), स्त्री शिक्षा और बाल-विवाह निषेध के आंदोलनों ने आधी आबादी को मानवीय अधिकार दिलाए।</li>
+            <li><b>विश्व-मानवतावाद एवं आध्यात्मिक नवचेतना:</b> स्वामी विवेकानंद ने <i>'दरिद्रनारायण'</i> की सेवा को ही ईश्वर की सच्ची पूजा बताया, तो रवींद्रनाथ टैगोर और महात्मा गाँधी ने संकीर्ण राष्ट्रवाद से ऊपर उठकर सार्वभौम मानवतावाद का संदेश दिया।</li>
+            <li><b>साहित्यिक अभिव्यक्ति:</b> भारतेंदु युग से लेकर महावीर प्रसाद द्विवेदी और प्रेमचंद तक हिंदी साहित्य का नायक राजा-महाराजा के स्थान पर सामान्य किसान, मज़दूर और शोषित मानव बन गया।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>इस प्रकार भारतीय पुनर्जागरण ने मध्यकालीन जड़ता को तोड़कर स्वतंत्रता, समानता, करुणा और विवेक पर आधारित एक आधुनिक मानवीय समाज की आधारशिला रखी।</p>
+        `
+      },
+      {
+        qNo: "Q. 8(b)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"निराला का काव्य छंद के बंधन से मुक्ति का प्रयास है।\" सोदाहरण स्पष्ट कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>क्रांतिकारी कवि <b>सूर्यकांत त्रिपाठी 'निराला'</b> ने पारंपरिक मात्रिक व वर्णिक छंदों की जकड़न को तोड़कर हिंदी कविता को <b>मुक्त छंद (Free Verse)</b> का वरदान दिया। <i>'परिमल'</i> की भूमिका में उन्होंने घोषणा की—<i>"मनुष्यों की मुक्ति की तरह कविता की भी मुक्ति होती है।"</i></p>
+          <div class="ans-sec">छंद-मुक्ति के क्रांतिकारी प्रयोग</div>
+          <ul>
+            <li><b>जूही की कली (1916):</b> हिंदी की प्रथम मुक्त छंद कविता मानी जाती है, जिसमें भावों के आवेग के अनुरूप पंक्तियों का आकार छोटा-बड़ा होता है।</li>
+            <li><b>कवित्त छंद का जातीय आधार:</b> निराला का मुक्त छंद अराजक गद्य नहीं है, बल्कि उसके भीतर हिंदी के जातीय छंद <b>'कवित्त'</b> की लय और नाद-सौंदर्य अंतर्निहित है।</li>
+            <li><b>विविध शिल्पगत प्रयोग:</b> जहाँ <i>'राम की शक्तिपूजा'</i> में ओजपूर्ण संस्कृतनिष्ठ छंद-विधान है, वहीं <i>'सरोज स्मृति'</i> में करुण शोकगीत और <i>'वह तोड़ती पत्थर'</i> तथा <i>'कुकुरमुत्ता'</i> में बोलचाल की सहज लय व व्यंग्य की धार है—
+            <div class="verse-quote">"वह तोड़ती पत्थर; देखा उसे मैंने इलाहाबाद के पथ पर—"</div></li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>निराला की छंद-मुक्ति वस्तुतः जीवन और समाज की समस्त रूढ़ियों से मुक्ति की आकांक्षा का ही काव्यगत विस्तार है, जिसने आगे चलकर नई कविता के मार्ग को प्रशस्त किया।</p>
+        `
+      },
+      {
+        qNo: "Q. 8(c)",
+        secCode: "B",
+        secName: "खंड-ख : हिंदी साहित्य का इतिहास",
+        marks: "15 अंक · 200 शब्द",
+        hi: "हिन्दी ललित निबंध में डॉ० विद्यानिवास मिश्र का योगदान रेखांकित कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आचार्य हजारीप्रसाद द्विवेदी और कुबेरनाथ राय के साथ <b>डॉ. विद्यानिवास मिश्र</b> हिंदी ललित निबंध परंपरा के त्रिरत्नों में प्रमुख हैं। <i>'चितवन की छाँह', 'तुम चंदन हम पानी', 'मेरे राम का मुकुट भीग रहा है'</i> और <i>'कदम की फूली डाल'</i> उनके कालजयी निबंध संग्रह हैं।</p>
+          <div class="ans-sec">ललित निबंध में प्रमुख योगदान</div>
+          <ul>
+            <li><b>लोक-संस्कृति और शास्त्रीयता का समन्वय:</b> संस्कृत के प्रकांड विद्वान होते हुए भी उन्होंने भोजपुरी व अवधी लोकगीतों, व्रत-त्योहारों और ग्रामीण रीति-रिवाजों को अपनी रचनाओं में जीवंत किया।</li>
+            <li><b>भारतीय संस्कृति की रागात्मक व्याख्या:</b> <i>'मेरे राम का मुकुट भीग रहा है'</i> में उन्होंने आधुनिक पीढ़ी के प्रति पारंपरिक मातृ-हृदय की चिंता को अत्यंत मार्मिक और प्रतीकात्मक ढंग से प्रस्तुत किया।</li>
+            <li><b>काव्यात्मक एवं संवादात्मक गद्य-शैली:</b> उनके निबंधों में पाठक से आत्मीय संवाद, प्रकृति-प्रेम, व्यंग्य-विनोद और काव्यात्मक बिंबों का अद्भुत प्रवाह मिलता है।</li>
+            <li><b>सामाजिक सरोकार:</b> ललित शिल्प के भीतर उन्होंने आधुनिकता के नाम पर हो रहे सांस्कृतिक विघटन और पर्यावरण विनाश पर गहरी चिंता व्यक्त की।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>डॉ. विद्यानिवास मिश्र ने ललित निबंध को वैचारिक गंभीरता और लोक-संवेदना की ऐसी ऊँचाई दी जो हिंदी गद्य की अमूल्य धरोहर है।</p>
+        `
+      }
+    ],
+    paper2: [
+      // ================= PAPER 2 : SECTION A =================
+      {
+        qNo: "Q. 1(a) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `सब रग तंत रबाब तन, विरह बजावै नित्त ।
+और न कोई सुणि सकै, कै साईं कै चित्त ॥
+बिरहा बुरहा जनि कहौ, बिरहा है सुलितान ।
+जिहि घट बिरह न संचरै, सो घट सदा मसान ॥`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत साखियाँ भक्तिकाल की निर्गुण ज्ञानाश्रयी धारा के प्रवर्तक संत <b>कबीरदास</b> द्वारा रचित <i>'कबीर ग्रंथावली'</i> (संपादक: श्यामसुंदर दास) के <b>'बिरह को अंग'</b> से उद्धृत हैं।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>यहाँ कबीर ने जीवात्मा की परमात्मा से मिलन की तीव्र व्याकुलता (विरह) को आध्यात्मिक साधना की सर्वोच्च शक्ति के रूप में प्रतिपादित किया है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>कबीर कहते हैं कि यह संपूर्ण शरीर एक <b>रबाब</b> (वाद्ययंत्र) के समान है, शरीर की समस्त नसें (रगें) उसके तार हैं और विरह रूपी वादक निरंतर इसे बजा रहा है। इस अनहद नाद की आंतरिक पीड़ा को बाहरी संसार नहीं सुन सकता—इसे केवल प्रियतम परमात्मा (साईं) या साधक का अपना चित्त ही अनुभव कर सकता है। आगे कबीर कहते हैं कि विरह को बुरा मत कहो, विरह तो समस्त भावों का <b>सुल्तान (राजा)</b> है। जिस हृदय में ईश्वर के प्रति प्रेम और विरह का संचार नहीं होता, वह शरीर जीवित होते हुए भी सदा <b>श्मशान</b> के समान निर्जीव और निष्प्राण है।</p>
+          <div class="ans-sec">काव्य-सौंदर्य</div>
+          <ul>
+            <li><b>अलंकार:</b> 'सब रग तंत रबाब तन' में सांगरूपक, 'बिरहा बुरहा' में यमक-छेकानुप्रास तथा रूपकातिशयोक्ति का सुंदर प्रयोग है।</li>
+            <li><b>भाषा व रस:</b> सधुक्कड़ी भाषा में प्रतीकात्मकता और शांत/वियोग भक्ति रस की तीव्र अनुभूति है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(b) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `दादुर मोर कोकिला पीऊ
+गिरै बीजु, घट रहे न जीऊ।
+पुष्य नखत सिर ऊपर आवा
+हौं बिनु नाह, मंदिर को छावा ॥`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत पंक्तियाँ सूफ़ी काव्यधारा के प्रतिनिधि कवि <b>मलिक मुहम्मद जायसी</b> के महाकाव्य <i>'पद्मावत'</i> के <b>'नागमती वियोग खंड'</b> (आषाढ़ मास वर्णन) से उद्धृत हैं।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>राजा रत्नसेन के सिंहलद्वीप चले जाने पर विरहिणी रानी नागमती वर्षा ऋतु के आगमन पर अपने एकाकीपन और गृहस्थ जीवन की असहायता का अत्यंत मार्मिक चित्रण कर रही है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>नागमती कहती है कि आषाढ़ मास में चारों ओर मेंढक, मोर, कोयल और पपीहा बोल रहे हैं। आकाश में चमकती और गिरती हुई बिजली को देखकर मेरे शरीर में प्राण ठहर नहीं पा रहे हैं। वर्षा का प्रमुख <b>पुष्य नक्षत्र</b> सिर पर आ गया है—अर्थात् मूसलाधार वर्षा शुरू होने वाली है, किंतु मैं अपने स्वामी (नाह) के बिना अकेली हूँ; भला मेरे इस सूने घर (मंदिर) की छत कौन छाएगा (मरम्मत करेगा)?</p>
+          <div class="ans-sec">काव्य-सौंदर्य</div>
+          <ul>
+            <li><b>लोक-संवेदना:</b> राजरानी होकर भी नागमती एक सामान्य भारतीय कृषक नारी की भाँति छप्पर छवाने की चिंता करती है—यही जायसी की लोकोन्मुखता है।</li>
+            <li><b>भाषा व रस:</b> ठेठ अवधी भाषा, दोहा-चौपाई शैली, उद्दीपन विभाव (दादुर, मोर, बीजु) और विप्रलंभ शृंगार की मार्मिक अभिव्यक्ति है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(c) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `अंधकार के अट्टहास-सी मुखरित सतत चिरंतन सत्य।
+छिपी सृष्टि के कण कण में तू, यह सुंदर रहस्य है नित्य ।
+जीवन तेरा क्षुद्र अंश है, व्यक्त नील घन माला में।
+सौदामिनी-संधि-सा सुंदर, क्षण भर रहा उजाला में।`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत काव्यांश छायावाद के प्रवर्तक <b>जयशंकर प्रसाद</b> द्वारा रचित महाकाव्य <i>'कामायनी'</i> के <b>'श्रद्धा सर्ग'</b> से उद्धृत है।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>जलप्रलय के पश्चात् निराश और हताश बैठे मनु को जीवन के प्रति प्रेरित करते हुए श्रद्धा सृष्टि की विराट सत्ता (नियति/विराट चेतना) और मानव जीवन के क्षणभंगुर किंतु सुंदर अस्तित्व का बोध कराती है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>श्रद्धा कहती है कि इस अनंत ब्रह्मांड के महाशून्य (अंधकार) के अट्टहास के समान वह चिरंतन सत्य निरंतर मुखरित हो रहा है। हे विराट जीवन-शक्ति! तू इस सृष्टि के कण-कण में व्याप्त है, और तेरा यह अस्तित्व नित्य एवं सुंदर रहस्य से परिपूर्ण है। हमारा यह व्यक्तिगत जीवन उस अनंत शक्ति का एक अत्यंत छोटा (क्षुद्र) अंश मात्र है, जो नीले मेघों की माला के बीच चमकने वाली बिजली (सौदामिनी) की संधि के समान क्षण भर के लिए प्रकाशित होकर भी अपने सौंदर्य से जगमगा उठता है।</p>
+          <div class="ans-sec">काव्य-सौंदर्य</div>
+          <ul>
+            <li><b>दार्शनिकता:</b> शैवागम के प्रत्यभिज्ञा दर्शन और क्षणवाद का सुंदर समन्वय है।</li>
+            <li><b>शिल्प:</b> तत्सम प्रधान लाक्षणिक खड़ी बोली, उपमा ('अंधकार के अट्टहास-सी', 'सौदामिनी-संधि-सा') और उदात्त बिंब-विधान है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(d) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `काँपते हुए किसलय, झरते पराग समुदय,
+गाते खग नव-जीवन-परिचय, तरु-मलय-वलय,
+ज्योति प्रपात स्वर्गीय, ज्ञात छवि प्रथम स्वीय,
+जानकी-नयन-कमनीय प्रथम कंपन तुरीय ।`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत ओजस्वी एवं कोमल पंक्तियाँ महाकवि <b>सूर्यकांत त्रिपाठी 'निराला'</b> की कालजयी लंबी कविता <i>'राम की शक्तिपूजा'</i> से उद्धृत हैं।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>रावण की अजेयता से निराश होकर बैठे राम को अपने अतीत के उन सुखद क्षणों का स्मरण हो आता है, जब जनक की पुष्पवाटिका में उन्होंने पहली बार सीता के नेत्रों में अपने प्रति प्रथम अनुराग की छवि देखी थी।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>राम स्मरण करते हैं कि उस वसंतमय प्रभात में कोमल नए पत्ते (किसलय) हवा से काँप रहे थे, पुष्पों से पराग-कण झर रहे थे और पक्षी नवजीवन का मधुर गान कर रहे थे। चारों ओर वृक्षों से सुगंधित मलयाचल की वायु प्रवाहित हो रही थी। ऐसे स्वर्गीय प्रकाश-प्रपात के बीच जानकी के सुंदर कमनीय नेत्रों में पहली बार अपने प्रति प्रेम का प्रथम सात्विक कंपन देखकर राम को अपनी आत्मिक शक्ति और दिव्य छवि का प्रथम बोध (तुरीय अवस्था जैसा अलौकिक आनंद) हुआ था।</p>
+          <div class="ans-sec">काव्य-सौंदर्य</div>
+          <ul>
+            <li><b>भाव-संक्रमण:</b> वीर और करुण रस के मध्य शृंगार की यह सात्विक स्मृति राम को पुनः युद्ध हेतु ऊर्जित करती है।</li>
+            <li><b>शिल्प:</b> समासबहुला संस्कृतनिष्ठ पदावली, नाद-सौंदर्य और 'ज्योति प्रपात स्वर्गीय' जैसे दिव्य चाक्षुष बिंब दर्शनीय हैं।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 1(e) [अनिवार्य]",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `पिस गया वह भीतरी
+औ' बाहरी दो कठिन पाटों बीच,
+ऐसी ट्रैजिडी है नीच !!`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत पंक्तियाँ नई कविता और प्रगतिशील चेतना के सशक्त कवि <b>गजानन माधव मुक्तिबोध</b> की प्रसिद्ध फैंटेसी कविता <i>'ब्रह्मराक्षस'</i> (संग्रह: <i>चाँद का मुँह टेढ़ा है</i>) से उद्धृत हैं।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>यहाँ कवि एक सूनी बावड़ी में कैद 'ब्रह्मराक्षस' के प्रतीक के माध्यम से आधुनिक मध्यवर्गीय बुद्धिजीवी की आंतरिक घुटन और त्रासद अंत का मार्मिक विश्लेषण कर रहा है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>मुक्तिबोध कहते हैं कि वह प्रबुद्ध बुद्धिजीवी (ब्रह्मराक्षस) दो कठोर चक्की के पाटों के बीच पिसकर नष्ट हो गया। पहला पाट उसके <b>भीतरी आदर्शवाद, आत्मालोचन और अति-बौद्धिक परिष्कार</b> का था, तो दूसरा पाट <b>बाहरी पूँजीवादी व अवसरवादी समाज व्यवस्था</b> का था, जो उसके उच्च ज्ञान व संवेदना को स्वीकार करने को तैयार नहीं थी। आत्मसंघर्ष और सामाजिक विसंगति के इन दो कठिन पाटों के बीच पिसकर समाप्त हो जाना अत्यंत दुखद और नीच त्रासदी (Tragedy) है।</p>
+          <div class="ans-sec">काव्य-सौंदर्य</div>
+          <ul>
+            <li><b>प्रतीकात्मकता:</b> 'भीतरी और बाहरी दो कठिन पाट' आधुनिक संवेदनशील बुद्धिजीवी के द्वंद्व का अत्यंत सटीक रूपक हैं।</li>
+            <li><b>शिल्प:</b> फैंटेसी शिल्प, नाटकीय तनाव और 'ऐसी ट्रैजिडी है नीच !!' में विस्मयादिबोधक चिह्नों द्वारा तीव्र आक्रोश की व्यंजना हुई है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 2(a)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "20 अंक · 250 शब्द",
+        hi: "बिहारी की काव्य-भाषा और सौंदर्य-दृष्टि की व्याख्या कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>रीतिसिद्ध काव्यधारा के सर्वश्रेष्ठ कवि <b>बिहारीलाल</b> ने अपनी एकमात्र कृति <i>'बिहारी सतसई'</i> के लगभग 700 दोहों के माध्यम से हिंदी साहित्य में <b>'गागर में सागर'</b> भरने की अद्भुत कला का प्रदर्शन किया।</p>
+          <div class="ans-sec">बिहारी की काव्य-भाषा का वैशिष्ट्य</div>
+          <ul>
+            <li><b>समास-शक्ति और कल्पना की समाहार-शक्ति:</b> आचार्य रामचंद्र शुक्ल के अनुसार बिहारी की भाषा में शब्दों की मितव्ययिता और अर्थ-विस्तार अद्वितीय है—एक ही दोहे में पूरा नाटकीय दृश्य साकार हो उठता है (जैसे—<i>"कहत, नटत, रीझत, खिझत, मिलत, खिलत, लजियात..."</i>)।</li>
+            <li><b>साहित्यिक ब्रजभाषा का परिष्कार:</b> उनकी ब्रजभाषा व्याकरणिक रूप से अत्यंत सुगठित, कोमल और नाद-सौंदर्य से परिपूर्ण है, जिसमें बुंदेली, अवधी और फ़ारसी के प्रचलित शब्दों का भी सधा प्रयोग है।</li>
+            <li><b>अलंकार एवं ध्वनि-व्यंजना:</b> अनुप्रास, यमक, श्लेष, असंगति और अन्योक्ति (<i>"नहिं पराग नहिं मधुर मधु..."</i>) के माध्यम से वे चमत्कार और मार्मिकता दोनों उत्पन्न करते हैं।</li>
+          </ul>
+          <div class="ans-sec">बिहारी की सौंदर्य-दृष्टि</div>
+          <ul>
+            <li><b>गत्यात्मक एवं सूक्ष्म अंग-सौंदर्य:</b> बिहारी का सौंदर्य स्थिर चित्र न होकर गतिशील है—नायिका के अंगों की दीप्ति और हाव-भाव उनके दोहों में जीवंत हो उठते हैं।</li>
+            <li><b>संयोग शृंगार एवं लोक-पर्यवेक्षण:</b> यद्यपि उन पर 'उहात्मक' अतिशयोक्तियों (जैसे विरह-ताप से गुलाबजल सूख जाना) का आरोप लगता है, किंतु उनके संयोग वर्णन, प्रकृति-चित्रण (षड्ऋतु) और नीति-भक्ति के दोहे अत्यंत प्रभावशाली हैं।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>बिहारी की काव्य-भाषा और सौंदर्य-दृष्टि कलात्मक परिष्कार की ऐसी पराकाष्ठा है जहाँ शब्द और अर्थ एक-दूसरे से होड़ लेते प्रतीत होते हैं।</p>
+        `
+      },
+      {
+        qNo: "Q. 2(b)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "कामायनी के श्रद्धा सर्ग में व्यक्त मानवतावादी दृष्टि की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>जयशंकर प्रसाद कृत <i>'कामायनी'</i> के <b>'श्रद्धा सर्ग'</b> में श्रद्धा केवल एक नारी पात्र नहीं, बल्कि हृदय की कोमल वृत्तियों, करुणा, सह-अस्तित्व और <b>विश्व-मानवतावाद</b> की जीवंत प्रतीक है।</p>
+          <div class="ans-sec">श्रद्धा सर्ग में मानवतावादी दृष्टि के प्रमुख सूत्र</div>
+          <ul>
+            <li><b>निराशा से कर्म और आशा की ओर:</b> देव-सभ्यता के विनाश से पलायनवादी बने मनु को श्रद्धा जीवन को स्वीकार करने और मानवता के नवनिर्माण हेतु प्रेरित करती है—<i>"तप नहीं केवल जीवन सत्य, करुण यह क्षणिक दीन अवसाद।"</i></li>
+            <li><b>समष्टिगत कल्याण (परोपकार):</b> वह मनु के स्वार्थी एकाकीपन को तोड़कर संपूर्ण मानवता के हित में समर्पित होने का संदेश देती है—
+            <div class="verse-quote">"अपने में सब कुछ भर कैसे व्यक्ति विकास करेगा? यह एकांत स्वार्थ भीषण है अपना नाश करेगा!"</div></li>
+            <li><b>समन्वय और समरसता:</b> सृष्टि के बिखरे हुए शक्ति-कणों को जोड़कर संपूर्ण मानवता को विजयी बनाने का आह्वान करती है।</li>
+            <li><b>नारी की गरिमामयी भूमिका:</b> नारी को दया, माया, ममता और विश्वास की प्रतिमूर्ति मानकर समाज के निर्माण में उसकी केंद्रीय भूमिका स्थापित की गई है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>श्रद्धा सर्ग की यह मानवतावादी दृष्टि आधुनिक यांत्रिक और व्यक्तिवादी युग के संकटों का कालजयी आध्यात्मिक-सामाजिक समाधान प्रस्तुत करती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 2(c)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "एक लंबी कविता के रूप में 'असाध्य वीणा' के काव्य-शिल्प का विश्लेषण कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>'असाध्य वीणा'</b> (संग्रह: <i>आँगन के पार द्वार</i>, 1961) अज्ञेय की एक क्लासिक <b>लंबी कविता</b> है, जो जापानी लोककथा पर आधारित होते हुए भी भारतीय अद्वैत और कला-दर्शन के माध्यम से <b>अहं के विसर्जन</b> की प्रक्रिया को नाटकीय शिल्प में प्रस्तुत करती है।</p>
+          <div class="ans-sec">काव्य-शिल्प की प्रमुख विशेषताएँ</div>
+          <ul>
+            <li><b>कथात्मक एवं नाटकीय संरचना:</b> राजदरबार, राजा, रानी, सभासद, वज्रकीर्ति और साधक <b>प्रियंवद</b> के माध्यम से कविता में महाकाव्यात्मक विस्तार और नाटकीय कौतूहल बना रहता है।</li>
+            <li><b>बिंब-विधान और ध्वनि-संगीत:</b> किरीटी तरु के विराट वन-जीवन तथा वीणा बजने पर झरनों, पंछियों, हथौड़े की चोट और लहरों के बिंब अद्भुत ऐंद्रिय संवेदना रचते हैं।</li>
+            <li><b>प्रतीकात्मकता:</b> 'किरीटी तरु' विराट प्रकृति/सृष्टि का, 'असाध्य वीणा' कला/सृजन का और 'प्रियंवद' सच्चे साधक कलाकार का प्रतीक है।</li>
+            <li><b>मुक्त छंद एवं लयबद्धता:</b> बिना पारंपरिक तुकबंदी के भी आंतरिक लय, विराम-चिह्नों और संवादात्मक भाषा से कविता में अद्भुत प्रवाह बना रहता है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>'असाध्य वीणा' का शिल्प कथ्य के साथ एकाकार होकर यह सिद्ध करता है कि सच्चा सृजन तभी संभव है जब कलाकार स्वयं को शून्य कर समष्टि में विलीन कर दे।</p>
+        `
+      },
+      {
+        qNo: "Q. 3(a)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "20 अंक · 250 शब्द",
+        hi: "कबीर की भक्ति और उनकी सामाजिक दृष्टि के बीच के अंतर्संबंध की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>कबीरदास</b> के यहाँ भक्ति और समाज-सुधार दो अलग-अलग खानों में बँटी हुई प्रवृत्तियाँ नहीं हैं, बल्कि एक ही सिक्के के दो पहलू हैं। उनकी निर्गुण भक्ति का मूल आधार <b>मानव-समानता, प्रेम और सत्य</b> है, जो स्वतः ही समाज की रूढ़ियों पर प्रहार करता है।</p>
+          <div class="ans-sec">भक्ति और सामाजिक दृष्टि का अविभाज्य अंतर्संबंध</div>
+          <ul>
+            <li><b>एकेश्वरवाद से जाति-पाँति का खंडन:</b> जब कबीर कहते हैं कि सबके भीतर एक ही ब्रह्म (राम/रहीम) का वास है—<i>"एकै पवन एक ही पानी, एक जोति संसारा"</i>—तो जन्म-आधारित वर्ण-व्यवस्था और अस्पृश्यता स्वतः निराधार हो जाती है (<i>"जाति न पूछो साधु की..."</i>)।</li>
+            <li><b>बाह्याडंबर और पुरोहितवाद का विरोध:</b> कबीर की भक्ति 'सहज साधना' है, इसलिए वे मूर्तिपूजा, रोज़ा-नमाज़ के कर्मकांड और मुल्ला-पंडितों के शोषण पर समान रूप से तीखा प्रहार करते हैं (<i>"पाहन पूजे हरि मिलें..."</i>, <i>"काँकर पाथर जोरि के..."</i>)।</li>
+            <li><b>हिंदू-मुस्लिम एकता का सेतु:</b> कबीर के राम दशरथ-पुत्र न होकर घट-घट व्यापी निर्गुण ब्रह्म हैं, जो दोनों संप्रदायों को जोड़ते हैं।</li>
+            <li><b>सदाचार और श्रम की प्रतिष्ठा:</b> वे पलायनवादी संन्यास के बजाय गृहस्थ जीवन में ईमानदारी, करुणा और सत्य के आचरण को ही सच्ची भक्ति मानते हैं।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>आचार्य हजारीप्रसाद द्विवेदी के शब्दों में कबीर मूलतः भक्त थे, किंतु उनकी निर्भीक भक्ति ने ही उन्हें मध्यकाल का सबसे बड़ा सामाजिक क्रांतिकारी बना दिया।</p>
+        `
+      },
+      {
+        qNo: "Q. 3(b)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"'राम की शक्तिपूजा' एक युद्ध-विरोधी कविता है।\" इस कथन की समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>निराला कृत <i>'राम की शक्तिपूजा'</i> (1936) यद्यपि रामायण के युद्ध-प्रसंग पर आधारित है, किंतु इसका मूल स्वर साम्राज्यवादी हिंसा का महिमामंडन न होकर <b>युद्ध की विभीषिका, मानवीय पीड़ा और अन्याय के विरुद्ध नैतिक-आत्मिक शक्ति के अर्जन</b> का है।</p>
+          <div class="ans-sec">युद्ध-विरोधी चेतना के पक्ष</div>
+          <ul>
+            <li><b>युद्ध की भयावहता व विषाद का चित्रण:</b> कविता के आरंभ में ही युद्ध के बाद का अंधकार, रक्तपात और राम का गहरा आंतरिक अवसाद युद्ध के प्रति किसी उल्लास के बजाय करुणा और चिंता उत्पन्न करता है।</li>
+            <li><b>शस्त्र-बल की सीमा और आत्म-शक्ति की खोज:</b> राम अनुभव करते हैं कि केवल बाहुबल या अस्त्रों से अन्याय (रावण, जिसके पक्ष में स्वयं महाशक्ति खड़ी है) को नहीं जीता जा सकता—इसके लिए <b>मौलिक साधना, त्याग और नैतिक शुचिता</b> आवश्यक है।</li>
+            <li><b>राष्ट्रीय स्वाधीनता संग्राम का रूपक:</b> 1936 के औपनिवेशिक संदर्भ में रावण साम्राज्यवादी शक्ति का प्रतीक है, और राम की शक्ति-साधना भारतीय जनता के आत्मबल व अहिंसक नैतिक संघर्ष का प्रतीक है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>अतः यह कविता हिंसा या युद्ध का समर्थन नहीं करती, बल्कि यह प्रतिपादित करती है कि अंतिम विजय पाशविक शक्ति की नहीं, अपितु सत्य, न्याय और आत्मिक संकल्प की होती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 3(c)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "'ब्रह्मराक्षस' कविता में व्यक्त जीवन दर्शन की समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>मुक्तिबोध की <b>'ब्रह्मराक्षस'</b> कविता आधुनिक संवेदनशील बुद्धिजीवी की ज्ञान-पिपासा, आत्म-संघर्ष, सामाजिक अलगाव और ज्ञान के सामाजिक हस्तांतरण की अनिवार्यता के गहन <b>जीवन-दर्शन</b> को अभिव्यक्त करती है।</p>
+          <div class="ans-sec">कविता में निहित जीवन-दर्शन</div>
+          <ul>
+            <li><b>निरंतर आत्मालोचन व परिष्कार:</b> सूनी बावड़ी में बैठा ब्रह्मराक्षस अपने शरीर और मन के मैल को लगातार रगड़-रगड़कर धोता है—जो सत्य और पूर्णता की खोज में लगे बुद्धिजीवी के कठोर आत्म-संघर्ष का प्रतीक है।</li>
+            <li><b>व्यक्तिगत ज्ञान की सीमा व अलगाव की त्रासदी:</b> वह मार्क्स, गांधी, रसेल और हाइडेगर तक का ज्ञान समेटे हुए है, किंतु समाज से संवाद न कर पाने के कारण वह एक 'ब्रह्मराक्षस' बनकर रह जाता है।</li>
+            <li><b>ज्ञान की सार्थकता लोक-कल्याण में:</b> कविता के अंत में कवि उसका <b>'सजल उर शिष्य'</b> बनने की कामना करता है, जो यह जीवन-दर्शन देता है कि ज्ञान तभी सार्थक है जब वह एकांत अंधकार से निकलकर जनसामान्य की मुक्ति का माध्यम बने।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>'ब्रह्मराक्षस' बुद्धिजीवियों को आत्ममुग्ध अलगाव से निकलकर समाज के साथ जुड़ने का क्रांतिकारी संदेश देती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 4(a)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "20 अंक · 250 शब्द",
+        hi: "'पद्मावत' के आधार पर जायसी की स्त्री-दृष्टि का विश्लेषण कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>मलिक मुहम्मद जायसी के महाकाव्य <i>'पद्मावत'</i> में स्त्री केवल सामंती उपभोग या नायिका-भेद का उपकरण नहीं है, बल्कि वह <b>आध्यात्मिक साधना की प्रेरक शक्ति, लोकजीवन की संवाहिका और आत्मसम्मान की मूर्ति</b> के रूप में चित्रित हुई है।</p>
+          <div class="ans-sec">जायसी की स्त्री-दृष्टि के विविध आयाम</div>
+          <ul>
+            <li><b>पद्मावती — दिव्य सौंदर्य और सतीत्व का तेज:</b> सूफ़ी दर्शन के अनुसार पद्मावती 'परम सत्ता (परमात्मा)' की प्रतीक है, जिसे पाने के लिए राजा रत्नसेन को भोग त्यागकर योगी बनना पड़ता है। अलाउद्दीन के सामने वह किसी भी कीमत पर आत्मसमर्पण न कर भारतीय नारी के स्वाभिमान की रक्षा करती है।</li>
+            <li><b>नागमती — भारतीय गृहस्थ नारी की मर्मस्पर्शी पीड़ा:</b> <i>'नागमती वियोग खंड'</i> में जायसी ने रानी नागमती के राजसी अहं को गलाकर उसे एक सामान्य विरहिणी भारतीय पत्नी के रूप में प्रस्तुत किया है, जिसकी पीड़ा से संपूर्ण प्रकृति (पशु-पक्षी व वृक्ष) भी द्रवित हो उठती है।</li>
+            <li><b>हीरामन तोता व सखियों की भूमिका:</b> स्त्री-संसार की कोमल भावनाओं और लोक-व्यवहार का सूक्ष्म मनोवैज्ञानिक अंकन हुआ है।</li>
+            <li><b>मध्यकालीन सीमाएँ:</b> यद्यपि जौहर प्रथा का महिमामंडन और बहुविवाह (नागमती-पद्मावती सौतिया डाह) मध्यकालीन सामंती समाज की सीमाओं को भी दर्शाते हैं।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>समग्रतः मध्यकालीन परिवेश में रहते हुए भी जायसी ने स्त्री के विरह, त्याग और अस्मिता को जो मानवीय गरिमा प्रदान की, वह हिंदी साहित्य में अद्वितीय है।</p>
+        `
+      },
+      {
+        qNo: "Q. 4(b)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "कुरुक्षेत्र \"अन्ततः एक साधारण मनुष्य का शंकाकुल हृदय ही है, जो मस्तिष्क के स्तर पर चढ़कर बोल रहा है।\" इस कथन की व्याख्या कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>राष्ट्रकवि <b>रामधारी सिंह 'दिनकर'</b> कृत प्रबंधकाव्य <i>'कुरुक्षेत्र'</i> (1946) द्वितीय विश्वयुद्ध की विभीषिका की पृष्ठभूमि में लिखा गया एक <b>विचार-प्रधान काव्य</b> है, जिसमें युधिष्ठिर और भीष्म के संवाद के माध्यम से युद्ध और शांति के शाश्वत प्रश्न पर मंथन किया गया है।</p>
+          <div class="ans-sec">कथन की व्याख्या</div>
+          <ul>
+            <li><b>साधारण मनुष्य का शंकाकुल हृदय (युधिष्ठिर):</b> महाभारत युद्ध के भीषण नरसंहार को देखकर युधिष्ठिर के भीतर एक संवेदनशील साधारण मानव का हृदय चीत्कार उठता है कि क्या रक्तपात से प्राप्त राज्य सार्थक है?</li>
+            <li><b>मस्तिष्क के स्तर पर वैचारिक मंथन (भीष्म):</b> यही मानवीय संवेदना जब भीष्म के माध्यम से बुद्धि और तर्क के धरातल पर चढ़ती है, तो वह व्यक्ति-विशेष की पीड़ा न रहकर संपूर्ण मानवता के प्रश्नों—<i>अन्याय का प्रतिकार बनाम अहिंसा, शोषक समाज में शांति की विडंबना</i>—का दार्शनिक विवेचन बन जाती है—
+            <div class="verse-quote">"छीनता हो स्वत्व कोई और तू त्याग-तप से काम ले यह पाप है।"</div></li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>अतः <i>'कुरुक्षेत्र'</i> में हृदय की करुणा और मस्तिष्क के विवेक का अद्भुत संगम है, जो इसे आधुनिक युग की गीता बना देता है।</p>
+        `
+      },
+      {
+        qNo: "Q. 4(c)",
+        secCode: "A",
+        secName: "खंड-क : पद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "दलित विमर्श के परिप्रेक्ष्य में 'हरिजन गाथा' कविता की समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>जनवादी कवि <b>नागार्जुन</b> द्वारा 1977 के बेलछी (बिहार) नरसंहार की पृष्ठभूमि में रचित <b>'हरिजन गाथा'</b> हिंदी कविता में दलित उत्पीड़न, वर्गीय शोषण और क्रांतिकारी प्रतिरोध का एक ऐतिहासिक दस्तावेज़ है।</p>
+          <div class="ans-sec">दलित विमर्श के परिप्रेक्ष्य में समीक्षा</div>
+          <ul>
+            <li><b>जातीय एवं सामंती क्रूरता का यथार्थ:</b> कविता में भूमिहीन दलित खेतिहर मज़दूरों को जिंदा जलाए जाने की अमानवीय घटना को बिना किसी लिपापोती के तीखे यथार्थवाद के साथ प्रस्तुत किया गया है।</li>
+            <li><b>जन्म-आधारित भविष्यवाणी का मिथक-भंजन:</b> नवजात दलित शिशु के हाथ की रेखाएँ देखकर रैदास-परंपरा का वृद्ध यह भविष्यवाणी करता है कि यह बालक अन्याय सहने वाला नहीं, बल्कि सामंती व्यवस्था को ध्वस्त करने वाला विद्रोही बनेगा—
+            <div class="verse-quote">"अरे, यह तो होगा महाकाल का भी महाकाल! खोंस लेगा अपनी कमर में यह तो हँसिया और कुदाल!"</div></li>
+            <li><b>लोकगाथा शैली और जनभाषा:</b> लोककथात्मक शैली, सरल ठेठ शब्दावली और आक्रोशपूर्ण लय इसे सीधे शोषित समाज से जोड़ती है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>नागार्जुन की 'हरिजन गाथा' दलित पीड़ा के प्रति केवल सहानुभूति नहीं जगाती, बल्कि शोषित वर्ग के संगठित सशस्त्र-वैचारिक प्रतिरोध का उद्घोष करती है।</p>
+        `
+      }
+    ],
+      // ================= PAPER 2 : SECTION B =================
+      {
+        qNo: "Q. 5(a) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `"वह न बैकुंठ जाएगी तो क्या ये मोटे-मोटे लोग जाएँगे, जो गरीबों को दोनों हाथों से लूटते हैं, और अपने पाप को धोने के लिए गंगा में नहाते हैं और मंदिरों में जल चढ़ाते हैं।"`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत गद्यांश उपन्यास सम्राट <b>प्रेमचंद</b> के कालजयी यथार्थवादी उपन्यास <i>'गोदान'</i> (1936) से उद्धृत है।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>होरी की मृत्यु के पश्चात् जब दातादीन और गाँव के पुरोहित मरणासन्न परिवार से 'गोदान' कराने का दबाव डालते हैं, तब <b>धनिया</b> अपने घर की अंतिम पूँजी बीस आने (सवा रुपया) दातादीन के हाथ में रखकर काँपते हुए कहती है कि यही उसका गोदान है—उसी संदर्भ में यह मार्मिक टिप्पणी है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>लेखक धर्म के नाम पर होने वाले शोषण और पाखंड पर तीखा व्यंग्य करते हुए कहता है कि यदि जीवन भर कठोर परिश्रम करने वाला और शोषित होने वाला होरी जैसा किसान बैकुंठ नहीं जाएगा, तो क्या वे मोटे-तगड़े महाजन, ज़मींदार और पुरोहित बैकुंठ जाएँगे जो दोनों हाथों से गरीबों की कमाई लूटते हैं, और फिर अपने पापों को धोने के लिए गंगा स्नान व मंदिरों में जल चढ़ाने का ढोंग करते हैं? कर्म की पवित्रता ही सच्ची मुक्ति का आधार है, न कि आडंबरपूर्ण कर्मकांड।</p>
+          <div class="ans-sec">विशेष</div>
+          <ul>
+            <li><b>वैचारिक दृष्टि:</b> प्रेमचंद का <i>आदर्शोन्मुख यथार्थवाद</i> यहाँ तीखे जनवादी व्यंग्य में बदल जाता है।</li>
+            <li><b>भाषा-शैली:</b> बोलचाल की सहज, मुहावरेदार ('दोनों हाथों से लूटना') और मर्मस्पर्शी संवादात्मक भाषा है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(b) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `उन्हें आसन से उठते देख, हाथ जोड़कर उसने निवेदन किया "परंतु देव, भगवान तथागत ने तो वेश्या अंबपाली को भी संघ में शरण दी थी।"
+"वेश्या स्वतंत्र नारी है, देवी।"
+स्थविर ने आसन से उठते हुए उत्तर दिया।`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत संवादपरक अवतरण <b>आचार्य हजारीप्रसाद द्विवेदी</b> के प्रसिद्ध ऐतिहासिक-सांस्कृतिक उपन्यास <i>'बाणभट्ट की आत्मकथा'</i> (1946) से उद्धृत है।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>बौद्ध विहार के स्थविर (भिक्षु) से जब <b>भट्टिनी</b> (या स्त्री-विमर्श के प्रसंग में राजकुल की बंधनग्रस्त नारी) संघ में दीक्षा या शरण की बात करती है, तब स्थविर प्राचीन समाज में कुलवधू और गणिका की विडंबनापूर्ण स्थिति को स्पष्ट करते हैं।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>स्थविर को आसन से उठते देख वह हाथ जोड़कर विनती करती है कि हे देव! स्वयं भगवान बुद्ध (तथागत) ने तो वैशाली की नगरवधू <b>अंबपाली (आम्रपाली)</b> को भी बौद्ध संघ में दीक्षा देकर शरण प्रदान की थी, फिर कुलवधू के लिए इतना संकोच क्यों? इसके उत्तर में स्थविर गंभीरता से कहते हैं—<i>"वेश्या स्वतंत्र नारी है, देवी।"</i> उनका आशय यह है कि तत्कालीन सामंती समाज में वेश्या अपने शरीर और निर्णय की स्वामिनी (स्वतंत्र) थी, जबकि राजकुल और तथाकथित कुलीन परिवारों की स्त्रियाँ पति, परिवार और झूठी कुल-मर्यादा की बेड़ियों में इस कदर जकड़ी हुई परतंत्र थीं कि वे स्वेच्छा से आध्यात्मिक या सामाजिक निर्णय भी नहीं ले सकती थीं।</p>
+          <div class="ans-sec">विशेष</div>
+          <ul>
+            <li><b>नारी-विमर्श:</b> द्विवेदीजी ने सामंती पितृसत्ता के दोहरे मानदंडों और नारी की परतंत्रता पर गहरा प्रहार किया है।</li>
+            <li><b>शिल्प:</b> संस्कृतनिष्ठ, नाटकीय और सूक्तिपरक संवाद शैली ('वेश्या स्वतंत्र नारी है, देवी') अत्यंत प्रभावशाली है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(c) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `"बावन ने दो आज़ाद देशों की, हिंदुस्तान और पाकिस्तान की ईमानदारी को, इंसानियत को बस दो डग में ही नाप लिया।"`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत मार्मिक पंक्तियाँ आंचलिक उपन्यासकार <b>फणीश्वरनाथ रेणु</b> की कालजयी कृति <i>'मैला आँचल'</i> (1954) के द्वितीय खंड से उद्धृत हैं।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>यह प्रसंग स्वतंत्रता-प्राप्ति के बाद के मोहभंग और भारत-पाक सीमा पर होने वाली तस्करी व भ्रष्टाचार से जुड़ा है। पूर्णिया के मेरीगंज का एकनिष्ठ गाँधीवादी कार्यकर्ता <b>बावनदास</b> जब बैलगाड़ियों पर लदे तस्करी के माल को सीमा पार जाने से रोकने के लिए आगे खड़ा होता है, तब भ्रष्ट नेता और तस्कर उसी के ऊपर से गाड़ियाँ गुज़ारकर उसकी हत्या कर देते हैं और उसका शव सीमा की नागर नदी में फेंक देते हैं।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>कथाकार व्यंग्य और करुणा के साथ कहता है कि बावनदास के मृत शरीर को दोनों देशों के सीमा-रक्षक अपनी-अपनी जिम्मेदारी से बचने के लिए कभी हिंदुस्तान की तरफ़ तो कभी पाकिस्तान की तरफ़ धकेलते रहे। इस प्रकार अपने छोटे-से शरीर से बावनदास ने <b>वामन भगवान</b> की भाँति दोनों नव-स्वतंत्र देशों—हिंदुस्तान और पाकिस्तान—की राजनीतिक ईमानदारी, नैतिकता और इंसानियत की वास्तविक औकात को मात्र <b>दो डग (कदमों)</b> में ही नाप लिया।</p>
+          <div class="ans-sec">विशेष</div>
+          <ul>
+            <li><b>मिथकीय प्रतीक:</b> 'बावनदास' और 'दो डग' में पौराणिक वामन अवतार का सटीक प्रतीकात्मक प्रयोग हुआ है।</li>
+            <li><b>यथार्थवाद:</b> स्वातंत्र्योत्तर भारत में गाँधीवादी आदर्शों की हत्या और सत्ता के नैतिक पतन का तीखा दस्तावेज़ है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(d) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `"छायावादी मुहावरे में कहा जाता है कि 'मरकत शिला पर हीरक कण' बिखरे हैं। लेकिन मैं छायावादी नहीं हूँ और मुझे दूब की हरियाली पर ओस मरकत शिला पर हीरक कण की अपेक्षा कहीं अधिक सुंदर और प्राणवान दिखती है।"`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत गद्यांश नई कहानी आंदोलन के प्रमुख कथाकार <b>मोहन राकेश</b> के प्रसिद्ध नाटक <i>'आषाढ़ का एक दिन'</i> (1958) अथवा समकालीन यथार्थवादी कथा-संदर्भ (मल्लिका/विलोम के परिवेशीय यथार्थ-बोध) से संबद्ध है, जहाँ वायवीय कल्पना के स्थान पर धरती के जीवंत यथार्थ को वरीयता दी गई है।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>यहाँ रचनाकार या पात्र छायावादी आभिजात्यपूर्ण सौंदर्य-दृष्टि की तुलना में सहज, प्राकृतिक और धरती से जुड़े यथार्थवादी सौंदर्य-बोध की श्रेष्ठता प्रतिपादित कर रहा है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>वक्ता कहता है कि छायावादी काव्य-परंपरा में प्रकृति के सौंदर्य को महिमामंडित करने के लिए कृत्रिम और रत्नजटित उपमानों का प्रयोग करते हुए कहा जाता है कि <i>'पन्ने (मरकत) की शिला पर हीरे के कण'</i> बिखरे हुए हैं। किंतु वक्ता स्पष्ट करता है कि वह वायवीय छायावादी नहीं है, बल्कि जीवन के ठोस यथार्थ से जुड़ा व्यक्ति है—इसलिए उसे राजसी रत्नों की कल्पना के बजाय धरती की साधारण <b>हरी दूब पर चमकती ओस की बूँदें</b> कहीं अधिक सुंदर, सहज और प्राणवान दिखाई देती हैं।</p>
+          <div class="ans-sec">विशेष</div>
+          <ul>
+            <li><b>सौंदर्य-दृष्टि का अंतर:</b> अभिजात्य कल्पनाशीलता (मरकत-हीरक) बनाम लोकधर्मी यथार्थ (दूब-ओस) का सुंदर वैषम्य प्रस्तुत किया गया है।</li>
+            <li><b>शैली:</b> काव्यात्मक गद्य में स्पष्ट वैचारिक प्रतिबद्धता और सहज बिंब-योजना है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 5(e) [अनिवार्य]",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "10 अंक · 150 शब्द",
+        hi: "निम्नलिखित अवतरण की सप्रसंग व्याख्या कीजिए :",
+        poem: `"जिस मीरा को मैंने वर्षों जाना है, वह अब पास-सी नहीं लगती, अपनी-सी नहीं लगती। उसे मैंने छू-छू कर छुआ था, चूम-चूम कर चूमा था, पर मन पर जब मोह और प्यार की उछलन आती है, तो मीरा नहीं मन्नो की आँखें ही सगी दिखती हैं।"`,
+        answer: `
+          <div class="ans-sec">संदर्भ</div>
+          <p>प्रस्तुत मर्मस्पर्शी पंक्तियाँ नई कहानी के सशक्त हस्ताक्षर <b>राजेन्द्र यादव</b> की बहुचर्चित मनोवैज्ञानिक कहानी <i>'टूटना'</i> से उद्धृत हैं।</p>
+          <div class="ans-sec">प्रसंग</div>
+          <p>कहानी का नायक किशोर अपने ससुर दीक्षित जी के अहं और तिरस्कार का प्रतिशोध लेने के लिए आई.ए.एस. अधिकारी बनकर अपनी पत्नी लीना/मीरा (समकालीन उच्चवर्गीय पत्नी) से भावनात्मक रूप से दूर हो जाता है और अपने अतीत के सहज प्रेम <b>मन्नो</b> की स्मृतियों में शरण खोजता है।</p>
+          <div class="ans-sec">व्याख्या</div>
+          <p>नायक आत्ममंथन करते हुए कहता है कि जिस पत्नी के साथ उसने वर्षों बिताए हैं और जिसे शारीरिक रूप से बार-बार स्पर्श किया व चाहा है, वह आज आंतरिक रूप से अत्यंत पराई और दूर लगती है। उनके संबंधों में केवल औपचारिकता और अहं का ठंडापन शेष रह गया है। इसके विपरीत, जब भी उसके हृदय में सच्चे मोह, कोमलता और आत्मीय प्रेम की तरंग उठती है, तो उसे वर्तमान वैभवशाली जीवन के बजाय अपने अतीत की साधारण और निश्छल प्रेमिका <b>मन्नो की आँखें</b> ही अपनी और सच्ची प्रतीत होती हैं।</p>
+          <div class="ans-sec">विशेष</div>
+          <ul>
+            <li><b>मनोवैज्ञानिक यथार्थ:</b> आधुनिक मध्यवर्गीय दांपत्य जीवन के खोखलेपन, अजनबीपन (Alienation) और अहं के टकराव का सूक्ष्म चित्रण है।</li>
+            <li><b>भाषा-शैली:</b> आत्मपरक, काव्यात्मक और संवेदनशील गद्य में अंतर्मन की परतें खोली गई हैं।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 6(a)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "20 अंक · 250 शब्द",
+        hi: "गोदान के आधार पर प्रेमचंद के उपन्यास-विषयक दृष्टिकोण की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>'गोदान' (1936)</b> प्रेमचंद की अंतिम और सर्वश्रेष्ठ कृति है, जिसे भारतीय किसान जीवन का महाकाव्य कहा जाता है। 1936 के प्रगतिशील लेखक संघ के प्रथम अधिवेशन में प्रेमचंद ने कहा था—<i>"हमें सुंदरता की कसौटी बदलनी होगी"</i>—'गोदान' इसी परिवर्तित साहित्यिक दृष्टिकोण का मूर्त रूप है।</p>
+          <div class="ans-sec">गोदान में प्रतिबिंबित उपन्यास-विषयक दृष्टिकोण</div>
+          <ul>
+            <li><b>आदर्शवाद से कठोर यथार्थवाद की यात्रा:</b> <i>सेवासदन</i> और <i>प्रेमाश्रम</i> के 'हृदय-परिवर्तन' और आश्रमवादी समाधानों को त्यागकर प्रेमचंद 'गोदान' में बिना किसी काल्पनिक समझौते के कृषक जीवन की क्रूर त्रासदी को उसके समग्र रूप में प्रस्तुत करते हैं।</li>
+            <li><b>उपन्यास — 'मानव चरित्र का चित्र':</b> प्रेमचंद उपन्यास को मानव चरित्र का चित्र मानते थे। होरी, धनिया, गोबर, मेहता और मालती जैसे पात्र 'टाइप' (स्थिर) न होकर परिस्थितियों के साथ विकसित होने वाले जीवंत, जटिल और अंतर्विरोधी मनुष्य हैं।</li>
+            <li><b>दोहरी कथा-संरचना (गाँव और शहर का अंतर्संबंध):</b> बेलारी गाँव की कृषि अर्थव्यवस्था और लखनऊ के पूँजीवादी-बौद्धिक समाज (रायसाहब, खन्ना, मेहता, मालती) को समानांतर रखकर उन्होंने स्पष्ट किया कि किसान का शोषण एक संपूर्ण सामंती-पूँजीवादी तंत्र की देन है।</li>
+            <li><b>सोद्देश्यता और लोकमंगल:</b> साहित्य को मनोरंजन के बजाय सामाजिक न्याय और शोषित वर्ग की पीड़ा की अभिव्यक्ति का माध्यम बनाया।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>'गोदान' के माध्यम से प्रेमचंद ने हिंदी उपन्यास को तिलिस्मी-ऐयारी और रोमानी कल्पनाओं से निकालकर विश्व-स्तरीय आलोचनात्मक यथार्थवाद के शिखर पर प्रतिष्ठित किया।</p>
+        `
+      },
+      {
+        qNo: "Q. 6(b)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"'स्कन्दगुप्त' ऐतिहासिक कथानक के बावजूद अपने समय के राजनीतिक और सांस्कृतिक प्रश्नों पर विचार करता है।\" इस कथन की सोदाहरण समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>जयशंकर प्रसाद कृत <i>'स्कन्दगुप्त'</i> (1928) यद्यपि 5वीं शताब्दी के गुप्त साम्राज्य पर हूणों के आक्रमण और आंतरिक गृहकलह की ऐतिहासिक कथा पर आधारित है, किंतु इसकी मूल चेतना 1920 के दशक के <b>भारतीय स्वाधीनता संग्राम के राजनीतिक और सांस्कृतिक प्रश्नों</b> से सीधे जुड़ी है।</p>
+          <div class="ans-sec">समकालीन राजनीतिक एवं सांस्कृतिक प्रश्नों की अभिव्यक्ति</div>
+          <ul>
+            <li><b>राष्ट्रीय एकता बनाम आंतरिक विघटन:</b> गुप्त साम्राज्य की आंतरिक कलह (अनंतदेवी, भटार्क का विश्वासघात) तत्कालीन भारत की सांप्रदायिक फूट और देशी रियासतों के स्वार्थ का प्रतीक है, जिसके विरुद्ध स्कंदगुप्त अखंड भारत का निर्माण करता है।</li>
+            <li><b>विदेशी आक्रमण और स्वदेश-प्रेम:</b> हूणों का आक्रमण ब्रिटिश साम्राज्यवाद का रूपक है। मातृगुप्त का गीत—<i>"हिमालय के आँगन में उसे प्रथम किरणों का दे उपहार..."</i>—तत्कालीन राष्ट्रीय नवजागरण का उद्घोष है।</li>
+            <li><b>अधिकार-सुख का त्याग और निष्काम कर्म:</b> स्कंदगुप्त का <i>"अधिकार-सुख कितना मादक और सारहीन है"</i> संवाद गाँधीवादी अनासक्त कर्मयोग और सत्ता-त्याग के आदर्श को दर्शाता है।</li>
+            <li><b>नारी सशक्तीकरण:</b> देवसेना, विजया और जयमाला के माध्यम से नारी की आत्मनिर्भरता और राष्ट्र-सेवा में भागीदारी को रेखांकित किया गया है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>इस प्रकार प्रसाद ने 'अतीत के आलोक में वर्तमान का पथ प्रदर्शन' करते हुए इतिहास को राष्ट्रीय जागरण का जीवंत माध्यम बनाया।</p>
+        `
+      },
+      {
+        qNo: "Q. 6(c)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "'कविता क्या है' निबंध के आधार पर रामचंद्र शुक्ल की सौंदर्य दृष्टि की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आचार्य रामचंद्र शुक्ल का युगप्रवर्तक निबंध <i>'कविता क्या है'</i> (1909, परिष्कृत रूप <i>चिंतामणि भाग-1</i>) उनकी <b>लोकमंगलकारी, वस्तुवादी और भाववादी सौंदर्य-दृष्टि</b> का आधारभूत घोषणा-पत्र है।</p>
+          <div class="ans-sec">शुक्लजी की सौंदर्य-दृष्टि की प्रमुख विशेषताएँ</div>
+          <ul>
+            <li><b>हृदय की मुक्तावस्था और रस-दशा:</b> शुक्लजी के अनुसार, <i>"जिस प्रकार आत्मा की मुक्तावस्था ज्ञानदशा कहलाती है, उसी प्रकार हृदय की मुक्तावस्था रसदशा कहलाती है।"</i> कविता मनुष्य को स्वार्थ-संबंधों के संकुचित घेरे से निकालकर शेष सृष्टि के साथ रागात्मक तादात्म्य कराती है।</li>
+            <li><b>सौंदर्य की वस्तुनिष्ठ सत्ता:</b> वे सौंदर्य को केवल देखने वाले के मन की कल्पना नहीं मानते, बल्कि बाह्य जगत (प्रकृति व मानव-कर्म) में उसकी वास्तविक सत्ता स्वीकार करते हैं।</li>
+            <li><b>करुणा और लोकमंगल से जुड़ा सौंदर्य:</b> उनके अनुसार सौंदर्य केवल कोमल फूलों में नहीं, बल्कि अन्याय के विरुद्ध भीषण संघर्ष और असहायों की रक्षा करने वाले <b>कर्म-सौंदर्य</b> (जैसे राम का रावण-वध) में भी निहित है।</li>
+            <li><b>अलंकार व चमत्कारवाद का विरोध:</b> वे उक्ति-चमत्कार के बजाय मार्मिक भाव-संवेदना को ही काव्य का प्राण मानते हैं।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>शुक्लजी की सौंदर्य-दृष्टि 'कला कला के लिए' सिद्धांत को नकारकर <b>'कला लोकमंगल के लिए'</b> की उदात्त भारतीय परंपरा को प्रतिष्ठित करती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 7(a)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "20 अंक · 250 शब्द",
+        hi: "\"'मैला आँचल' आंचलिक उपन्यास होते हुए भी अपने समय के बदलते हुए राष्ट्रीय परिप्रेक्ष्य को प्रस्तुत करता है।\" इस कथन की समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>फणीश्वरनाथ रेणु कृत <b>'मैला आँचल' (1954)</b> हिंदी का प्रथम और सर्वश्रेष्ठ <b>आंचलिक उपन्यास</b> है, जिसका नायक कोई व्यक्ति न होकर बिहार के पूर्णिया जिले का पिछड़ा गाँव <b>'मेरीगंज'</b> है। किंतु यह अंचल अपने समय के संपूर्ण राष्ट्रीय राजनीतिक-सामाजिक परिवर्तनों का लघु-भारत (Microcosm) बनकर उभरता है।</p>
+          <div class="ans-sec">आंचलिकता के भीतर राष्ट्रीय परिप्रेक्ष्य का चित्रण</div>
+          <ul>
+            <li><b>आज़ादी के बाद का मोहभंग:</b> 1946–48 के कालखंड में रचित इस उपन्यास में स्वतंत्रता की उमंग के साथ-साथ कांग्रेसी नेताओं (हरगौरी, छोटन बाबू) के अवसरवाद, कालाबाज़ारी और ज़मींदारों के दल-बदल का यथार्थ चित्रण है।</li>
+            <li><b>विविध राजनीतिक विचारधाराओं का संगम:</b> मेरीगंज में कांग्रेस, सोशलिस्ट पार्टी (कालीचरण), कम्युनिस्ट आंदोलन, राष्ट्रीय स्वयंसेवक संघ और गाँधीवादी आदर्शों (बावनदास) के टकराव के माध्यम से स्वतंत्र भारत की समूची राजनीति प्रतिबिंबित होती है।</li>
+            <li><b>भूमि सुधार और कृषक संघर्ष:</b> जमींदारी उन्मूलन की घोषणा के बाद तहसीलदार विश्वनाथ प्रसाद की चालाकी और संथाल किसानों के साथ होने वाले खूनी संघर्ष में पूरे देश के भूमि-आंदोलन की गूँज सुनाई देती है।</li>
+            <li><b>आधुनिकता और परंपरा का द्वंद्व:</b> डॉ. प्रशांत का मलेरिया शोध केंद्र अंचल में वैज्ञानिक चेतना और आधुनिक चिकित्सा के प्रवेश का प्रतीक है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>इस प्रकार रेणु ने आंचलिकता को संकीर्ण स्थानीयता न बनाकर उसे स्वातंत्र्योत्तर भारत के संपूर्ण राष्ट्रीय यथार्थ और लोकतांत्रिक विडंबनाओं का जीवंत दस्तावेज़ बना दिया।</p>
+        `
+      },
+      {
+        qNo: "Q. 7(b)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "\"'आषाढ़ का एक दिन' साहित्यकार और राजसत्ता के बीच के जटिल संबंध का परीक्षण करता है।\" इस कथन की समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>मोहन राकेश का आधुनिक क्लासिक नाटक <b>'आषाढ़ का एक दिन' (1958)</b> महाकवि कालिदास, उनकी प्रेरणा मल्लिका और उज्जयिनी की राजसत्ता के अंतर्संबंधों के माध्यम से <b>रचनाकार की स्वाधीनता बनाम राज्याश्रय</b> के शाश्वत द्वंद्व का गहन परीक्षण करता है।</p>
+          <div class="ans-sec">साहित्यकार और राजसत्ता के जटिल संबंध के आयाम</div>
+          <ul>
+            <li><b>राज्याश्रय का आकर्षण और रचनात्मक बंधन:</b> ग्राम-प्रांतर की स्वतंत्र प्रकृति में <i>ऋतुसंहार</i> रचने वाले कालिदास जब उज्जयिनी का राजकवि बनकर 'मातृगुप्त' के रूप में कश्मीर का शासन सँभालते हैं, तो उनकी मौलिक सृजनशीलता कुंठित हो जाती है।</li>
+            <li><b>सत्ता द्वारा साहित्यकार का उपयोग:</b> उज्जयिनी की राजसत्ता कालिदास की प्रतिभा का सम्मान करने के बजाय उन्हें अपने वैभव का अलंकरण (Showpiece) बनाना चाहती है (प्रियंगुमंजरी द्वारा मल्लिका के घर की वस्तुओं को संग्रहालय हेतु ले जाना इसका प्रमाण है)।</li>
+            <li><b>मल्लिका का त्याग और कालिदास का मोहभंग:</b> मल्लिका कालिदास को महान बनाने के लिए उन्हें राजदरबार भेजती है, किंतु अंततः कालिदास स्वीकार करते हैं कि सत्ता के गलियारों में उन्होंने सब कुछ खो दिया—<i>"मैं अपने को ही नहीं पहचानता था..."</i>।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>नाटक यह शाश्वत निष्कर्ष प्रस्तुत करता है कि राजसत्ता की निकटता प्रायः साहित्यकार की आंतरिक स्वतंत्रता और संवेदना की जड़ों को सुखा देती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 7(c)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "'कुटज' में व्यक्त जीवन-दृष्टि और उसकी निबंध-शैली का विश्लेषण कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>आचार्य हजारीप्रसाद द्विवेदी का प्रसिद्ध ललित निबंध <b>'कुटज'</b> हिमालय की शुष्क, पथरीली चट्टानों के बीच अडिग खड़े एक छोटे से जंगली वृक्ष के माध्यम से <b>अजेय जिजीविषा और स्वाभिमान</b> का दर्शन प्रस्तुत करता है।</p>
+          <div class="ans-sec">कुटज में व्यक्त जीवन-दृष्टि</div>
+          <ul>
+            <li><b>अजेय जिजीविषा (जीने की प्रबल इच्छा):</b> जहाँ जल और मिट्टी का नामोनिशान नहीं, वहाँ पाताल की छाती चीरकर रस खींच लेना और मुस्कुराते हुए फूलना कुटज की अपराजेय जीवनी-शक्ति का प्रतीक है।</li>
+            <li><b>स्वाभिमान और आत्मनिर्भरता:</b> कुटज किसी से याचना नहीं करता, वह <i>"गाढ़े का साथी"</i> है जो विपरीत परिस्थितियों में भी सिर ऊँचा रखकर जीना सिखाता है।</li>
+            <li><b>अनासक्त कर्मयोग:</b> सुख-दुख से निर्लिप्त रहकर अपने स्वधर्म का पालन करना ही सच्ची विजय है—<i>"मन को वश में रखो, दूसरों के मन का छंद मत बनो।"</i></li>
+          </ul>
+          <div class="ans-sec">निबंध-शैली की विशेषताएँ</div>
+          <ul>
+            <li>व्युत्पत्तिशास्त्र (नाम और रूप का दर्शन), कालिदास के <i>मेघदूत</i> के संदर्भ, व्यंग्य-विनोद, आत्मीय संवाद और तत्सम-तद्भव शब्दावली के प्रवाह ने इसे ललित निबंध का आदर्श प्रतिमान बना दिया है।</li>
+          </ul>
+        `
+      },
+      {
+        qNo: "Q. 8(a)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "20 अंक · 250 शब्द",
+        hi: "\"'बदबू' औद्योगिक-पूँजीवादी सभ्यता की आलोचना करने वाली कहानी है।\" इस कथन की समीक्षा कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>समांतर कहानी आंदोलन के पुरोधा <b>शेखर जोशी</b> की बहुचर्चित कहानी <b>'बदबू'</b> (<i>एक पेड़ की याद</i> संग्रह) कारखाना संस्कृति और यांत्रिक उत्पादन प्रणाली के भीतर मज़दूर के संवेदनशून्य और अमानवीय होते जाने की प्रक्रिया का सूक्ष्म विश्लेषण करती है।</p>
+          <div class="ans-sec">औद्योगिक-पूँजीवादी सभ्यता की आलोचना के प्रमुख बिंदु</div>
+          <ul>
+            <li><b>मज़दूर का अलगाव (Alienation) और संवेदनशून्यता:</b> कहानी का नायक कारखाने में लोहे के पुर्ज़ों को साफ़ करने वाले केरोसिन/तेल की तीखी 'बदबू' से पहले घृणा करता है, किंतु निरंतर यांत्रिक श्रम करते-करते उसकी घ्राण-शक्ति और संवेदनशीलता इतनी कुंद हो जाती है कि उसे उस बदबू का अहसास ही समाप्त हो जाता है।</li>
+            <li><b>विरोध-चेतना का दमन:</b> बदबू का महसूस न होना केवल शारीरिक अनुकूलन नहीं, बल्कि पूँजीवादी व्यवस्था द्वारा मज़दूर के भीतर से अन्याय के विरुद्ध उठने वाली प्रतिरोध-चेतना को मार देने का प्रतीक है।</li>
+            <li><b>मनुष्य का मशीन में रूपांतरण:</b> कारखाने का मालिक और प्रबंधन मज़दूर को एक जीवित इंसान न समझकर केवल उत्पादन बढ़ाने वाला पुर्ज़ा मानते हैं।</li>
+            <li><b>सूक्ष्म प्रतीकात्मक अंत:</b> जब नायक देखता है कि उसके साथी मज़दूर भी बिना किसी शिकन के उसी बदबू में डूबे हुए हैं, तो उसे अपनी और समूचे श्रमिक वर्ग की मानवीय मृत्यु का बोध होता है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>बिना किसी नारेबाज़ी के शेखर जोशी ने 'बदबू' के प्रतीक द्वारा औद्योगिक-पूँजीवादी सभ्यता के सबसे भयावह पक्ष—<b>मनुष्य के आंतरिक अमानवीकरण</b>—की तीखी आलोचना की है।</p>
+        `
+      },
+      {
+        qNo: "Q. 8(b)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "'टूटना' कहानी के आधार पर राजेन्द्र यादव की कथा-दृष्टि का विश्लेषण कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p>नई कहानी की त्रयी (मोहन राकेश, कमलेश्वर, राजेन्द्र यादव) के प्रमुख स्तंभ <b>राजेन्द्र यादव</b> की कहानी <b>'टूटना'</b> स्वातंत्र्योत्तर भारत के मध्यवर्गीय व्यक्ति की महत्वाकांक्षा, अहं, वर्ग-चेतना और आंतरिक विघटन को उजागर करती है।</p>
+          <div class="ans-sec">राजेन्द्र यादव की कथा-दृष्टि के प्रमुख तत्त्व</div>
+          <ul>
+            <li><b>वर्ग-चेतना और प्रतिशोध का मनोविज्ञान:</b> नायक किशोर अपने ससुर दीक्षित जी के सामंती-पूँजीवादी अहं से अपमानित होकर आई.ए.एस. अधिकारी बनता है, किंतु सफलता के शिखर पर पहुँचकर भी वह स्वयं को भीतर से टूटा हुआ पाता है।</li>
+            <li><b>आधुनिक दांपत्य संबंधों का खोखलापन:</b> पद और प्रतिष्ठा की दौड़ में पति-पत्नी के बीच का सहज प्रेम समाप्त हो जाता है और रिश्ता केवल एक सामाजिक मुखौटा रह जाता है।</li>
+            <li><b>नारी की स्वतंत्र अस्मिता:</b> लीना का चरित्र पारंपरिक समर्पित पत्नी के बजाय अपने आत्मसम्मान और निजता के प्रति सचेत आधुनिक स्त्री के रूप में उभरता है।</li>
+            <li><b>सूक्ष्म सांकेतिक शिल्प:</b> कहानी में 'टूटना' केवल बाहरी वस्तुओं का नहीं, बल्कि व्यक्ति के आदर्शों, संबंधों और मानवीय संवेदनाओं के दरकने का प्रतीक है।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>'टूटना' में राजेन्द्र यादव की कथा-दृष्टि सामाजिक यथार्थ और व्यक्ति-मनोविज्ञान के संतुलित समन्वय का उत्कृष्ट उदाहरण प्रस्तुत करती है।</p>
+        `
+      },
+      {
+        qNo: "Q. 8(c)",
+        secCode: "B",
+        secName: "खंड-ख : गद्य साहित्य (सप्रसंग व्याख्या व समीक्षा)",
+        marks: "15 अंक · 200 शब्द",
+        hi: "गुलाब राय के निबंध 'भारतीय संस्कृति' में व्यक्त सांस्कृतिक दृष्टि की विवेचना कीजिए।",
+        answer: `
+          <div class="ans-sec">परिचय</div>
+          <p><b>बाबू गुलाब राय</b> हिंदी के प्रमुख विचारशील एवं ललित निबंधकार हैं। अपने निबंध <b>'भारतीय संस्कृति'</b> में उन्होंने भारतीय संस्कृति के मूलभूत सिद्धांतों, सहिष्णुता और समन्वयशीलता की अत्यंत सारगर्भित एवं संतुलित व्याख्या प्रस्तुत की है।</p>
+          <div class="ans-sec">निबंध में व्यक्त सांस्कृतिक दृष्टि</div>
+          <ul>
+            <li><b>सहिष्णुता और समन्वयशीलता (अनेकता में एकता):</b> लेखक के अनुसार भारतीय संस्कृति की सबसे बड़ी विशेषता उसकी ग्रहणशीलता है—इसने बाहर से आने वाली विभिन्न जातियों व विचारों को नष्ट करने के बजाय आत्मसात कर <i>'वसुधैव कुटुंबकम्'</i> का आदर्श प्रस्तुत किया।</li>
+            <li><b>भौतिकता और आध्यात्मिकता का संतुलन:</b> भारतीय संस्कृति न तो पलायनवादी वैराग्य का समर्थन करती है और न ही अनियंत्रित भोगवाद का, बल्कि धर्म, अर्थ, काम और मोक्ष के <b>पुरुषार्थ चतुष्टय</b> द्वारा जीवन में संतुलन साधती है।</li>
+            <li><b>त्याग और कर्तव्य-प्रधानता:</b> अधिकारों की होड़ के स्थान पर कर्तव्य पालन, परोपकार और आत्मसंयम को भारतीय संस्कृति का मेरुदंड बताया गया है।</li>
+            <li><b>रूढ़ियों के परिष्कार का आह्वान:</b> वे अतीत के अंधानुकरण के बजाय प्राचीन शाश्वत मूल्यों को आधुनिक वैज्ञानिक युग के अनुकूल ढालने पर बल देते हैं।</li>
+          </ul>
+          <div class="ans-sec">निष्कर्ष</div>
+          <p>प्रांजल, सुबोध और तर्कपूर्ण शैली में रचित यह निबंध भारतीय संस्कृति के उदार एवं सार्वभौम स्वरूप को स्पष्ट करता है।</p>
+        `
+      }
+    ]
+  };
+
+  let activePaper = "paper1";
+  let activeSecFilter = "ALL";
+  let allAnswersOpen = false;
+  let wmStep = 0;
+  const wmClasses = ["wm-red", "wm-blue", "wm-pink"];
+
+  function switchPaper(paperKey) {
+    activePaper = paperKey;
+    activeSecFilter = "ALL";
+
+    document.getElementById("tab-paper1").classList.toggle("active", paperKey === "paper1");
+    document.getElementById("tab-paper2").classList.toggle("active", paperKey === "paper2");
+
+    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    document.getElementById("chip-ALL").classList.add("active");
+
+    const instEl = document.getElementById("paper-instruction");
+    if (paperKey === "paper1") {
+      instEl.innerText = "प्रश्न-पत्र I निर्देश: खंड 'क' (हिंदी भाषा और नागरी लिपि) और खंड 'ख' (हिंदी साहित्य का इतिहास) — प्रत्येक 250 अंक, समय 3 घंटे। सभी 28 प्रश्न-भागों के आदर्श उत्तर उपलब्ध हैं।";
+    } else {
+      instEl.innerText = "प्रश्न-पत्र II निर्देश: खंड 'क' (निर्धारित पद्य कृतियों की सप्रसंग व्याख्या एवं समीक्षा) और खंड 'ख' (गद्य कृतियों की सप्रसंग व्याख्या एवं समीक्षा) — सभी 28 प्रश्न-भागों के आदर्श उत्तर उपलब्ध हैं।";
+    }
+
+    renderQuestions();
+  }
+
+  function filterBySection(secCode, chipEl) {
+    activeSecFilter = secCode;
+    document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+    chipEl.classList.add("active");
+    renderQuestions();
+  }
+
+  function renderQuestions() {
+    const container = document.getElementById("questions-render");
+    container.innerHTML = "";
+    const list = hindiOptionalData[activePaper];
+    const filtered = activeSecFilter === "ALL" ? list : list.filter(q => q.secCode === activeSecFilter);
+
+    let lastSection = "";
+    filtered.forEach((item, idx) => {
+      if (item.secName !== lastSection) {
+        lastSection = item.secName;
+        const secDiv = document.createElement("div");
+        secDiv.className = "sec-divider";
+        secDiv.innerText = item.secName;
+        container.appendChild(secDiv);
+      }
+
+      const card = document.createElement("div");
+      card.className = "q-card";
+      const poemBlock = item.poem ? `<div class="poem-extract">${item.poem}</div>` : "";
+      card.innerHTML = `
+        <div class="q-head">
+          <span class="q-badge">${item.qNo}</span>
+          <span class="sub-badge">खंड-${item.secCode === "A" ? "क" : "ख"}</span>
+          <span class="marks-badge">${item.marks}</span>
+        </div>
+        <div class="q-hi">${item.hi}</div>
+        ${poemBlock}
+        <button class="ans-toggle-btn ${allAnswersOpen ? 'open' : ''}" onclick="toggleSingleAns(${idx}, this)">
+          <span>💡 मॉडल उत्तर देखें (संदर्भ, व्याख्या / समीक्षा एवं निष्कर्ष)</span>
+          <span class="arrow-txt">${allAnswersOpen ? '▲' : '▼'}</span>
+        </button>
+        <div class="model-answer ${allAnswersOpen ? 'show' : ''}" id="ans-box-${idx}">
+          ${item.answer}
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function toggleSingleAns(idx, btn) {
+    const box = document.getElementById(`ans-box-${idx}`);
+    const isOpen = box.classList.toggle("show");
+    btn.classList.toggle("open", isOpen);
+    btn.querySelector(".arrow-txt").innerText = isOpen ? "▲" : "▼";
+  }
+
+  function toggleAllAnswers() {
+    allAnswersOpen = !allAnswersOpen;
+    document.querySelectorAll(".model-answer").forEach(el => el.classList.toggle("show", allAnswersOpen));
+    document.querySelectorAll(".ans-toggle-btn").forEach(btn => {
+      btn.classList.toggle("open", allAnswersOpen);
+      btn.querySelector(".arrow-txt").innerText = allAnswersOpen ? "▲" : "▼";
+    });
+  }
+
+  function buildPrintSheet(withSolutions = true) {
+    const paperTitle = activePaper === "paper1"
+      ? "हिंदी साहित्य — प्रश्न-पत्र - I (भाषा विज्ञान एवं साहित्य का इतिहास)"
+      : "हिंदी साहित्य — प्रश्न-पत्र - II (पद्य एवं गद्य कृतियाँ — व्याख्या व समीक्षा)";
+
+    let printHtml = `
+      <div class="print-header-box">
+        <h2>UPSC सिविल सेवा मुख्य परीक्षा 2026 — वैकल्पिक विषय</h2>
+        <h3>${paperTitle}</h3>
+        <p>${withSolutions ? 'संपूर्ण मॉडल उत्तर एवं सप्रसंग व्याख्या सहित (Complete Solved)' : 'केवल प्रश्न-पत्र (Question Paper Only)'} | समय : 3 घंटे | पूर्णांक : 250 अंक</p>
+      </div>
+    `;
+
+    const list = hindiOptionalData[activePaper];
+    list.forEach((item) => {
+      const poemBlock = item.poem ? `<div class="poem-extract">${item.poem}</div>` : "";
+      printHtml += `
+        <div class="print-q-box">
+          <div class="print-q-head">
+            <span>${item.qNo} [${item.secName}]</span>
+            <span class="print-q-marks">${item.marks}</span>
+          </div>
+          <div class="print-q-text">${item.hi}</div>
+          ${poemBlock}
+          ${withSolutions ? `<div class="print-ans-box">${item.answer}</div>` : ''}
+          <div class="page-footer-credit">
+            <span class="author-name">SACHIN SHARMA · <span class="pink-tag">𝚾 𝚫 𝚬 𝚸 · ༎🥀</span></span>
+            <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210</a>
+          </div>
+        </div>
+      `;
+    });
+
+    printHtml += `
+      <div class="final-telegram-banner">
+        <h1>TELEGRAM ID @Avigat1210</h1>
+        <p style="font-weight: bold; color: #333; margin-top: 4px;">UPSC CSE Prelims, Mains & Optional Solved Papers Portal</p>
+        <a href="https://t.me/Avigat1210" target="_blank">✈️ t.me/Avigat1210 पर जुड़ें</a>
+      </div>
+    `;
+
+    document.getElementById("print-content").innerHTML = printHtml;
+  }
+
+  function runHindiPrint(withSolutions) {
+    const pName = activePaper === "paper1" ? "Paper-1" : "Paper-2";
+    document.title = withSolutions
+      ? `SACHIN SHARMA - UPSC Hindi Literature 2026 ${pName} Solved - SACHIN SHARMA`
+      : `SACHIN SHARMA - UPSC Hindi Literature 2026 ${pName} - SACHIN SHARMA`;
+    buildPrintSheet(withSolutions);
+    const wm = document.getElementById("printWatermark");
+    if (wm) {
+      wm.classList.remove("wm-red", "wm-blue", "wm-pink");
+      wm.classList.add(wmClasses[wmStep % wmClasses.length]);
+      wmStep++;
+    }
+    window.print();
+  }
+
+  renderQuestions();
+</script>
+</body>
+</html>
